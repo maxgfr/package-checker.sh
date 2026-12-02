@@ -1,4 +1,4 @@
-# generated: 2026-12-01T00:56:23Z
+# generated: 2026-12-02T10:01:51Z
 pkg:gem/1-as-identity_function@1.0.1?severity=critical&ghsa=GHSA-48hg-vj26-qcxr&id=MAL-2024-6265&source=osv
 pkg:gem/1-as_identity_function@1.0.1?severity=critical&ghsa=GHSA-894x-jgwf-6fj4&id=MAL-2024-6266&source=osv
 pkg:gem/37_pieces-of-flair@0.0.1?severity=critical&ghsa=GHSA-r6vj-6grj-h5g8&id=MAL-2024-6267&source=osv
@@ -679,13 +679,27 @@ pkg:gem/addons_client@0.0.10?severity=critical&ghsa=GHSA-gv9c-vwrq-9f3x&id=MAL-2
 pkg:gem/address-validate@0.1.1?severity=critical&ghsa=GHSA-vfvg-gqr7-gp2m&id=MAL-2024-6510&source=osv
 pkg:gem/address-validator@0.1.1?severity=critical&ghsa=GHSA-h4q6-jw2m-9gh3&id=MAL-2024-6511&source=osv
 pkg:gem/addressable@>=0 <2.9.1?severity=moderate&ghsa=GHSA-qq38-m9mg-xjj5&cve=CVE-2026-126351&source=osv
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-fccw-gx6q-mh6c&cve=CVE-2026-141530&source=osv
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-v6hg-69pc-4f3f&cve=CVE-2026-141537&source=osv
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-x378-rg7m-2c49&cve=CVE-2026-141531&source=osv
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=moderate&ghsa=GHSA-qrq6-rcpx-pmm6&cve=CVE-2026-141538&source=osv
 pkg:gem/addressable@>=2.0.0 <2.9.1?severity=low&ghsa=GHSA-539f-xcgw-2gjg&cve=CVE-2026-126349&source=osv
 pkg:gem/addressable@>=2.0.0 <2.9.1?severity=moderate&ghsa=GHSA-9crm-g4mf-wc5j&cve=CVE-2026-126348&source=osv
+pkg:gem/addressable@>=2.1.2 <2.10.0?severity=low&ghsa=GHSA-qg8x-qm93-fw27&cve=CVE-2026-141536&source=osv
+pkg:gem/addressable@>=2.2.5 <2.10.0?severity=moderate&ghsa=GHSA-mrrj-5mhw-rcf2&cve=CVE-2026-141539&source=osv
 pkg:gem/addressable@>=2.2.5 <2.9.1?severity=moderate&ghsa=GHSA-8gmh-2hhj-2hv9&cve=CVE-2026-126354&source=osv
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=low&ghsa=GHSA-q5vw-6v74-fg2g&cve=CVE-2026-141524&source=osv
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-grhv-8jgq-r74x&cve=CVE-2026-141527&source=osv
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-xfg6-27c4-wr4r&cve=CVE-2026-141526&source=osv
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-xj9m-f88p-5j38&cve=CVE-2026-141528&source=osv
 pkg:gem/addressable@>=2.3.0 <2.8.0?severity=high&ghsa=GHSA-jxhc-q857-3j6g&cve=CVE-2021-32740&source=osv
 pkg:gem/addressable@>=2.3.0 <2.9.0?severity=high&ghsa=GHSA-h27x-rffw-24p4&cve=CVE-2026-35611&source=osv
 pkg:gem/addressable@>=2.3.0 <2.9.1?severity=moderate&ghsa=GHSA-9f42-57jx-vpp3&cve=CVE-2026-126352&source=osv
 pkg:gem/addressable@>=2.3.0 <2.9.1?severity=moderate&ghsa=GHSA-j82w-28jv-3pmj&cve=CVE-2026-126350&source=osv
+pkg:gem/addressable@>=2.3.5 <2.10.0?severity=low&ghsa=GHSA-c7j3-jq7p-v3pr&cve=CVE-2026-141535&source=osv
+pkg:gem/addressable@>=2.4.0 <2.10.0?severity=low&ghsa=GHSA-cwmp-x65r-27fv&cve=CVE-2026-141532&source=osv
+pkg:gem/addressable@>=2.9.1 <2.10.0?severity=low&ghsa=GHSA-h78h-gj97-g737&cve=CVE-2026-141529&source=osv
+pkg:gem/addressable@>=2.9.1 <2.10.0?severity=moderate&ghsa=GHSA-jrfq-gw62-2f3j&cve=CVE-2026-141525&source=osv
 pkg:gem/addy-caddy_client@0.0.1?severity=critical&ghsa=GHSA-27gj-v9vv-5vhh&id=MAL-2024-6512&source=osv
 pkg:gem/adequate-serializer@0.3.1?severity=critical&ghsa=GHSA-fw3f-3439-wh48&id=MAL-2024-6513&source=osv
 pkg:gem/administrate-field-belongs-to_search@0.7.0?severity=critical&ghsa=GHSA-w6gq-7g8v-xj8m&id=MAL-2024-6514&source=osv
@@ -3199,8 +3213,10 @@ pkg:gem/json@>=1.7.0 <1.7.7?severity=high&ghsa=GHSA-x457-cw4h-hq5f&cve=CVE-2013-
 pkg:gem/json@>=2.10.0 <2.10.2?severity=high&ghsa=GHSA-9m3q-rhmv-5q44&cve=CVE-2025-27788&source=osv
 pkg:gem/json@>=2.14.0 <2.15.2.1?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=osv
 pkg:gem/json@>=2.16.0 <2.17.1.2?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=osv
+pkg:gem/json@>=2.18.0 <2.18.2?severity=moderate&ghsa=GHSA-cjpr-jw2g-fw99&cve=CVE-2026-141523&source=osv
 pkg:gem/json@>=2.18.0 <2.18.3?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=osv
 pkg:gem/json@>=2.19.0 <2.19.2?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=osv
+pkg:gem/json@>=2.19.0 <2.19.3?severity=moderate&ghsa=GHSA-cjpr-jw2g-fw99&cve=CVE-2026-141523&source=osv
 pkg:gem/json@>=2.20.0 <2.21.2?severity=low&ghsa=GHSA-9hj4-r449-hfvc&cve=CVE-2026-71847&source=osv
 pkg:gem/json@>=2.9.0 <2.19.9?severity=low&ghsa=GHSA-x2f5-4prf-w687&cve=CVE-2026-54696&source=osv
 pkg:gem/jwe@>=0 <1.1.1?severity=critical&ghsa=GHSA-c7p4-hx26-pr73&cve=CVE-2025-54887&source=osv
@@ -4398,6 +4414,7 @@ pkg:gem/pdfmeno1@0.0.1?severity=critical&ghsa=GHSA-f3q8-hg6q-j43f&id=MAL-2026-84
 pkg:gem/pdfpalais1@0.0.1?severity=critical&ghsa=GHSA-w64f-37w5-6mgp&id=MAL-2026-8424&source=osv
 pkg:gem/pdftoilet1@0.0.1?severity=critical&ghsa=GHSA-r3cm-w9hw-3rhc&id=MAL-2026-8425&source=osv
 pkg:gem/pentest-copilot@1.0.1?severity=critical&id=MAL-2026-19177&source=osv
+pkg:gem/permessage_deflate@>=0 <0.2.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=osv
 pkg:gem/perp-funding-rates@0.9.1?severity=critical&id=MAL-2026-17793&source=osv
 pkg:gem/personnummer@>=0 <3.0.1?severity=low&ghsa=GHSA-vp9c-fpxx-744v&source=osv
 pkg:gem/pg_result_init@2.0.9?severity=critical&ghsa=GHSA-wq5q-x686-23m4&id=MAL-2025-191667&source=osv
@@ -6208,7 +6225,11 @@ pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-33ph-fccm-39pj&c
 pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-8j3g-f24p-4mpw&cve=CVE-2026-54465&source=osv
 pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-ghhp-3qvg-889p&cve=CVE-2026-54463&source=osv
 pkg:gem/websocket-driver@>=0 <0.8.2?severity=high&ghsa=GHSA-2x63-gw47-w4mm&cve=CVE-2026-61666&source=osv
+pkg:gem/websocket-driver@>=0 <0.9.0?severity=critical&ghsa=GHSA-pf93-24xc-xgxc&cve=CVE-2026-140016&source=osv
+pkg:gem/websocket-driver@>=0 <0.9.1?severity=high&ghsa=GHSA-7c6x-34q5-4g2j&cve=CVE-2026-140015&source=osv
+pkg:gem/websocket-driver@>=0.5.0 <0.9.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=osv
 pkg:gem/websocket-extensions@>=0 <0.1.5?severity=high&ghsa=GHSA-g6wq-qcwm-j5g2&cve=CVE-2020-7663&source=osv
+pkg:gem/websocket-extensions@>=0 <0.2.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=osv
 pkg:gem/wenc10010@0.0.1?severity=critical&ghsa=GHSA-rrfx-x669-44hj&id=MAL-2026-9324&source=osv
 pkg:gem/wenc10115@0.0.1?severity=critical&ghsa=GHSA-79x3-92m3-72q8&id=MAL-2026-9325&source=osv
 pkg:gem/wenc10385@0.0.1?severity=critical&ghsa=GHSA-77ff-j27x-fp93&id=MAL-2026-9326&source=osv

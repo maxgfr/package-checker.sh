@@ -1,4 +1,4 @@
-# generated: 2026-12-01T00:56:23Z
+# generated: 2026-12-02T10:01:51Z
 pkg:gem/Arabic-Prawn@>=0 <=0.0.1?severity=high&ghsa=GHSA-hgmw-x865-hf9x&cve=CVE-2014-2322&source=ghsa
 pkg:gem/Autolab@>=3.0.0 <3.0.1?severity=high&ghsa=GHSA-v46j-h43h-rwrm&cve=CVE-2024-49376&source=ghsa
 pkg:gem/RedCloth@>=0 <4.3.0?severity=moderate&ghsa=GHSA-r23g-3qw4-gfh2&cve=CVE-2012-6684&source=ghsa
@@ -391,13 +391,27 @@ pkg:gem/activesupport@>=8.1.0.beta1 <8.1.2.1?severity=moderate&ghsa=GHSA-cg4j-q9
 pkg:gem/activesupport@>=8.1.0.beta1 <8.1.4.1?severity=high&ghsa=GHSA-8474-xrp6-wh69&cve=CVE-2026-126080&source=ghsa
 pkg:gem/activesupport@>=8.1.0.beta1 <8.1.4.1?severity=moderate&ghsa=GHSA-2w9f-fxwj-w2qf&cve=CVE-2026-126075&source=ghsa
 pkg:gem/addressable@>=0 <2.9.1?severity=moderate&ghsa=GHSA-qq38-m9mg-xjj5&cve=CVE-2026-126351&source=ghsa
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-fccw-gx6q-mh6c&cve=CVE-2026-141530&source=ghsa
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-v6hg-69pc-4f3f&cve=CVE-2026-141537&source=ghsa
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=low&ghsa=GHSA-x378-rg7m-2c49&cve=CVE-2026-141531&source=ghsa
+pkg:gem/addressable@>=2.0.0 <2.10.0?severity=moderate&ghsa=GHSA-qrq6-rcpx-pmm6&cve=CVE-2026-141538&source=ghsa
 pkg:gem/addressable@>=2.0.0 <2.9.1?severity=low&ghsa=GHSA-539f-xcgw-2gjg&cve=CVE-2026-126349&source=ghsa
 pkg:gem/addressable@>=2.0.0 <2.9.1?severity=moderate&ghsa=GHSA-9crm-g4mf-wc5j&cve=CVE-2026-126348&source=ghsa
+pkg:gem/addressable@>=2.1.2 <2.10.0?severity=low&ghsa=GHSA-qg8x-qm93-fw27&cve=CVE-2026-141536&source=ghsa
+pkg:gem/addressable@>=2.2.5 <2.10.0?severity=moderate&ghsa=GHSA-mrrj-5mhw-rcf2&cve=CVE-2026-141539&source=ghsa
 pkg:gem/addressable@>=2.2.5 <2.9.1?severity=moderate&ghsa=GHSA-8gmh-2hhj-2hv9&cve=CVE-2026-126354&source=ghsa
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=low&ghsa=GHSA-q5vw-6v74-fg2g&cve=CVE-2026-141524&source=ghsa
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-grhv-8jgq-r74x&cve=CVE-2026-141527&source=ghsa
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-xfg6-27c4-wr4r&cve=CVE-2026-141526&source=ghsa
+pkg:gem/addressable@>=2.3.0 <2.10.0?severity=moderate&ghsa=GHSA-xj9m-f88p-5j38&cve=CVE-2026-141528&source=ghsa
 pkg:gem/addressable@>=2.3.0 <2.8.0?severity=high&ghsa=GHSA-jxhc-q857-3j6g&cve=CVE-2021-32740&source=ghsa
 pkg:gem/addressable@>=2.3.0 <2.9.0?severity=high&ghsa=GHSA-h27x-rffw-24p4&cve=CVE-2026-35611&source=ghsa
 pkg:gem/addressable@>=2.3.0 <2.9.1?severity=moderate&ghsa=GHSA-9f42-57jx-vpp3&cve=CVE-2026-126352&source=ghsa
 pkg:gem/addressable@>=2.3.0 <2.9.1?severity=moderate&ghsa=GHSA-j82w-28jv-3pmj&cve=CVE-2026-126350&source=ghsa
+pkg:gem/addressable@>=2.3.5 <2.10.0?severity=low&ghsa=GHSA-c7j3-jq7p-v3pr&cve=CVE-2026-141535&source=ghsa
+pkg:gem/addressable@>=2.4.0 <2.10.0?severity=low&ghsa=GHSA-cwmp-x65r-27fv&cve=CVE-2026-141532&source=ghsa
+pkg:gem/addressable@>=2.9.1 <2.10.0?severity=low&ghsa=GHSA-h78h-gj97-g737&cve=CVE-2026-141529&source=ghsa
+pkg:gem/addressable@>=2.9.1 <2.10.0?severity=moderate&ghsa=GHSA-jrfq-gw62-2f3j&cve=CVE-2026-141525&source=ghsa
 pkg:gem/administrate@>=0 <0.1.5?severity=moderate&ghsa=GHSA-cc8c-26rj-v2vx&cve=CVE-2016-3098&source=ghsa
 pkg:gem/administrate@>=0 <0.13.0?severity=high&ghsa=GHSA-2p5p-m353-833w&cve=CVE-2020-5257&source=ghsa
 pkg:gem/aescrypt@>=0 <=1.0.0?severity=high&ghsa=GHSA-4c4w-3q45-hp9j&cve=CVE-2013-7463&source=ghsa
@@ -888,8 +902,10 @@ pkg:gem/json@>=1.7.0 <1.7.7?severity=high&ghsa=GHSA-x457-cw4h-hq5f&cve=CVE-2013-
 pkg:gem/json@>=2.10.0 <2.10.2?severity=high&ghsa=GHSA-9m3q-rhmv-5q44&cve=CVE-2025-27788&source=ghsa
 pkg:gem/json@>=2.14.0 <2.15.2.1?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=ghsa
 pkg:gem/json@>=2.16.0 <2.17.1.2?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=ghsa
+pkg:gem/json@>=2.18.0 <2.18.2?severity=moderate&ghsa=GHSA-cjpr-jw2g-fw99&cve=CVE-2026-141523&source=ghsa
 pkg:gem/json@>=2.18.0 <2.18.3?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=ghsa
 pkg:gem/json@>=2.19.0 <2.19.2?severity=high&ghsa=GHSA-3m6g-2423-7cp3&cve=CVE-2026-33210&source=ghsa
+pkg:gem/json@>=2.19.0 <2.19.3?severity=moderate&ghsa=GHSA-cjpr-jw2g-fw99&cve=CVE-2026-141523&source=ghsa
 pkg:gem/json@>=2.20.0 <2.21.2?severity=low&ghsa=GHSA-9hj4-r449-hfvc&cve=CVE-2026-71847&source=ghsa
 pkg:gem/json@>=2.9.0 <2.19.9?severity=low&ghsa=GHSA-x2f5-4prf-w687&cve=CVE-2026-54696&source=ghsa
 pkg:gem/jwe@>=0 <1.1.1?severity=critical&ghsa=GHSA-c7p4-hx26-pr73&cve=CVE-2025-54887&source=ghsa
@@ -1194,6 +1210,7 @@ pkg:gem/pay@>=0 <=11.6.1?severity=high&ghsa=GHSA-mjgf-xj26-9qf9&source=ghsa
 pkg:gem/pdf_info@>=0 <=0.5.3?severity=critical&ghsa=GHSA-9fh3-j99m-f4v7&cve=CVE-2022-36231&source=ghsa
 pkg:gem/pdfkit@>=0 <0.5.3?severity=critical&ghsa=GHSA-39v7-xpq4-8884&cve=CVE-2013-1607&source=ghsa
 pkg:gem/pdfkit@>=0 <0.8.7.2?severity=critical&ghsa=GHSA-rhwx-hjx2-x4qr&cve=CVE-2022-25765&source=ghsa
+pkg:gem/permessage_deflate@>=0 <0.2.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=ghsa
 pkg:gem/personnummer@>=0 <3.0.1?severity=low&ghsa=GHSA-vp9c-fpxx-744v&source=ghsa
 pkg:gem/pghero@>=0 <2.7.0?severity=high&ghsa=GHSA-v6fx-752r-ccp2&cve=CVE-2020-16253&source=ghsa
 pkg:gem/pghero@>=0 <3.1.0?severity=high&ghsa=GHSA-vf99-xw26-86g5&cve=CVE-2023-22626&source=ghsa
@@ -1852,7 +1869,11 @@ pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-33ph-fccm-39pj&c
 pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-8j3g-f24p-4mpw&cve=CVE-2026-54465&source=ghsa
 pkg:gem/websocket-driver@>=0 <0.8.1?severity=moderate&ghsa=GHSA-ghhp-3qvg-889p&cve=CVE-2026-54463&source=ghsa
 pkg:gem/websocket-driver@>=0 <0.8.2?severity=high&ghsa=GHSA-2x63-gw47-w4mm&cve=CVE-2026-61666&source=ghsa
+pkg:gem/websocket-driver@>=0 <0.9.0?severity=critical&ghsa=GHSA-pf93-24xc-xgxc&cve=CVE-2026-140016&source=ghsa
+pkg:gem/websocket-driver@>=0 <0.9.1?severity=high&ghsa=GHSA-7c6x-34q5-4g2j&cve=CVE-2026-140015&source=ghsa
+pkg:gem/websocket-driver@>=0.5.0 <0.9.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=ghsa
 pkg:gem/websocket-extensions@>=0 <0.1.5?severity=high&ghsa=GHSA-g6wq-qcwm-j5g2&cve=CVE-2020-7663&source=ghsa
+pkg:gem/websocket-extensions@>=0 <0.2.0?severity=high&ghsa=GHSA-5qm2-87xf-x3ff&cve=CVE-2026-140011&source=ghsa
 pkg:gem/wicked@>=0 <1.0.1?severity=moderate&ghsa=GHSA-rprj-g6xc-p5gq&cve=CVE-2013-4413&source=ghsa
 pkg:gem/will_paginate@>=0 <3.0.5?severity=moderate&ghsa=GHSA-8r6h-7x9g-xmw9&cve=CVE-2013-6459&source=ghsa
 pkg:gem/xapian-core@>=0 <1.4.6?severity=moderate&ghsa=GHSA-7qw4-w7hf-22q3&cve=CVE-2018-0499&source=ghsa

@@ -1,4 +1,4 @@
-# generated: 2026-12-01T00:56:23Z
+# generated: 2026-12-02T10:01:51Z
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=osv
 pkg:maven/aendter.jenkins.plugins/filesystem-list-parameter-plugin@>=0 <0.0.15?severity=moderate&ghsa=GHSA-fwxq-3f52-5cmc&cve=CVE-2024-54004&source=osv
 pkg:maven/aendter.jenkins.plugins/filesystem-list-parameter-plugin@>=0 <=0.0.7?severity=high&ghsa=GHSA-x95w-qf3m-pqpx&cve=CVE-2022-34187&source=osv
@@ -704,7 +704,7 @@ pkg:maven/com.google.guava/guava-jdk5@>=0 <=17.0?severity=moderate&ghsa=GHSA-mvr
 pkg:maven/com.google.guava/guava@>=0 <32.0.0-android?severity=low&ghsa=GHSA-5mg8-w23w-74h3&cve=CVE-2020-8908&source=osv
 pkg:maven/com.google.guava/guava@>=1.0 <32.0.0-android?severity=moderate&ghsa=GHSA-7g45-4rm6-3mm3&cve=CVE-2023-2976&source=osv
 pkg:maven/com.google.guava/guava@>=11.0 <24.1.1-android?severity=moderate&ghsa=GHSA-mvr2-9pj6-7w5j&cve=CVE-2018-10237&source=osv
-pkg:maven/com.google.guava/guava@>=4.0 <33.7.2?severity=high&ghsa=GHSA-xxph-c9ww-hj94&cve=CVE-2026-102554&source=osv
+pkg:maven/com.google.guava/guava@>=4.0 <33.7.2-android?severity=high&ghsa=GHSA-xxph-c9ww-hj94&cve=CVE-2026-102554&source=osv
 pkg:maven/com.google.gwt/gwt@>=0 <2.5.1?severity=moderate&ghsa=GHSA-x24q-xwrf-66jm&cve=CVE-2013-4204&source=osv
 pkg:maven/com.google.oauth-client/google-oauth-client@>=0 <1.31.0?severity=high&ghsa=GHSA-f263-c949-w85g&cve=CVE-2020-7692&source=osv
 pkg:maven/com.google.oauth-client/google-oauth-client@>=1.16.0-rc <1.33.3?severity=high&ghsa=GHSA-hw42-3568-wj87&cve=CVE-2021-22573&source=osv
@@ -7032,6 +7032,8 @@ pkg:maven/org.apereo.cas/cas-server-support-x509-core@>=6.5.0 <6.6.6?severity=mo
 pkg:maven/org.apereo.cas/cas-server-webapp@>=5.3.0 <5.3.16?severity=high&ghsa=GHSA-q39c-5vh5-vw2p&cve=CVE-2020-27178&source=osv
 pkg:maven/org.apereo.cas/cas-server-webapp@>=6.0.0 <6.1.7.2?severity=high&ghsa=GHSA-q39c-5vh5-vw2p&cve=CVE-2020-27178&source=osv
 pkg:maven/org.apereo.cas/cas-server-webapp@>=6.2.0 <6.2.4?severity=high&ghsa=GHSA-q39c-5vh5-vw2p&cve=CVE-2020-27178&source=osv
+pkg:maven/org.apereo.cas/cas-server-webapp@>=7.3.0 <7.3.7.3?severity=critical&ghsa=GHSA-phqw-pwxm-86gq&cve=CVE-2026-59099&source=osv
+pkg:maven/org.apereo.cas/cas-server-webapp@>=8.0.0-RC1 <8.0.0-RC6?severity=critical&ghsa=GHSA-phqw-pwxm-86gq&cve=CVE-2026-59099&source=osv
 pkg:maven/org.apktool/apktool-lib@>=3.0.0 <3.0.2?severity=high&ghsa=GHSA-m8mh-x359-vm8m&cve=CVE-2026-39973&source=osv
 pkg:maven/org.assertj/assertj-core@>=1.4.0 <3.27.7?severity=high&ghsa=GHSA-rqfh-9r24-8c9r&cve=CVE-2026-24400&source=osv
 pkg:maven/org.asynchttpclient/async-http-client@>=0 <2.0.35?severity=high&ghsa=GHSA-93jq-624g-4p9p&cve=CVE-2017-14063&source=osv
@@ -7069,6 +7071,10 @@ pkg:maven/org.asynchttpclient/async-http-client@>=3.0.0.Beta1 <3.0.9?severity=mo
 pkg:maven/org.asynchttpclient/async-http-client@>=3.0.8 <3.0.12?severity=low&ghsa=GHSA-fj9w-c36g-h5x8&cve=CVE-2026-85716&source=osv
 pkg:maven/org.asynchttpclient/async-http-client@>=3.0.9 <3.0.12?severity=moderate&ghsa=GHSA-f8m2-889x-vw4x&cve=CVE-2026-85717&source=osv
 pkg:maven/org.b3log/symphony@>=0 <3.4.7?severity=moderate&ghsa=GHSA-xgjc-49cw-529m&cve=CVE-2019-9142&source=osv
+pkg:maven/org.bahmni.module/bahmnicore-omod@>=0 <0.93.1?severity=high&ghsa=GHSA-cg9w-r5g6-cxq5&cve=CVE-2026-15477&source=osv
+pkg:maven/org.bahmni.module/bahmnicore-omod@>=0 <0.93.1?severity=high&ghsa=GHSA-pmw7-2mfv-4592&cve=CVE-2026-63194&source=osv
+pkg:maven/org.bahmni.module/bahmnicore-omod@>=1.0.0 <2.0.1?severity=high&ghsa=GHSA-cg9w-r5g6-cxq5&cve=CVE-2026-15477&source=osv
+pkg:maven/org.bahmni.module/bahmnicore-omod@>=1.0.0 <2.0.1?severity=high&ghsa=GHSA-pmw7-2mfv-4592&cve=CVE-2026-63194&source=osv
 pkg:maven/org.bedework.caleng/bw-calendar-engine@>=0 <=3.12.2?severity=critical&ghsa=GHSA-xmvg-w4f9-99r7&cve=CVE-2018-1000836&source=osv
 pkg:maven/org.bedework/bw-webdav@>=4.0.1 <4.0.3?severity=high&ghsa=GHSA-5p52-j8pw-j7x5&cve=CVE-2018-20000&source=osv
 pkg:maven/org.biouno/uno-choice@>=0 <2.0?severity=moderate&ghsa=GHSA-c2hw-w9qm-q5r9&cve=CVE-2017-1000386&source=osv
