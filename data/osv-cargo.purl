@@ -1,4 +1,4 @@
-# generated: 2026-12-02T10:01:51Z
+# generated: 2026-12-03T14:25:13Z
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
 pkg:cargo/Simple-Wayland-HotKey-Daemon@>=0 <1.2.0?severity=critical&ghsa=GHSA-p4jg-pccf-h82c&cve=CVE-2022-27815&source=osv
 pkg:cargo/Simple-Wayland-HotKey-Daemon@>=0 <1.2.0?severity=critical&ghsa=GHSA-r3r5-jhw6-4634&cve=CVE-2022-27818&source=osv
@@ -876,6 +876,7 @@ pkg:cargo/caja@>=0.0.0-0 <0.3.0?severity=unknown&id=RUSTSEC-2026-0130&source=osv
 pkg:cargo/calamine@>=0 <0.17.0?severity=critical&ghsa=GHSA-ppqp-78xx-3r38&cve=CVE-2021-26951&source=osv
 pkg:cargo/calamine@>=0.0.0-0 <0.17.0?severity=critical&ghsa=GHSA-ppqp-78xx-3r38&cve=CVE-2021-26951&id=RUSTSEC-2021-0015&source=osv
 pkg:cargo/calamine@>=0.0.0-0 <0.38.0?severity=high&id=RUSTSEC-2026-0436&source=osv
+pkg:cargo/calamine@>=0.0.0-0 <0.39.0?severity=high&id=RUSTSEC-2026-0628&source=osv
 pkg:cargo/candid@>=0.9.0 <0.9.10?severity=high&ghsa=GHSA-7787-p7x6-fq3j&cve=CVE-2023-6245&id=RUSTSEC-2023-0073&source=osv
 pkg:cargo/candid@>=0.9.0 <0.9.10?severity=high&ghsa=GHSA-7787-p7x6-fq3j&cve=CVE-2023-6245&source=osv
 pkg:cargo/cap-async-std@>=0 <3.4.1?severity=low&ghsa=GHSA-hxf5-99xg-86hw&cve=CVE-2024-51756&source=osv
@@ -1611,7 +1612,10 @@ pkg:cargo/hickory-resolver@>=0.26.0-beta.1 <0.26.2?severity=high&ghsa=GHSA-6w6g-
 pkg:cargo/hickory-resolver@>=0.26.0-beta.1 <0.26.2?severity=unknown&ghsa=GHSA-6h5c-jjg5-wj59&cve=CVE-2026-123606&id=RUSTSEC-2026-0515&source=osv
 pkg:cargo/hickory-resolver@>=0.26.0-beta.1 <0.26.2?severity=unknown&ghsa=GHSA-6w6g-hm98-mhgm&cve=CVE-2026-123604&id=RUSTSEC-2026-0513&source=osv
 pkg:cargo/hickory-resolver@>=0.26.0-beta.1 <0.26.2?severity=unknown&ghsa=GHSA-cx5j-p54p-q756&cve=CVE-2026-123586&id=RUSTSEC-2026-0516&source=osv
-pkg:cargo/hipstr@>=0.5.0 <0.8.1?severity=unknown&id=RUSTSEC-2026-0619&source=osv
+pkg:cargo/hipstr@>=0.5.0 <0.5.2?severity=unknown&id=RUSTSEC-2026-0619&source=osv
+pkg:cargo/hipstr@>=0.6.0 <0.6.1?severity=unknown&id=RUSTSEC-2026-0619&source=osv
+pkg:cargo/hipstr@>=0.7.0 <0.7.1?severity=unknown&id=RUSTSEC-2026-0619&source=osv
+pkg:cargo/hipstr@>=0.8.0 <0.8.1?severity=unknown&id=RUSTSEC-2026-0619&source=osv
 pkg:cargo/hivex@>=0.0.0-0 <0.2.1?severity=unknown&ghsa=GHSA-j8cj-hw74-64jv&id=RUSTSEC-2026-0029&source=osv
 pkg:cargo/hivex@>=0.2.0 <0.2.1?severity=moderate&ghsa=GHSA-j8cj-hw74-64jv&source=osv
 pkg:cargo/hpack@>=0 <=0.3.0?severity=high&ghsa=GHSA-w7hm-hmxv-pvhf&source=osv

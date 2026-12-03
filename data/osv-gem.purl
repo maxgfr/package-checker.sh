@@ -1,4 +1,4 @@
-# generated: 2026-12-02T10:01:51Z
+# generated: 2026-12-03T14:25:13Z
 pkg:gem/1-as-identity_function@1.0.1?severity=critical&ghsa=GHSA-48hg-vj26-qcxr&id=MAL-2024-6265&source=osv
 pkg:gem/1-as_identity_function@1.0.1?severity=critical&ghsa=GHSA-894x-jgwf-6fj4&id=MAL-2024-6266&source=osv
 pkg:gem/37_pieces-of-flair@0.0.1?severity=critical&ghsa=GHSA-r6vj-6grj-h5g8&id=MAL-2024-6267&source=osv
@@ -2408,6 +2408,14 @@ pkg:gem/codders-dataset@>=0 <=1.3.2.1?severity=high&ghsa=GHSA-w9vv-fvw8-j6q3&cve
 pkg:gem/codestats_metrics-reporter@0.1.13?severity=critical&ghsa=GHSA-phq6-w2rg-39mr&id=MAL-2024-6836&source=osv
 pkg:gem/codon@22.55.2?severity=critical&ghsa=GHSA-xw67-5q7g-2mr8&id=MAL-2024-6837&source=osv
 pkg:gem/coin_base@>=0?severity=critical&ghsa=GHSA-333g-rpr4-7hxq&cve=CVE-2019-15224&source=osv
+pkg:gem/coincheck-api@19.4.10?severity=critical&id=MAL-2026-21029&source=osv
+pkg:gem/coincheck-common@19.4.10?severity=critical&id=MAL-2026-21030&source=osv
+pkg:gem/coincheck-core@19.4.10?severity=critical&id=MAL-2026-21031&source=osv
+pkg:gem/coincheck-main@19.4.10?severity=critical&id=MAL-2026-21032&source=osv
+pkg:gem/coincheck-test@19.4.10?severity=critical&id=MAL-2026-21033&source=osv
+pkg:gem/coincheck@19.4.10?severity=critical&id=MAL-2026-21028&source=osv
+pkg:gem/coincheck_core@19.4.10?severity=critical&id=MAL-2026-21034&source=osv
+pkg:gem/coincheck_internal@19.4.10?severity=critical&id=MAL-2026-21035&source=osv
 pkg:gem/coinmarket-utils@>=0?severity=critical&id=MAL-2026-17590&source=osv
 pkg:gem/colorscore@>=0 <0.0.5?severity=critical&ghsa=GHSA-73qw-ww62-m54x&cve=CVE-2015-7541&source=osv
 pkg:gem/comic-vine@0.1.5?severity=critical&ghsa=GHSA-9xqx-3534-wgjf&id=MAL-2024-6838&source=osv
@@ -4717,6 +4725,8 @@ pkg:gem/rack@>=0 <2.2.23?severity=moderate&ghsa=GHSA-x8cg-fq8g-mxfx&cve=CVE-2026
 pkg:gem/rack@>=0 <2.2.25?severity=high&ghsa=GHSA-5v64-555j-wjxm&cve=CVE-2026-125111&source=osv
 pkg:gem/rack@>=0 <2.2.25?severity=low&ghsa=GHSA-p8x9-v4hv-2w4g&cve=CVE-2026-125108&source=osv
 pkg:gem/rack@>=0 <2.2.25?severity=moderate&ghsa=GHSA-wvg4-6p58-3gh3&cve=CVE-2026-125110&source=osv
+pkg:gem/rack@>=0 <2.2.26?severity=low&ghsa=GHSA-r243-pfwh-7rpx&cve=CVE-2026-142594&source=osv
+pkg:gem/rack@>=0 <2.2.26?severity=moderate&ghsa=GHSA-frgv-948x-h96g&cve=CVE-2026-142590&source=osv
 pkg:gem/rack@>=0.4 <2.2.8.1?severity=moderate&ghsa=GHSA-22f2-v57c-j9cx&cve=CVE-2024-25126&source=osv
 pkg:gem/rack@>=1.1.0 <1.1.5?severity=moderate&ghsa=GHSA-v882-ccj6-jc48&cve=CVE-2013-0184&source=osv
 pkg:gem/rack@>=1.1.0 <1.1.6?severity=moderate&ghsa=GHSA-xc85-32mf-xpv8&cve=CVE-2013-0263&source=osv
@@ -4778,6 +4788,7 @@ pkg:gem/rack@>=3.0.0 <3.1.23?severity=high&ghsa=GHSA-5v64-555j-wjxm&cve=CVE-2026
 pkg:gem/rack@>=3.0.0 <3.1.23?severity=low&ghsa=GHSA-p8x9-v4hv-2w4g&cve=CVE-2026-125108&source=osv
 pkg:gem/rack@>=3.0.0 <3.1.23?severity=moderate&ghsa=GHSA-2j8w-xcrc-x985&cve=CVE-2026-125109&source=osv
 pkg:gem/rack@>=3.0.0 <3.1.23?severity=moderate&ghsa=GHSA-wvg4-6p58-3gh3&cve=CVE-2026-125110&source=osv
+pkg:gem/rack@>=3.0.0 <3.1.24?severity=low&ghsa=GHSA-r243-pfwh-7rpx&cve=CVE-2026-142594&source=osv
 pkg:gem/rack@>=3.0.0.0 <3.0.4.1?severity=high&ghsa=GHSA-65f5-mfpf-vfhj&cve=CVE-2022-44570&source=osv
 pkg:gem/rack@>=3.0.0.0 <3.0.4.1?severity=low&ghsa=GHSA-93pm-5p5f-3ghx&cve=CVE-2022-44571&source=osv
 pkg:gem/rack@>=3.0.0.0 <3.0.4.1?severity=low&ghsa=GHSA-rqv2-275x-2jq5&cve=CVE-2022-44572&source=osv
@@ -4804,6 +4815,7 @@ pkg:gem/rack@>=3.1 <3.1.17?severity=high&ghsa=GHSA-w9pc-fmgc-vxvw&cve=CVE-2025-6
 pkg:gem/rack@>=3.1 <3.1.17?severity=high&ghsa=GHSA-wpv5-97wm-hp9c&cve=CVE-2025-61772&source=osv
 pkg:gem/rack@>=3.1.0 <3.1.16?severity=moderate&ghsa=GHSA-47m2-26rw-j2jw&cve=CVE-2025-49007&source=osv
 pkg:gem/rack@>=3.1.0 <3.1.5?severity=moderate&ghsa=GHSA-cj83-2ww7-mvq7&cve=CVE-2024-39316&source=osv
+pkg:gem/rack@>=3.1.16 <3.1.24?severity=moderate&ghsa=GHSA-frgv-948x-h96g&cve=CVE-2026-142590&source=osv
 pkg:gem/rack@>=3.2 <3.2.2?severity=high&ghsa=GHSA-p543-xpfm-54cp&cve=CVE-2025-61770&source=osv
 pkg:gem/rack@>=3.2 <3.2.2?severity=high&ghsa=GHSA-w9pc-fmgc-vxvw&cve=CVE-2025-61771&source=osv
 pkg:gem/rack@>=3.2 <3.2.2?severity=high&ghsa=GHSA-wpv5-97wm-hp9c&cve=CVE-2025-61772&source=osv
@@ -4828,6 +4840,8 @@ pkg:gem/rack@>=3.2.0 <3.2.8?severity=high&ghsa=GHSA-5v64-555j-wjxm&cve=CVE-2026-
 pkg:gem/rack@>=3.2.0 <3.2.8?severity=low&ghsa=GHSA-p8x9-v4hv-2w4g&cve=CVE-2026-125108&source=osv
 pkg:gem/rack@>=3.2.0 <3.2.8?severity=moderate&ghsa=GHSA-2j8w-xcrc-x985&cve=CVE-2026-125109&source=osv
 pkg:gem/rack@>=3.2.0 <3.2.8?severity=moderate&ghsa=GHSA-wvg4-6p58-3gh3&cve=CVE-2026-125110&source=osv
+pkg:gem/rack@>=3.2.0 <3.2.9?severity=low&ghsa=GHSA-r243-pfwh-7rpx&cve=CVE-2026-142594&source=osv
+pkg:gem/rack@>=3.2.0 <3.2.9?severity=moderate&ghsa=GHSA-frgv-948x-h96g&cve=CVE-2026-142590&source=osv
 pkg:gem/rack_envinspector@0.1?severity=critical&ghsa=GHSA-2fgg-6vc4-ch7w&id=MAL-2024-7007&source=osv
 pkg:gem/radiant@1.1.4?severity=moderate&ghsa=GHSA-gp82-xr77-88f4&cve=CVE-2018-7261&source=osv
 pkg:gem/radiant@>=0 <=1.1.4?severity=moderate&ghsa=GHSA-mvw8-v767-qhjm&cve=CVE-2018-5216&source=osv

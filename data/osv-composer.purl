@@ -1,4 +1,4 @@
-# generated: 2026-12-02T10:01:51Z
+# generated: 2026-12-03T14:25:13Z
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=osv
 pkg:composer/adaptcms/adaptcms@>=0 <=1.3?severity=high&ghsa=GHSA-qrw3-mq8r-cq7q&cve=CVE-2008-4524&source=osv
 pkg:composer/adawolfa/isdoc@>=0 <1.4.0?severity=moderate&ghsa=GHSA-xg43-5579-qw6v&source=osv&fixed=
@@ -3684,6 +3684,8 @@ pkg:composer/laravel/framework@>=0 <12.60.0?severity=high&ghsa=GHSA-5vg9-5847-vv
 pkg:composer/laravel/framework@>=0 <12.61.1?severity=moderate&ghsa=GHSA-crmm-hgp2-wgrp&source=osv
 pkg:composer/laravel/framework@>=0 <12.69.0?severity=low&ghsa=GHSA-jh5r-qr3c-85q8&cve=CVE-2026-102279&source=osv
 pkg:composer/laravel/framework@>=0 <12.71.0?severity=low&ghsa=GHSA-63hm-g96r-2m2q&cve=CVE-2026-128083&source=osv
+pkg:composer/laravel/framework@>=0 <12.73.0?severity=moderate&ghsa=GHSA-cq3g-fj94-c8p3&cve=CVE-2026-142611&source=osv
+pkg:composer/laravel/framework@>=0 <12.74.0?severity=high&ghsa=GHSA-8h64-cpq2-9h2g&cve=CVE-2026-142612&source=osv
 pkg:composer/laravel/framework@>=0 <5.5.10?severity=moderate&ghsa=GHSA-c2v7-j5gq-wcq4&cve=CVE-2017-14775&source=osv
 pkg:composer/laravel/framework@>=0 <5.5.40?severity=moderate&ghsa=GHSA-7852-w36x-6mf6&source=osv
 pkg:composer/laravel/framework@>=0 <5.8.17?severity=high&ghsa=GHSA-w2pm-r78h-4m7v&cve=CVE-2020-19316&source=osv
@@ -3707,7 +3709,9 @@ pkg:composer/laravel/framework@>=13.0.0 <13.12.0?severity=moderate&ghsa=GHSA-crm
 pkg:composer/laravel/framework@>=13.0.0 <13.27.0?severity=critical&ghsa=GHSA-f9x3-7vq9-cph6&cve=CVE-2026-114509&source=osv
 pkg:composer/laravel/framework@>=13.0.0 <13.27.0?severity=moderate&ghsa=GHSA-5wcm-3v2w-8362&cve=CVE-2026-114508&source=osv
 pkg:composer/laravel/framework@>=13.0.0 <13.30.0?severity=low&ghsa=GHSA-jh5r-qr3c-85q8&cve=CVE-2026-102279&source=osv
+pkg:composer/laravel/framework@>=13.0.0 <13.38.0?severity=high&ghsa=GHSA-8h64-cpq2-9h2g&cve=CVE-2026-142612&source=osv
 pkg:composer/laravel/framework@>=13.0.0 <13.40.0?severity=low&ghsa=GHSA-63hm-g96r-2m2q&cve=CVE-2026-128083&source=osv
+pkg:composer/laravel/framework@>=13.0.0 <13.43.0?severity=moderate&ghsa=GHSA-cq3g-fj94-c8p3&cve=CVE-2026-142611&source=osv
 pkg:composer/laravel/framework@>=4.0.0 <4.1.26?severity=moderate&ghsa=GHSA-p62r-7637-3wwc&source=osv
 pkg:composer/laravel/framework@>=4.0.0 <4.1.29?severity=moderate&ghsa=GHSA-rj3w-99gc-8j58&source=osv
 pkg:composer/laravel/framework@>=4.1.0 <6.18.31?severity=critical&ghsa=GHSA-qm5c-m76r-2hfr&source=osv
@@ -11109,6 +11113,7 @@ pkg:composer/tastyigniter/tastyigniter@>=0 <4.3.1?severity=high&ghsa=GHSA-rj59-9
 pkg:composer/tastyigniter/tastyigniter@>=0 <4.3.1?severity=moderate&ghsa=GHSA-mqg7-fw3f-mhp7&cve=CVE-2026-69177&source=osv
 pkg:composer/tastyigniter/tastyigniter@>=0 <=3.7.7?severity=low&ghsa=GHSA-4vrf-42cm-7xfw&cve=CVE-2025-61417&source=osv
 pkg:composer/tastyigniter/ti-ext-payregister@>=0 <4.3.1?severity=high&ghsa=GHSA-whc7-2g23-hfwj&cve=CVE-2026-134021&source=osv
+pkg:composer/tastyigniter/ti-ext-payregister@>=4.0.0 <4.3.1?severity=high&ghsa=GHSA-v7c9-gjc9-fv7g&cve=CVE-2026-69180&source=osv&fixed=
 pkg:composer/tastyigniter/ti-ext-user@>=0 <4.2.0?severity=high&ghsa=GHSA-46f8-hgf3-9p6m&cve=CVE-2026-134023&source=osv
 pkg:composer/tastyigniter/ti-ext-user@>=0 <4.2.0?severity=low&ghsa=GHSA-w5x6-r6v9-m8mg&cve=CVE-2026-134022&source=osv
 pkg:composer/tastyigniter/ti-theme-orange@>=0 <4.3.0?severity=low&ghsa=GHSA-w5x6-r6v9-m8mg&cve=CVE-2026-134022&source=osv
@@ -11435,6 +11440,7 @@ pkg:composer/typo3/cms-backend@>=10.0.0 <10.4.46?severity=low&ghsa=GHSA-ffcv-v6p
 pkg:composer/typo3/cms-backend@>=10.0.0 <10.4.46?severity=low&ghsa=GHSA-rf5m-h8q9-9w6q&cve=CVE-2024-47780&source=osv
 pkg:composer/typo3/cms-backend@>=10.0.0 <10.4.55?severity=moderate&ghsa=GHSA-5j7q-wmh7-cqhg&cve=CVE-2025-59020&source=osv
 pkg:composer/typo3/cms-backend@>=10.0.0 <12.4.37?severity=moderate&ghsa=GHSA-2fhw-2j7m-mr4m&cve=CVE-2025-59017&source=osv
+pkg:composer/typo3/cms-backend@>=10.0.0 <=10.4.37?severity=moderate&ghsa=GHSA-x5pg-547h-6r2p&cve=CVE-2026-77132&source=osv
 pkg:composer/typo3/cms-backend@>=11.0.0 <11.1.1?severity=moderate&ghsa=GHSA-fjh3-g8gq-9q92&cve=CVE-2021-21340&source=osv
 pkg:composer/typo3/cms-backend@>=11.0.0 <11.1.1?severity=moderate&ghsa=GHSA-x7hc-x7fm-f7qh&cve=CVE-2021-21370&source=osv
 pkg:composer/typo3/cms-backend@>=11.0.0 <11.5.40?severity=low&ghsa=GHSA-ffcv-v6pw-qhrp&cve=CVE-2024-34537&source=osv
@@ -11444,6 +11450,7 @@ pkg:composer/typo3/cms-backend@>=11.0.0 <11.5.51?severity=moderate&ghsa=GHSA-2j5
 pkg:composer/typo3/cms-backend@>=11.0.0 <11.5.51?severity=moderate&ghsa=GHSA-q93m-25xv-94hh&cve=CVE-2026-47351&source=osv
 pkg:composer/typo3/cms-backend@>=11.0.0 <12.4.37?severity=moderate&ghsa=GHSA-2fhw-2j7m-mr4m&cve=CVE-2025-59017&source=osv
 pkg:composer/typo3/cms-backend@>=11.0.0 <12.4.37?severity=moderate&ghsa=GHSA-xrcq-533q-8rxw&cve=CVE-2025-59014&source=osv
+pkg:composer/typo3/cms-backend@>=11.0.0 <=11.5.41?severity=moderate&ghsa=GHSA-x5pg-547h-6r2p&cve=CVE-2026-77132&source=osv
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.21?severity=low&ghsa=GHSA-ffcv-v6pw-qhrp&cve=CVE-2024-34537&source=osv
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.21?severity=low&ghsa=GHSA-rf5m-h8q9-9w6q&cve=CVE-2024-47780&source=osv
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.31?severity=high&ghsa=GHSA-744g-7qm9-hjh9&cve=CVE-2025-47941&source=osv
@@ -11453,6 +11460,7 @@ pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.37?severity=moderate&ghsa=GHSA-xrc
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.41?severity=moderate&ghsa=GHSA-5j7q-wmh7-cqhg&cve=CVE-2025-59020&source=osv
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.46?severity=moderate&ghsa=GHSA-2j54-93q2-3hjq&cve=CVE-2026-47352&source=osv
 pkg:composer/typo3/cms-backend@>=12.0.0 <12.4.46?severity=moderate&ghsa=GHSA-q93m-25xv-94hh&cve=CVE-2026-47351&source=osv
+pkg:composer/typo3/cms-backend@>=12.0.0 <=12.4.45?severity=moderate&ghsa=GHSA-x5pg-547h-6r2p&cve=CVE-2026-77132&source=osv
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.3.1?severity=low&ghsa=GHSA-ffcv-v6pw-qhrp&cve=CVE-2024-34537&source=osv
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.3.1?severity=low&ghsa=GHSA-rf5m-h8q9-9w6q&cve=CVE-2024-47780&source=osv
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.12?severity=high&ghsa=GHSA-744g-7qm9-hjh9&cve=CVE-2025-47941&source=osv
@@ -11463,9 +11471,11 @@ pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.23?severity=moderate&ghsa=GHSA-5j7
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.31?severity=moderate&ghsa=GHSA-2j54-93q2-3hjq&cve=CVE-2026-47352&source=osv
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.31?severity=moderate&ghsa=GHSA-q93m-25xv-94hh&cve=CVE-2026-47351&source=osv
 pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.34?severity=high&ghsa=GHSA-68jx-f42c-7599&cve=CVE-2026-19418&source=osv
+pkg:composer/typo3/cms-backend@>=13.0.0 <13.4.35?severity=moderate&ghsa=GHSA-x5pg-547h-6r2p&cve=CVE-2026-77132&source=osv
 pkg:composer/typo3/cms-backend@>=14.0.0 <14.0.2?severity=moderate&ghsa=GHSA-5j7q-wmh7-cqhg&cve=CVE-2025-59020&source=osv
 pkg:composer/typo3/cms-backend@>=14.0.0 <14.3.3?severity=moderate&ghsa=GHSA-2j54-93q2-3hjq&cve=CVE-2026-47352&source=osv
 pkg:composer/typo3/cms-backend@>=14.0.0 <14.3.3?severity=moderate&ghsa=GHSA-q93m-25xv-94hh&cve=CVE-2026-47351&source=osv
+pkg:composer/typo3/cms-backend@>=14.0.0 <14.3.7?severity=moderate&ghsa=GHSA-x5pg-547h-6r2p&cve=CVE-2026-77132&source=osv
 pkg:composer/typo3/cms-backend@>=14.2.0 <14.3.0?severity=high&ghsa=GHSA-xvv6-p4wf-mvx7&cve=CVE-2026-6553&source=osv
 pkg:composer/typo3/cms-backend@>=4.1.0 <4.1.13?severity=high&ghsa=GHSA-3cqw-pxgr-jhrm&cve=CVE-2009-3631&source=osv
 pkg:composer/typo3/cms-backend@>=4.1.0 <4.1.13?severity=low&ghsa=GHSA-g857-p997-wx7w&cve=CVE-2009-3629&source=osv
@@ -12020,6 +12030,7 @@ pkg:composer/typo3/cms-install@>=4.4.0 <4.4.1?severity=moderate&ghsa=GHSA-c7xr-7
 pkg:composer/typo3/cms-install@>=4.4.0 <4.4.1?severity=moderate&ghsa=GHSA-gqmh-5xmq-3fhg&cve=CVE-2010-3671&source=osv
 pkg:composer/typo3/cms-install@>=4.4.0 <4.4.5?severity=low&ghsa=GHSA-9hh2-8cw6-hfv7&cve=CVE-2010-5100&source=osv
 pkg:composer/typo3/cms-lowlevel@>=11.0.0 <11.5.42?severity=moderate&ghsa=GHSA-8mv3-37rc-pvxj&cve=CVE-2024-55945&source=osv
+pkg:composer/typo3/cms-lowlevel@>=14.2.0 <14.3.7?severity=high&ghsa=GHSA-8jw7-8qw5-gqr3&cve=CVE-2026-85400&source=osv
 pkg:composer/typo3/cms-recordlist@>=11.0.0 <12.4.37?severity=moderate&ghsa=GHSA-j8vm-7q52-2m2m&cve=CVE-2025-59019&source=osv
 pkg:composer/typo3/cms-recycler@>=0 <10.4.57?severity=moderate&ghsa=GHSA-f34x-rx2w-7pm3&cve=CVE-2026-47349&source=osv
 pkg:composer/typo3/cms-recycler@>=10.0.0 <10.4.55?severity=high&ghsa=GHSA-p52w-7rhw-9m67&cve=CVE-2025-59022&source=osv
