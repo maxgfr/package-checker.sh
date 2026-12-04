@@ -1,4 +1,4 @@
-# generated: 2026-12-03T14:25:13Z
+# generated: 2026-12-04T12:51:58Z
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=ghsa
 pkg:maven/aendter.jenkins.plugins/filesystem-list-parameter-plugin@>=0 <0.0.15?severity=moderate&ghsa=GHSA-fwxq-3f52-5cmc&cve=CVE-2024-54004&source=ghsa
 pkg:maven/aendter.jenkins.plugins/filesystem-list-parameter-plugin@>=0 <=0.0.7?severity=high&ghsa=GHSA-x95w-qf3m-pqpx&cve=CVE-2022-34187&source=ghsa
@@ -760,8 +760,8 @@ pkg:maven/com.googlecode.aviator/aviator@>=5.2.1 <=5.2.7?severity=critical&ghsa=
 pkg:maven/com.googlecode.guava-osgi/guava-osgi@>=0 <=11.0.1?severity=moderate&ghsa=GHSA-mvr2-9pj6-7w5j&cve=CVE-2018-10237&source=ghsa
 pkg:maven/com.googlecode.gwtupload/gwtupload@>=0 <=1.0.3?severity=moderate&ghsa=GHSA-5chj-xprr-7qqx&cve=CVE-2020-9447&source=ghsa
 pkg:maven/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer@>=0 <20211018.1?severity=critical&ghsa=GHSA-3w73-fmf3-hg5c&cve=CVE-2021-42575&source=ghsa
+pkg:maven/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer@>=0 <20260101.1?severity=high&ghsa=GHSA-g9gq-3pfx-2gw2&cve=CVE-2025-66021&source=ghsa
 pkg:maven/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer@>=0 <88?severity=low&ghsa=GHSA-pcm9-fp55-563v&cve=CVE-2011-4457&source=ghsa
-pkg:maven/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer@>=20240325.1 <20260101.1?severity=high&ghsa=GHSA-g9gq-3pfx-2gw2&cve=CVE-2025-66021&source=ghsa
 pkg:maven/com.googlecode.plist/dd-plist@>=0 <1.18?severity=high&ghsa=GHSA-4jx2-hvqw-93j9&cve=CVE-2016-15026&source=ghsa
 pkg:maven/com.googlecode.wicket-jquery-ui/wicket-jquery-ui-parent@>=0 <6.28.1?severity=moderate&ghsa=GHSA-pwpc-hqq2-hx2x&cve=CVE-2017-15719&source=ghsa
 pkg:maven/com.googlecode.wicket-jquery-ui/wicket-jquery-ui-parent@>=0 <6.29.1?severity=moderate&ghsa=GHSA-pjv3-rh6v-2pj8&cve=CVE-2018-1325&source=ghsa
@@ -6133,6 +6133,7 @@ pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.55?severity=high&g
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.55?severity=low&ghsa=GHSA-9m89-8frq-c98c&cve=CVE-2026-43514&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.56?severity=high&ghsa=GHSA-h792-v28v-ppgr&cve=CVE-2026-53404&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.56?severity=moderate&ghsa=GHSA-5v3h-fjv2-54fg&cve=CVE-2026-55956&source=ghsa
+pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.57?severity=critical&ghsa=GHSA-hcjr-322h-429r&cve=CVE-2026-59083&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.58?severity=critical&ghsa=GHSA-9xv2-5v5q-p794&cve=CVE-2026-65905&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.58?severity=critical&ghsa=GHSA-gcx9-497g-6cp6&cve=CVE-2026-65182&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=10.1.0-M1 <10.1.58?severity=critical&ghsa=GHSA-h3x4-894j-xpx5&cve=CVE-2026-68525&source=ghsa
@@ -6156,6 +6157,7 @@ pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.22?severity=high&g
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.22?severity=low&ghsa=GHSA-9m89-8frq-c98c&cve=CVE-2026-43514&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.23?severity=high&ghsa=GHSA-h792-v28v-ppgr&cve=CVE-2026-53404&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.23?severity=moderate&ghsa=GHSA-5v3h-fjv2-54fg&cve=CVE-2026-55956&source=ghsa
+pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.24?severity=critical&ghsa=GHSA-hcjr-322h-429r&cve=CVE-2026-59083&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.25?severity=critical&ghsa=GHSA-9xv2-5v5q-p794&cve=CVE-2026-65905&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.25?severity=critical&ghsa=GHSA-gcx9-497g-6cp6&cve=CVE-2026-65182&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=11.0.0-M1 <11.0.25?severity=critical&ghsa=GHSA-h3x4-894j-xpx5&cve=CVE-2026-68525&source=ghsa
@@ -6205,6 +6207,7 @@ pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=critical&
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=critical&ghsa=GHSA-9xv2-5v5q-p794&cve=CVE-2026-65905&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=critical&ghsa=GHSA-gcx9-497g-6cp6&cve=CVE-2026-65182&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=critical&ghsa=GHSA-h3x4-894j-xpx5&cve=CVE-2026-68525&source=ghsa
+pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=critical&ghsa=GHSA-hcjr-322h-429r&cve=CVE-2026-59083&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=high&ghsa=GHSA-5j33-cvvr-w245&cve=CVE-2024-50379&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=high&ghsa=GHSA-7895-gffq-w6jq&cve=CVE-2026-55957&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=8.5.0 <=8.5.100?severity=high&ghsa=GHSA-h3gc-qfqq-6h8f&cve=CVE-2025-48988&source=ghsa
@@ -6240,6 +6243,7 @@ pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.107?severity=high&gh
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.110?severity=low&ghsa=GHSA-hgrr-935x-pq79&cve=CVE-2025-61795&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.119?severity=high&ghsa=GHSA-h792-v28v-ppgr&cve=CVE-2026-53404&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.119?severity=moderate&ghsa=GHSA-5v3h-fjv2-54fg&cve=CVE-2026-55956&source=ghsa
+pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.120?severity=critical&ghsa=GHSA-hcjr-322h-429r&cve=CVE-2026-59083&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.121?severity=critical&ghsa=GHSA-9xv2-5v5q-p794&cve=CVE-2026-65905&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.1?severity=high&ghsa=GHSA-xjgh-84hx-56c5&cve=CVE-2017-12617&source=ghsa
 pkg:maven/org.apache.tomcat/tomcat-catalina@>=9.0.0.M1 <9.0.98?severity=high&ghsa=GHSA-5j33-cvvr-w245&cve=CVE-2024-50379&source=ghsa
@@ -11942,6 +11946,7 @@ pkg:maven/org.springframework/spring-web@>=0 <5.3.34?severity=high&ghsa=GHSA-2wr
 pkg:maven/org.springframework/spring-web@>=0 <5.3.38?severity=moderate&ghsa=GHSA-2rmj-mq67-h97g&cve=CVE-2024-38809&source=ghsa
 pkg:maven/org.springframework/spring-web@>=0 <6.0.0?severity=critical&ghsa=GHSA-4wrc-f8pq-fpqp&cve=CVE-2016-1000027&source=ghsa
 pkg:maven/org.springframework/spring-web@>=0 <=5.2.25.RELEASE?severity=high&ghsa=GHSA-ccgv-vj62-xf9h&cve=CVE-2024-22243&source=ghsa
+pkg:maven/org.springframework/spring-web@>=0 <=5.2.25.RELEASE?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-web@>=0 <=5.3.40?severity=moderate&ghsa=GHSA-4gc7-5j7h-4qph&cve=CVE-2024-38820&source=ghsa
 pkg:maven/org.springframework/spring-web@>=4.0.0 <4.1.7?severity=moderate&ghsa=GHSA-6v7w-535j-rq5m&cve=CVE-2015-3192&source=ghsa
 pkg:maven/org.springframework/spring-web@>=4.3.0 <4.3.18?severity=moderate&ghsa=GHSA-9gcm-f4x3-8jpw&cve=CVE-2018-11039&source=ghsa
@@ -11950,10 +11955,12 @@ pkg:maven/org.springframework/spring-web@>=5.0.0.RC2 <5.0.0.RC3?severity=moderat
 pkg:maven/org.springframework/spring-web@>=5.2.0 <5.2.15?severity=high&ghsa=GHSA-gfwj-fwqj-fp3v&cve=CVE-2021-22118&source=ghsa
 pkg:maven/org.springframework/spring-web@>=5.3.0 <5.3.32?severity=high&ghsa=GHSA-ccgv-vj62-xf9h&cve=CVE-2024-22243&source=ghsa
 pkg:maven/org.springframework/spring-web@>=5.3.0 <5.3.7?severity=high&ghsa=GHSA-gfwj-fwqj-fp3v&cve=CVE-2021-22118&source=ghsa
+pkg:maven/org.springframework/spring-web@>=5.3.0 <=5.3.39?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.0 <6.0.17?severity=high&ghsa=GHSA-ccgv-vj62-xf9h&cve=CVE-2024-22243&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.0 <6.0.18?severity=high&ghsa=GHSA-hgjh-9rj2-g67j&cve=CVE-2024-22259&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.0 <6.0.19?severity=high&ghsa=GHSA-2wrp-6fg6-hmc5&cve=CVE-2024-22262&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.0 <6.0.23?severity=moderate&ghsa=GHSA-2rmj-mq67-h97g&cve=CVE-2024-38809&source=ghsa
+pkg:maven/org.springframework/spring-web@>=6.0.0 <=6.0.23?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.0 <=6.0.24?severity=moderate&ghsa=GHSA-4gc7-5j7h-4qph&cve=CVE-2024-38820&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.0.5 <=6.0.23?severity=moderate&ghsa=GHSA-6r3c-xf4w-jxjm&cve=CVE-2025-41234&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.12?severity=moderate&ghsa=GHSA-2rmj-mq67-h97g&cve=CVE-2024-38809&source=ghsa
@@ -11962,9 +11969,12 @@ pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.21?severity=moderate&ghsa=
 pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.4?severity=high&ghsa=GHSA-ccgv-vj62-xf9h&cve=CVE-2024-22243&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.5?severity=high&ghsa=GHSA-hgjh-9rj2-g67j&cve=CVE-2024-22259&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.6?severity=high&ghsa=GHSA-2wrp-6fg6-hmc5&cve=CVE-2024-22262&source=ghsa
+pkg:maven/org.springframework/spring-web@>=6.1.0 <=6.1.21?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.2.0 <6.2.19?severity=moderate&ghsa=GHSA-7m2p-62gw-p8qq&cve=CVE-2026-41854&source=ghsa
 pkg:maven/org.springframework/spring-web@>=6.2.0 <6.2.8?severity=moderate&ghsa=GHSA-6r3c-xf4w-jxjm&cve=CVE-2025-41234&source=ghsa
+pkg:maven/org.springframework/spring-web@>=6.2.0 <=6.2.19?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-web@>=7.0.0 <7.0.8?severity=moderate&ghsa=GHSA-7m2p-62gw-p8qq&cve=CVE-2026-41854&source=ghsa
+pkg:maven/org.springframework/spring-web@>=7.0.0-M1 <7.0.9?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=ghsa
 pkg:maven/org.springframework/spring-webflux@>=0 <5.2.20.RELEASE?severity=critical&ghsa=GHSA-36p3-wjmg-h94x&cve=CVE-2022-22965&source=ghsa
 pkg:maven/org.springframework/spring-webflux@>=0 <=5.3.39?severity=high&ghsa=GHSA-x23c-287f-qqv5&cve=CVE-2026-41842&source=ghsa
 pkg:maven/org.springframework/spring-webflux@>=0 <=5.3.39?severity=moderate&ghsa=GHSA-4hfh-6x8g-gwpp&cve=CVE-2026-41839&source=ghsa

@@ -1,4 +1,4 @@
-# generated: 2026-12-03T14:25:13Z
+# generated: 2026-12-04T12:51:58Z
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
 pkg:pypi/0requests@0.0.1?severity=critical&id=MAL-2026-15859&source=osv
 pkg:pypi/0x000testqwe@5.20.4?severity=critical&id=MAL-2025-6428&source=osv
@@ -200,6 +200,7 @@ pkg:pypi/agent-framework@1.26.2?severity=critical&id=MAL-2026-20101&source=osv
 pkg:pypi/agent-framework@1.26.2?severity=unknown&id=PYSEC-2026-4388&source=osv
 pkg:pypi/agent-user-generate@1.6.7?severity=critical&id=MAL-2024-11517&source=osv
 pkg:pypi/agent-vx@0.1.0?severity=critical&id=MAL-2026-17755&source=osv
+pkg:pypi/agenta@>=0 <0.122.5?severity=high&ghsa=GHSA-96p7-33vc-xgf2&cve=CVE-2026-142652&source=osv
 pkg:pypi/agenta@>=0 <0.48.1?severity=critical&ghsa=GHSA-pmgp-2m3v-34mq&cve=CVE-2026-27952&id=PYSEC-2026-6&source=osv
 pkg:pypi/agenta@>=0 <0.86.8?severity=high&ghsa=GHSA-cfr2-mp74-3763&cve=CVE-2026-27961&id=PYSEC-2026-7&source=osv
 pkg:pypi/agentaix@0.1.0?severity=critical&id=MAL-2026-17752&source=osv
@@ -3692,8 +3693,8 @@ pkg:pypi/certifi@>=2015.4.28 <2023.7.22?severity=high&ghsa=GHSA-xqr8-7jwr-rhp7&c
 pkg:pypi/certifi@>=2015.4.28 <2023.7.22?severity=unknown&ghsa=GHSA-xqr8-7jwr-rhp7&cve=CVE-2023-37920&id=PYSEC-2023-135&source=osv
 pkg:pypi/certifi@>=2017.11.05 <2022.12.07?severity=moderate&ghsa=GHSA-43fp-rhv2-5gv8&cve=CVE-2022-23491&source=osv
 pkg:pypi/certifi@>=2017.11.5 <2022.12.7?severity=unknown&ghsa=GHSA-43fp-rhv2-5gv8&cve=CVE-2022-23491&id=PYSEC-2022-42986&source=osv
-pkg:pypi/certifi@>=2019.03.09 <2026.10.18?severity=critical&ghsa=GHSA-6q48-6c7w-9gw2&source=osv
-pkg:pypi/certifi@>=2019.03.09 <2026.10.18?severity=unknown&ghsa=GHSA-6q48-6c7w-9gw2&id=PYSEC-2026-4320&source=osv
+pkg:pypi/certifi@>=2019.03.09 <2026.10.18?severity=critical&ghsa=GHSA-6q48-6c7w-9gw2&cve=CVE-2026-144304&source=osv
+pkg:pypi/certifi@>=2019.03.09 <2026.10.18?severity=unknown&ghsa=GHSA-6q48-6c7w-9gw2&cve=CVE-2026-144304&id=PYSEC-2026-4320&source=osv
 pkg:pypi/certifi@>=2021.5.30 <2024.7.4?severity=high&ghsa=GHSA-248v-346w-9cwc&cve=CVE-2024-39689&id=PYSEC-2024-230&source=osv
 pkg:pypi/certifi@>=2021.5.30 <2024.7.4?severity=low&ghsa=GHSA-248v-346w-9cwc&cve=CVE-2024-39689&source=osv
 pkg:pypi/certifia@2022.12.7?severity=critical&id=MAL-2025-41631&source=osv
@@ -10564,6 +10565,7 @@ pkg:pypi/hermes-agent@>=0 <=0.19.0?severity=high&ghsa=GHSA-xq8w-9jvx-gm3v&cve=CV
 pkg:pypi/hermes-agent@>=0 <=0.19.0?severity=moderate&ghsa=GHSA-pmqc-57g8-c22c&cve=CVE-2026-10224&id=PYSEC-2026-3576&source=osv
 pkg:pypi/hermes-agent@>=0 <=0.19.0?severity=moderate&ghsa=GHSA-pmqc-57g8-c22c&cve=CVE-2026-10224&source=osv
 pkg:pypi/hermes-agent@>=0 <=0.19.0?severity=moderate&ghsa=GHSA-xq8w-9jvx-gm3v&cve=CVE-2026-10221&source=osv
+pkg:pypi/hermes-agent@>=0.15.0 <=0.19.0?severity=low&ghsa=GHSA-5p65-6hm5-c89p&cve=CVE-2026-14625&source=osv
 pkg:pypi/hermes@>=0.8.1 <0.9.1?severity=moderate&ghsa=GHSA-jm5j-jfrm-hm23&cve=CVE-2026-22798&id=PYSEC-2026-1449&source=osv
 pkg:pypi/hermes@>=0.8.1 <0.9.1?severity=moderate&ghsa=GHSA-jm5j-jfrm-hm23&cve=CVE-2026-22798&source=osv
 pkg:pypi/heroku-tl@2.1.0?severity=critical&id=MAL-2025-2967&source=osv
@@ -15845,6 +15847,8 @@ pkg:pypi/modelize@1?severity=critical&id=MAL-2024-5373&source=osv
 pkg:pypi/modelscope@>=0 <1.27.0?severity=high&ghsa=GHSA-fhhq-h4hg-549x&cve=CVE-2025-51427&id=PYSEC-2026-2663&source=osv
 pkg:pypi/modelscope@>=0 <1.27.0?severity=high&ghsa=GHSA-fhhq-h4hg-549x&cve=CVE-2025-51427&source=osv
 pkg:pypi/modelworks@0.1.0?severity=critical&id=MAL-2026-18162&source=osv
+pkg:pypi/modern-csv@0.1.0?severity=critical&id=MAL-2026-21051&source=osv
+pkg:pypi/modern-csv@0.5.0?severity=critical&id=MAL-2026-21051&source=osv
 pkg:pypi/modernreqs@2.3.5?severity=critical&id=MAL-2024-10048&source=osv
 pkg:pypi/modoboa-dmarc@>=0 <1.2.0?severity=high&ghsa=GHSA-vc42-mgr2-w34r&cve=CVE-2019-19702&source=osv
 pkg:pypi/modoboa-dmarc@>=0 <1.2.0?severity=unknown&ghsa=GHSA-vc42-mgr2-w34r&cve=CVE-2019-19702&id=PYSEC-2019-105&source=osv
@@ -18512,6 +18516,8 @@ pkg:pypi/openssl-encrypt@>=0 <1.4.0?severity=unknown&ghsa=GHSA-w4j7-wfgw-r52w&cv
 pkg:pypi/openssl-encrypt@>=0 <1.4.0?severity=unknown&ghsa=GHSA-w7gr-9g4g-33mx&cve=CVE-2026-74896&id=PYSEC-2026-3771&source=osv
 pkg:pypi/openssl-encrypt@>=0 <1.4.6?severity=moderate&ghsa=GHSA-vxf9-vwp6-2w43&cve=CVE-2026-74871&id=PYSEC-2026-3976&source=osv
 pkg:pypi/openssl-encrypt@>=0 <1.4.7?severity=unknown&ghsa=GHSA-p9g8-wvh4-2jmx&cve=CVE-2026-74870&id=PYSEC-2026-3956&source=osv
+pkg:pypi/openssl-encrypt@>=0 <1.4.8?severity=low&ghsa=GHSA-p9g8-wvh4-2jmx&cve=CVE-2026-74870&source=osv
+pkg:pypi/openssl-encrypt@>=0 <1.4.8?severity=moderate&ghsa=GHSA-vxf9-vwp6-2w43&cve=CVE-2026-74871&source=osv
 pkg:pypi/openssl-encrypt@>=0 <1.4.9?severity=high&ghsa=GHSA-gw2m-mj6q-59hc&cve=CVE-2026-81698&id=PYSEC-2026-3776&source=osv
 pkg:pypi/openssl-encrypt@>=0 <1.4.9?severity=moderate&ghsa=GHSA-7fhx-8rmv-qjj3&cve=CVE-2026-81686&id=PYSEC-2026-3794&source=osv
 pkg:pypi/openssl-encrypt@>=0 <1.4.9?severity=moderate&ghsa=GHSA-8gmx-w9m8-vx7q&cve=CVE-2026-81706&id=PYSEC-2026-3781&source=osv
@@ -26357,6 +26363,10 @@ pkg:pypi/sap-ai-sdk-base@>=0 <=420?severity=high&ghsa=GHSA-xxhh-59gh-6ffx&cve=CV
 pkg:pypi/sap-quarterly-report@1.0.0?severity=critical&id=MAL-2026-14556&source=osv
 pkg:pypi/sap-xssec@>=0 <4.1.0?severity=critical&ghsa=GHSA-6mjg-37cp-42x5&cve=CVE-2023-50423&id=PYSEC-2023-261&source=osv
 pkg:pypi/sap-xssec@>=0 <4.1.0?severity=critical&ghsa=GHSA-6mjg-37cp-42x5&cve=CVE-2023-50423&source=osv
+pkg:pypi/saql4l@1.0.5?severity=critical&id=MAL-2026-21086&source=osv
+pkg:pypi/saql4l@1.1.0?severity=critical&id=MAL-2026-21086&source=osv
+pkg:pypi/saql4l@1.1.1?severity=critical&id=MAL-2026-21086&source=osv
+pkg:pypi/saql4l@1.1.3?severity=critical&id=MAL-2026-21086&source=osv
 pkg:pypi/saywh11222@0.0.1?severity=critical&id=MAL-2024-9022&source=osv
 pkg:pypi/saywh222@0.0.1?severity=critical&id=MAL-2024-9005&source=osv
 pkg:pypi/saywhu@0.0.1?severity=critical&id=MAL-2024-9002&source=osv
