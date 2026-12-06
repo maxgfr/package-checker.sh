@@ -1,3 +1,9 @@
+## [1.18.0](https://github.com/maxgfr/package-checker.sh/compare/v1.17.39...v1.18.0) (2026-12-06)
+
+### Features
+
+* expand dependency scanning and CI coverage ([7f4a6d8](https://github.com/maxgfr/package-checker.sh/commit/7f4a6d8024d9ffadaf9717e43dbbbc1e2e738350))
+
 ## [1.17.39](https://github.com/maxgfr/package-checker.sh/compare/v1.17.38...v1.17.39) (2026-12-06)
 
 ### Bug Fixes
