@@ -1,4 +1,4 @@
-# generated: 2026-12-05T19:50:39Z
+# generated: 2026-12-06T05:42:14Z
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
 pkg:pypi/0requests@0.0.1?severity=critical&id=MAL-2026-15859&source=osv
 pkg:pypi/0x000testqwe@5.20.4?severity=critical&id=MAL-2025-6428&source=osv
@@ -4541,6 +4541,7 @@ pkg:pypi/composio-openai@>=0.5.40 <0.6.9?severity=moderate&ghsa=GHSA-8h93-28hg-f
 pkg:pypi/composio@>=0 <=0.7.20?severity=high&ghsa=GHSA-3mwv-j45g-vp3w&cve=CVE-2025-56427&id=PYSEC-2026-1262&source=osv
 pkg:pypi/composio@>=0 <=0.7.20?severity=moderate&ghsa=GHSA-3mwv-j45g-vp3w&cve=CVE-2025-56427&source=osv
 pkg:pypi/compresai@94.6?severity=critical&id=MAL-2024-10637&source=osv
+pkg:pypi/compress-template@0.4.6?severity=critical&id=MAL-2026-21158&source=osv
 pkg:pypi/compressa@94.6?severity=critical&id=MAL-2024-10638&source=osv
 pkg:pypi/compressi@94.6?severity=critical&id=MAL-2024-10639&source=osv
 pkg:pypi/compute-st-speed@0.1?severity=critical&id=MAL-2025-191703&source=osv
@@ -13934,7 +13935,7 @@ pkg:pypi/litellm@>=0 <1.82.0?severity=low&ghsa=GHSA-72m8-9m7m-h278&cve=CVE-2026-
 pkg:pypi/litellm@>=0 <1.82.0?severity=unknown&ghsa=GHSA-72m8-9m7m-h278&cve=CVE-2026-59821&id=PYSEC-2026-3478&source=osv
 pkg:pypi/litellm@>=0 <1.83.0?severity=critical&ghsa=GHSA-jjhc-v7c2-5hh6&cve=CVE-2026-35030&source=osv
 pkg:pypi/litellm@>=0 <1.83.0?severity=high&ghsa=GHSA-53mr-6c8q-9789&cve=CVE-2026-35029&source=osv
-pkg:pypi/litellm@>=0 <1.83.0?severity=high&ghsa=GHSA-69x8-hrgq-fjj8&source=osv
+pkg:pypi/litellm@>=0 <1.83.0?severity=high&ghsa=GHSA-69x8-hrgq-fjj8&cve=CVE-2026-145676&source=osv
 pkg:pypi/litellm@>=0 <1.83.0?severity=unknown&ghsa=GHSA-53mr-6c8q-9789&cve=CVE-2026-35029&id=PYSEC-2026-2597&source=osv
 pkg:pypi/litellm@>=0 <1.83.0?severity=unknown&ghsa=GHSA-jjhc-v7c2-5hh6&cve=CVE-2026-35030&id=PYSEC-2026-390&source=osv
 pkg:pypi/litellm@>=0 <1.83.10?severity=high&ghsa=GHSA-wpfp-gwwc-vwq6&cve=CVE-2026-47102&id=PYSEC-2026-2600&source=osv
@@ -13957,7 +13958,7 @@ pkg:pypi/litellm@>=0 <1.84.0?severity=unknown&ghsa=GHSA-4xpc-pv4p-pm3w&cve=CVE-2
 pkg:pypi/litellm@>=0 <1.84.0?severity=unknown&ghsa=GHSA-7488-6r32-c95q&cve=CVE-2026-59822&id=PYSEC-2026-3479&source=osv
 pkg:pypi/litellm@>=0 <1.88.6?severity=moderate&ghsa=GHSA-3cv6-jpf6-8222&cve=CVE-2026-84377&id=PYSEC-2026-4066&source=osv
 pkg:pypi/litellm@>=0 <1.88.6?severity=moderate&ghsa=GHSA-3cv6-jpf6-8222&cve=CVE-2026-84377&source=osv
-pkg:pypi/litellm@>=0 <1.95.0?severity=high&ghsa=GHSA-g5ff-637f-6q2m&source=osv
+pkg:pypi/litellm@>=0 <1.95.0?severity=high&ghsa=GHSA-g5ff-637f-6q2m&cve=CVE-2026-145673&source=osv
 pkg:pypi/litellm@>=0 <=1.27.14?severity=moderate&ghsa=GHSA-8j42-pcfm-3467&cve=CVE-2024-4890&id=PYSEC-2026-1544&source=osv
 pkg:pypi/litellm@>=0 <=1.27.14?severity=moderate&ghsa=GHSA-8j42-pcfm-3467&cve=CVE-2024-4890&source=osv
 pkg:pypi/litellm@>=0 <=1.28.11?severity=high&ghsa=GHSA-7ggm-4rjg-594w&cve=CVE-2024-4264&id=PYSEC-2026-1542&source=osv
@@ -13986,7 +13987,7 @@ pkg:pypi/litellm@>=1.103.0 <1.103.1?severity=high&ghsa=GHSA-7hp6-4w63-5g45&cve=C
 pkg:pypi/litellm@>=1.104.0rc1 <1.104.0rc2?severity=high&ghsa=GHSA-7hp6-4w63-5g45&cve=CVE-2026-114612&source=osv
 pkg:pypi/litellm@>=1.40.3.dev2 <=1.40.12?severity=high&ghsa=GHSA-53gh-p8jc-7rg8&cve=CVE-2024-6825&id=PYSEC-2026-1541&source=osv
 pkg:pypi/litellm@>=1.40.3.dev2 <=1.40.12?severity=high&ghsa=GHSA-53gh-p8jc-7rg8&cve=CVE-2024-6825&source=osv
-pkg:pypi/litellm@>=1.65.5 <1.85.0?severity=moderate&ghsa=GHSA-hhww-mrg2-969h&source=osv
+pkg:pypi/litellm@>=1.65.5 <1.85.0?severity=moderate&ghsa=GHSA-hhww-mrg2-969h&cve=CVE-2026-145674&source=osv
 pkg:pypi/litellm@>=1.74.2 <1.83.7?severity=high&ghsa=GHSA-v4p8-mg3p-g94g&cve=CVE-2026-42271&id=PYSEC-2026-2599&source=osv
 pkg:pypi/litellm@>=1.74.2 <1.83.7?severity=high&ghsa=GHSA-v4p8-mg3p-g94g&cve=CVE-2026-42271&source=osv
 pkg:pypi/litellm@>=1.80.5 <1.83.7?severity=high&ghsa=GHSA-xqmj-j6mv-4862&cve=CVE-2026-42203&source=osv

@@ -1,4 +1,4 @@
-# generated: 2026-12-05T19:50:39Z
+# generated: 2026-12-06T05:42:14Z
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
 pkg:cargo/Simple-Wayland-HotKey-Daemon@>=0 <1.2.0?severity=critical&ghsa=GHSA-p4jg-pccf-h82c&cve=CVE-2022-27815&source=osv
 pkg:cargo/Simple-Wayland-HotKey-Daemon@>=0 <1.2.0?severity=critical&ghsa=GHSA-r3r5-jhw6-4634&cve=CVE-2022-27818&source=osv
@@ -1380,6 +1380,7 @@ pkg:cargo/fulgur@>=0 <0.19.0?severity=high&ghsa=GHSA-j5cx-ph8g-95v3&cve=CVE-2026
 pkg:cargo/fulgur@>=0 <0.26.0?severity=high&ghsa=GHSA-4rf6-qx84-q9fv&cve=CVE-2026-68537&source=osv
 pkg:cargo/fulgur@>=0.0.0-0 <0.19.0?severity=high&ghsa=GHSA-j5cx-ph8g-95v3&cve=CVE-2026-68523&id=RUSTSEC-2026-0200&source=osv
 pkg:cargo/fulgur@>=0.0.0-0 <0.26.0?severity=high&ghsa=GHSA-4rf6-qx84-q9fv&cve=CVE-2026-68537&id=RUSTSEC-2026-0201&source=osv
+pkg:cargo/fulgur@>=0.15.0 <0.27.0?severity=high&ghsa=GHSA-395p-pj7r-jm42&cve=CVE-2026-68538&source=osv
 pkg:cargo/fulgur@>=0.4.4 <0.28.0?severity=high&ghsa=GHSA-vw2v-g4x7-xcqg&cve=CVE-2026-68539&source=osv
 pkg:cargo/fuser@>=0 <0.16.0?severity=high&ghsa=GHSA-cvmj-47v9-35m9&source=osv
 pkg:cargo/fuser@>=0.0.0-0 <0.16.0?severity=unknown&ghsa=GHSA-cvmj-47v9-35m9&id=RUSTSEC-2021-0154&source=osv
@@ -1512,6 +1513,7 @@ pkg:cargo/glib@>=0.15.0 <0.20.0?severity=moderate&ghsa=GHSA-wrw7-89jp-8q8g&sourc
 pkg:cargo/glib@>=0.15.0 <0.20.0?severity=unknown&ghsa=GHSA-wrw7-89jp-8q8g&id=RUSTSEC-2024-0429&source=osv
 pkg:cargo/glsl-layout@>=0 <0.4.0?severity=high&ghsa=GHSA-cx4j-fxr7-jxg8&cve=CVE-2021-25902&source=osv
 pkg:cargo/glsl-layout@>=0.0.0-0 <0.4.0?severity=high&ghsa=GHSA-cx4j-fxr7-jxg8&cve=CVE-2021-25902&id=RUSTSEC-2021-0005&source=osv
+pkg:cargo/gotatun@>=0 <0.10.0?severity=high&ghsa=GHSA-fc57-wfhg-7c2w&cve=CVE-2026-144412&source=osv
 pkg:cargo/grandpa-verifier-primitives@>=0 <0.1.2?severity=critical&ghsa=GHSA-wwx5-gpgr-vxr7&cve=CVE-2025-24800&source=osv
 pkg:cargo/grandpa-verifier@>=0 <0.1.2?severity=critical&ghsa=GHSA-wwx5-gpgr-vxr7&cve=CVE-2025-24800&source=osv
 pkg:cargo/grcov@>=0 <0.8.20?severity=moderate&ghsa=GHSA-qm2p-4w45-v2vr&source=osv
@@ -2712,7 +2714,6 @@ pkg:cargo/rpc-check@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0014&source=osv
 pkg:cargo/rpc-check@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0018&source=osv
 pkg:cargo/rsa@>=0 <0.10.0?severity=moderate&ghsa=GHSA-c38w-74pg-36hr&cve=CVE-2023-49092&source=osv
 pkg:cargo/rsa@>=0 <0.9.10?severity=low&ghsa=GHSA-9c48-w39g-hm26&cve=CVE-2026-21895&source=osv
-pkg:cargo/rsa@>=0 <=0.9.6?severity=moderate&ghsa=GHSA-4grx-2x9w-596c&cve=CVE-2023-49092&source=osv
 pkg:cargo/rsa@>=0.0.0-0 <0.10.0?severity=moderate&ghsa=GHSA-4grx-2x9w-596c&cve=CVE-2023-49092&id=RUSTSEC-2023-0071&source=osv
 pkg:cargo/rssn@>=0 <0.2.9?severity=critical&ghsa=GHSA-9c4h-pwmf-m6fj&cve=CVE-2026-30960&source=osv
 pkg:cargo/rssn@>=0.1.20 <0.2.9?severity=unknown&ghsa=GHSA-9c4h-pwmf-m6fj&cve=CVE-2026-30960&id=RUSTSEC-2026-0038&source=osv
