@@ -1,4 +1,4 @@
-# generated: 2026-12-06T05:42:14Z
+# generated: 2026-12-06T19:50:38Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:githubactions/actions/download-artifact@>=4.0.0 <4.1.3?severity=high&ghsa=GHSA-cxww-7g56-2vh6&source=osv
@@ -26,6 +26,27 @@ pkg:githubactions/fish-shop/syntax-check@>=0 <1.6.12?severity=moderate&ghsa=GHSA
 pkg:githubactions/github/codeql-action@>=2.26.11 <3.0.0?severity=high&ghsa=GHSA-vqf5-2xx6-9wfm&cve=CVE-2025-24362&source=osv&fixed=
 pkg:githubactions/github/codeql-action@>=3.26.11 <3.28.3?severity=high&ghsa=GHSA-vqf5-2xx6-9wfm&cve=CVE-2025-24362&source=osv
 pkg:githubactions/google-github-actions/run-gemini-cli@>=0 <0.1.22?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.10?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.11?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.12?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.13?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.14?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.15?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.16?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.17?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.18?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.19?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.1?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.20?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.21?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.2?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.3?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.4?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.5?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.6?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.7?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.8?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
+pkg:githubactions/google-github-actions/run-gemini-cli@v0.1.9?severity=critical&ghsa=GHSA-wpqr-6v78-jr5g&cve=CVE-2026-12537&source=osv
 pkg:githubactions/gouef/githubtoplanguages@>=0 <1.1.4?severity=high&ghsa=GHSA-c3xh-98xp-6qhf&cve=CVE-2026-58502&source=osv
 pkg:githubactions/gradle/gradle-build-action@>=0 <2.4.2?severity=high&ghsa=GHSA-h3qr-39j9-4r5v&cve=CVE-2023-30853&source=osv
 pkg:githubactions/hashicorp/vault-action@>=0 <2.2.0?severity=high&ghsa=GHSA-4mgv-m5cm-f9h7&cve=CVE-2021-32074&source=osv
@@ -38,6 +59,57 @@ pkg:githubactions/ozi-project/publish@>=1.13.2 <1.13.6?severity=moderate&ghsa=GH
 pkg:githubactions/psf/black@>=0 <26.3.0?severity=high&ghsa=GHSA-v53h-f6m7-xcgm&cve=CVE-2026-31900&source=osv
 pkg:githubactions/pypa/gh-action-pypi-publish@>=0 <1.13.0?severity=low&ghsa=GHSA-vxmw-7h4f-hqxh&source=osv
 pkg:githubactions/pypa/gh-action-pypi-publish@>=0 <1.14.3?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.0.0a0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.1.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.10.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.10.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.10.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.10.3?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.11.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.12.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.12.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.12.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.12.3?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.12.4?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.13.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.14.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.14.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.14.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.2.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.2.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.2.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.3.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.3.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.4.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.4.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.4.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.5.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.5.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.5.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.3?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.4?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.6.5?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.7.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.7.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.10?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.11?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.12?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.13?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.14?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.1?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.2?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.3?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.4?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.5?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.6?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.7?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.8?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.8.9?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
+pkg:githubactions/pypa/gh-action-pypi-publish@v1.9.0?severity=critical&ghsa=GHSA-5xjx-3w67-w9x9&source=osv
 pkg:githubactions/pytorch/pytorch/.github/actions/filter-test-configs@>=0 <2.0.1?severity=moderate&ghsa=GHSA-hw6r-g8gj-2987&source=osv&fixed=
 pkg:githubactions/rageagainstthepixel/setup-steamcmd@>=0 <1.3.0?severity=high&ghsa=GHSA-c5qx-p38x-qf5w&source=osv
 pkg:githubactions/reviewdog/action-setup@1?severity=high&ghsa=GHSA-qmg3-hpqr-gqvc&cve=CVE-2025-30154&source=osv
@@ -45,6 +117,36 @@ pkg:githubactions/rlespinasse/github-slug-action@>=0 <1.1.1?severity=moderate&gh
 pkg:githubactions/rlespinasse/github-slug-action@>=2.0.0 <2.1.1?severity=moderate&ghsa=GHSA-7f32-hm4h-w77q&source=osv
 pkg:githubactions/rlespinasse/github-slug-action@>=4.0.0 <4.4.1?severity=high&ghsa=GHSA-6q4m-7476-932w&cve=CVE-2023-27581&source=osv
 pkg:githubactions/samsung/credsweeper@>=1.11.6 <1.17.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.11.6?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.12.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.12.1?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.12.2?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.13.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.13.1?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.13.2?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.13.3?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.13.4?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.1?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.2?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.3?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.4?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.5?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.6?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.7?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.14.8?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.1?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.2?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.3?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.4?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.5?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.6?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.7?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.15.8?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.16.0?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.16.1?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
+pkg:githubactions/samsung/credsweeper@v1.16.2?severity=high&ghsa=GHSA-q5pw-pp6j-mvfc&source=osv
 pkg:githubactions/shadd0wtaka/zen-ai-pentest@>=0 <=3.0.0?severity=critical&ghsa=GHSA-f67f-hcr6-94mf&source=osv
 pkg:githubactions/shivammathur/setup-php@>=0 <2.37.1?severity=moderate&ghsa=GHSA-5wxr-w449-57cm&source=osv
 pkg:githubactions/shivammathur/setup-php@>=2.25.0 <2.37.1?severity=moderate&ghsa=GHSA-pqwm-q9pv-ph8r&cve=CVE-2026-46420&source=osv
@@ -64,6 +166,7 @@ pkg:githubactions/tj-actions/branch-names@>=0 <9.0.0?severity=critical&ghsa=GHSA
 pkg:githubactions/tj-actions/changed-files@>=0 <41?severity=high&ghsa=GHSA-mcph-m25j-8j63&cve=CVE-2023-51664&source=osv
 pkg:githubactions/tj-actions/changed-files@>=0 <46.0.1?severity=high&ghsa=GHSA-mrrh-fwg8-r2c3&cve=CVE-2025-30066&source=osv
 pkg:githubactions/tj-actions/verify-changed-files@>=0 <17?severity=high&ghsa=GHSA-ghm2-rq8q-wrhc&cve=CVE-2023-52137&source=osv
+pkg:githubactions/tmatens/compose-lint@0.32.0?severity=low&ghsa=GHSA-rm8w-w798-g545&cve=CVE-2026-123796&source=osv
 pkg:githubactions/tmatens/compose-lint@>=0.2.0 <0.25.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
 pkg:githubactions/tmatens/compose-lint@>=0.2.0 <0.31.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
 pkg:githubactions/tmatens/compose-lint@>=0.2.0 <0.32.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
@@ -71,6 +174,155 @@ pkg:githubactions/tmatens/compose-lint@>=0.22.0 <0.31.0?severity=low&ghsa=GHSA-6
 pkg:githubactions/tmatens/compose-lint@>=0.22.0 <0.32.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
 pkg:githubactions/tmatens/compose-lint@>=0.30.0 <0.32.0?severity=low&ghsa=GHSA-xcf7-88g6-7xr8&cve=CVE-2026-125125&source=osv
 pkg:githubactions/tmatens/compose-lint@>=0.32.0 <0.33.0?severity=low&ghsa=GHSA-rm8w-w798-g545&cve=CVE-2026-123796&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.10.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.10.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.10.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.11.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.11.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.11.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.2?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.2?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.12.2?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.13.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.13.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.13.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.14.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.2?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.2?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.15.2?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.16.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.16.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.16.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.17.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.17.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.17.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.18.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.18.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.18.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.19.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.19.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.19.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.2.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.2.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.2.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.20.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.20.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.20.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.21.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.21.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.21.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.22.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.22.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.22.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.22.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.22.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.23.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.23.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.23.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.23.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.23.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.24.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.24.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.24.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.24.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.24.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.25.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.25.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.25.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.25.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.26.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.26.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.26.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.26.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.27.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.27.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.27.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.27.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.28.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.28.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.28.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.28.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.29.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.29.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.29.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.29.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.2?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.2?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.2?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.3?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.3?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.3?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.4?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.4?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.4?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.6?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.6?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.6?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.7?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.7?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.3.7?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.30.0?severity=low&ghsa=GHSA-6wcv-rj3c-mhv3&cve=CVE-2026-123368&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.30.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.30.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.30.0?severity=low&ghsa=GHSA-xcf7-88g6-7xr8&cve=CVE-2026-125125&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.30.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.31.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.31.0?severity=low&ghsa=GHSA-jf3h-8jvx-vcrg&cve=CVE-2026-123372&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.31.0?severity=low&ghsa=GHSA-xcf7-88g6-7xr8&cve=CVE-2026-125125&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.32.0?severity=low&ghsa=GHSA-rm8w-w798-g545&cve=CVE-2026-123796&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.4.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.2?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.2?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.5.2?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.6.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.6.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.6.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.1?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.1?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.7.1?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.8.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.8.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.8.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.9.0?severity=low&ghsa=GHSA-88f4-frh5-gmcr&cve=CVE-2026-123371&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.9.0?severity=low&ghsa=GHSA-whr6-fgpq-fpv9&cve=CVE-2026-123373&source=osv
+pkg:githubactions/tmatens/compose-lint@v0.9.0?severity=moderate&ghsa=GHSA-6f4g-xm8v-pgv6&cve=CVE-2026-123369&source=osv
 pkg:githubactions/ultralytics/actions@>=0 <0.0.3?severity=high&ghsa=GHSA-7x29-qqmq-v6qc&source=osv
 pkg:githubactions/wktk/conflibot@>=0 <1.2.1?severity=critical&ghsa=GHSA-2qvg-qr73-mqxp&cve=CVE-2026-55158&source=osv
 pkg:githubactions/xygeni/xygeni-action@>=5 <6.4.0?severity=critical&ghsa=GHSA-f8q5-h5qh-33mh&cve=CVE-2026-31976&source=osv
