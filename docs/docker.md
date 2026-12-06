@@ -17,8 +17,10 @@ The default full image bakes in the GHSA/OSV feeds for **every** supported ecosy
 ### Full Image (Recommended)
 
 **Image:** `ghcr.io/maxgfr/package-checker.sh:latest`
-**Size:** ~75MB
-**Includes:** Script + GHSA and OSV vulnerability feeds for all supported ecosystems (~39MB of data)
+**Size:** ~16.6 MB compressed Linux/amd64 layers at v1.18.0
+**Includes:** Script + GHSA and OSV vulnerability feeds for all supported ecosystems (~53 MB of uncompressed feed data at v1.18.0)
+
+Both image variants are published for AMD64 and ARM64 with SBOM and provenance attestations. The optional extended GitHub Actions mode is not bundled in these native scanner images. Sizes vary with feed and base image updates. See [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 This image includes pre-downloaded vulnerability feeds for every ecosystem, so you can start scanning immediately — even offline or air-gapped — without fetching external data.
 
@@ -33,7 +35,7 @@ docker run -e PACKAGE_CHECKER_MAX_FEED_AGE=2 \
 ### Lightweight Image
 
 **Image:** `ghcr.io/maxgfr/package-checker.sh-lite:latest`
-**Size:** ~27MB
+**Size:** ~10.5 MB compressed Linux/amd64 layers at v1.18.0
 **Includes:** Script only (bring your own vulnerability data)
 
 Use this image when you want to provide your own vulnerability sources or fetch feeds on demand.

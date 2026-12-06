@@ -1,26 +1,33 @@
 # package-checker.sh
 
-Detect vulnerable packages across **12 ecosystems** with a flexible, lightweight shell script. Includes built-in GHSA and OSV vulnerability feeds with 200,000+ npm vulnerabilities (plus per-ecosystem feeds for the rest), or use your own custom databases.
+**Offline-first software composition analysis (SCA)** for dependencies, runtimes, containers and CI/CD. Scan **12 ecosystems natively** using GHSA, OSV and custom vulnerability feeds — or enable extended coverage for Conan/C++, Haskell, R, Maven transitives, operating-system packages and license policies.
+
+Lightweight Bash CLI · Docker · GitHub Actions · JSON/CSV · SARIF · CycloneDX/SPDX SBOMs
+
+[Get started](#-getting-started) · [GitHub Actions](#-cicd-integration) · [Maximum coverage](docs/ci.md#maximum-coverage-extended-source-and-image-scanning) · [Releases](https://github.com/maxgfr/package-checker.sh/releases)
 
 ## 📦 Overview
 
 **package-checker.sh** scans your projects for vulnerable dependencies across npm/JavaScript, Python, Go, Rust, Ruby, PHP, Java/JVM (Maven & Gradle), .NET (NuGet), Dart/Flutter, Elixir, Swift, and GitHub Actions workflows. It auto-detects the lockfiles/manifests present and only loads the feeds those ecosystems need.
 
-> **npm users:** nothing changes for you. npm remains the default ecosystem, the npm console output is byte-for-byte identical to previous releases, and the default Docker/Homebrew installs ship the npm feeds alongside every other ecosystem's. The other ecosystems are additive.
+> **Choose your mode:** the standalone CLI and standard Docker images use the native scanner. The optional extended GitHub Actions mode combines the same local scan with a checksum-pinned live OSV provider, then rechecks resolved supported packages against local feeds and custom sources. Live dependency queries are opt-in.
 
 ### Key Features
 
-- **12 Ecosystems**: npm, PyPI, Go, Cargo (Rust), RubyGems, Composer (PHP), Maven/Gradle, NuGet, Pub (Dart), Hex (Elixir), Swift, and GitHub Actions — see the [ecosystems table](#-supported-ecosystems)
+- **12 native ecosystems**: npm, PyPI, Go, Cargo (Rust), RubyGems, Composer (PHP), Maven/Gradle, NuGet, Pub (Dart), Hex (Elixir), Swift, and GitHub Actions — see the [ecosystems table](#-supported-ecosystems)
 - **Runtime CVEs (Node.js / PHP)**: the runtime versions your project targets (`.nvmrc`, `.tool-versions`, `engines`, `FROM node:`/`FROM php:`, `config.platform.php`, workflow `node-version:`…) are checked against the OSV Bitnami advisories — see [Runtime versions](#runtime-versions-nodejs--php)
-- **Built-in Vulnerability Feeds**: GHSA and OSV feeds with 200,000+ npm vulnerabilities included, plus per-ecosystem feeds for every other language (auto-updated every 12 hours)
+- **Built-in Vulnerability Feeds**: GHSA and OSV advisories normalized into per-ecosystem PURL feeds (refreshed every 12 hours); more than 200,000 npm feed entries, including ranges and exact vulnerable versions
 - **Detect-then-load**: scanning detects the ecosystems in your repo and downloads only the feeds they need — never a single combined all-ecosystems file
-- **Docker Images Available**: Full image (~75MB, feeds for all 12 ecosystems) or lightweight (~27MB)
+- **Docker images**: full and lite, multi-architecture (`linux/amd64`, `linux/arm64`), with published SBOMs and build provenance
 - **Custom Data Sources**: Add your own JSON, CSV, or PURL vulnerability lists
 - **Scanner Integration**: Consume SARIF, SBOM, or Trivy JSON from external tools
+- **GitHub Actions**: full or differential PR scans, SARIF / GitHub Code Scanning, severity gates, and matrix-safe reports
+- **Extended coverage (opt-in)**: Conan/C++, Haskell, R, Maven transitives, container images and OS packages, license policies, and CycloneDX/SPDX inventory exports
+- **Supply-chain validation**: daily comparison against OSV Scanner and extended-coverage smoke tests
 - **Version Ranges**: Define ranges like `>=1.0.0 <2.0.0` instead of listing every version
 - **Multiple Package Managers**: Full support for npm, Yarn (Classic & Berry/v2+), pnpm, Bun, and Deno — plus one or more lockfiles for each of the other 11 ecosystems
 - **GitHub Integration**: Scan entire organizations or individual repositories directly from GitHub
-- **Zero Dependencies**: Only requires `bash`, `awk`, and `curl`
+- **Minimal native runtime**: `bash`, `awk`, and `curl`; no package-manager installation or language runtime
 - **Flexible Configuration**: Use CLI arguments or `.package-checker.config.json` file
 
 ### 🌐 Supported Ecosystems
@@ -55,9 +62,9 @@ When you run a scan, package-checker detects which of these are present and load
 
 ## 💪 Design & Footprint — why it stays small
 
-The whole tool is **one self-contained `script.sh`** with **zero runtime dependencies** on the scan path (only `bash`, `awk`, `curl` — no Node, no Python, no package manager, no install step). `jq` is only needed to *regenerate* feeds or open GitHub issues, never to scan.
+The native scanner is **one self-contained `script.sh`** using standard shell tools (`bash`, `awk`, `curl` — no Node, no Python, no package manager, no dependency installation). `jq` is only needed to *regenerate* feeds or open GitHub issues, never to scan.
 
-The important design choice for scale is that **vulnerability data is split into one small file per ecosystem — never a single combined bundle.** Scanning **detects the ecosystems in your repo and loads only their feeds** (detect-then-load). A Rust-only project pulls ~0.5 MB; it never touches the 16 MB npm database. This keeps memory bounded and downloads minimal no matter how many ecosystems the tool supports.
+The important design choice for scale is that **vulnerability data is split into one small file per ecosystem — never a single combined bundle.** Scanning **detects the ecosystems in your repo and loads only their feeds** (detect-then-load). A Rust-only project pulls ~0.7 MB; it never touches the npm database. This keeps memory bounded and downloads minimal no matter how many ecosystems the tool supports.
 
 Within a feed, entries are **pre-filtered on the package names your project contains**: one pass collects the name tokens of every lockfile and manifest, and only feed entries whose name can match are kept (a superset, so nothing relevant is dropped). A 19k-line pnpm lockfile scanned against GHSA + OSV keeps about 1,000 of 255,000 entries and finishes in about a second. Set `PACKAGE_CHECKER_NO_PREFILTER=1` to turn the filter off when diagnosing a result.
 
@@ -65,19 +72,19 @@ Within a feed, entries are **pre-filtered on the package names your project cont
 
 | You scan… | Feeds loaded | Size pulled |
 |---|---|---|
-| a Rust repo (`Cargo.lock`) | `ghsa-cargo` + `osv-cargo` | **~0.5 MB** |
+| a Rust repo (`Cargo.lock`) | `ghsa-cargo` + `osv-cargo` | **~0.7 MB** |
 | a Python repo (`requirements.txt`) | `ghsa-pypi` + `osv-pypi` | **~16 MB** |
-| a Go repo (`go.sum`) | `ghsa-golang` + `osv-golang` | **~3 MB** |
+| a Go repo (`go.sum`) | `ghsa-golang` + `osv-golang` | **~3.4 MB** |
 | an npm repo, GHSA only (default) | `ghsa.purl` | **~1 MB** |
 | a polyglot repo (npm + Python + Go) | only those 3 ecosystems' feeds | just their sum |
-| any repo that pins a Node.js or PHP version | + `osv-runtime.purl` | **~75 KB** |
-| **everything at once** | all 24 files | varies with feed updates |
+| any repo that pins a Node.js or PHP version | + `osv-runtime.purl` | **~93 KB** |
+| **everything at once** | all 24 ecosystem feeds, plus runtime feed if needed | varies with feed updates |
 
-Per-ecosystem feed sizes (GHSA / OSV), so you can see nothing is oversized:
+Approximate per-ecosystem feed sizes (GHSA / OSV, decimal MB/KB; snapshot at v1.18.0):
 
 | npm | pypi | golang | maven | composer | cargo | nuget | gem | hex | pub | swift | actions |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.0M / 15.5M | 1.2M / 14.3M | 1.0M / 1.8M | 1.6M / 1.3M | 1.4M / 1.1M | 0.2M / 0.3M | 0.8M / 0.9M | 0.2M / 0.5M | 15K / 44K | 1K / 1K | 9K / 7K | 7K / 6K |
+| 1.1M / 21.6M | 1.2M / 15.0M | 1.1M / 2.3M | 1.7M / 1.7M | 1.5M / 1.5M | 0.2M / 0.5M | 1.0M / 1.4M | 0.2M / 0.7M | 17K / 73K | 1K / 1K | 10K / 10K | 9K / 9K |
 
 The npm and PyPI OSV feeds are the largest files; only scans of the relevant ecosystems that opt into OSV load them. The GitHub workflow downloads the complete immutable snapshot for consistency across both PR scans, but the scanner still processes only the relevant feeds.
 
@@ -87,11 +94,11 @@ Feeds are baked at build time via the `FEED_ECOSYSTEMS` build-arg (default `all`
 
 | Variant | Image | Baked feeds |
 |---|---|---|
-| `…-lite` | `ghcr.io/maxgfr/package-checker.sh-lite` | none — bring your own (~27 MB) |
-| default | `ghcr.io/maxgfr/package-checker.sh` | **all 12 ecosystems** (~75 MB), scans fully offline |
+| `…-lite` | `ghcr.io/maxgfr/package-checker.sh-lite` | none — bring your own (~10.5 MB compressed) |
+| default | `ghcr.io/maxgfr/package-checker.sh` | **all 12 ecosystems** (~16.6 MB compressed), scans fully offline |
 | `…-all` | `ghcr.io/maxgfr/package-checker.sh-all` | alias of the default image, kept for existing pins |
 
-Baking every feed does not make scans heavier: detect-then-load still reads only the feeds of the ecosystems found in your project. A custom build such as `--build-arg FEED_ECOSYSTEMS=npm` gives a slimmer image; anything not baked in is then fetched on demand from the per-ecosystem files on GitHub.
+Sizes are compressed Linux/amd64 registry layers measured at v1.18.0 and vary over time and architecture. Baking every feed does not make scans heavier: detect-then-load still reads only the feeds of the ecosystems found in your project. A custom build such as `--build-arg FEED_ECOSYSTEMS=npm` gives a slimmer image; anything not baked in is then fetched on demand from the per-ecosystem files on GitHub.
 
 ---
 
