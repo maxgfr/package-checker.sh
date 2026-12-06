@@ -30,13 +30,13 @@ Each ecosystem is discovered by its lockfiles/manifests and scanned against its 
 | Ecosystem (purl type) | Lockfiles / manifests scanned | Built-in feed files | `--lockfile-types` alias(es) |
 |---|---|---|---|
 | `npm` | `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `bun.lockb` (read through `bun`), `deno.lock`, `package.json` | `ghsa.purl`, `osv.purl` | `npm`, `yarn`, `pnpm`, `bun`, `deno` |
-| `pypi` | `requirements.txt` (also `requirements-*.txt`, `requirements_*.txt`, `*-requirements.txt`, `requirements/*.txt`, `constraints.txt`), `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock` | `ghsa-pypi.purl`, `osv-pypi.purl` | `python` |
+| `pypi` | `requirements.txt` (also `requirements-*.txt`, `requirements_*.txt`, `*-requirements.txt`, `requirements/*.txt`, `constraints.txt`), `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`, `pylock.toml`, `pylock.*.toml` | `ghsa-pypi.purl`, `osv-pypi.purl` | `python` |
 | `golang` | `go.sum`, `go.mod` | `ghsa-golang.purl`, `osv-golang.purl` | `go` |
 | `cargo` | `Cargo.lock` | `ghsa-cargo.purl`, `osv-cargo.purl` | `rust` |
-| `gem` | `Gemfile.lock` | `ghsa-gem.purl`, `osv-gem.purl` | `ruby` |
+| `gem` | `Gemfile.lock`, `gems.locked` | `ghsa-gem.purl`, `osv-gem.purl` | `ruby` |
 | `composer` | `composer.lock` | `ghsa-composer.purl`, `osv-composer.purl` | `php` |
 | `maven` | `gradle.lockfile` (and `*-gradle.lockfile`), `pom.xml` | `ghsa-maven.purl`, `osv-maven.purl` | `maven` |
-| `nuget` | `packages.lock.json` | `ghsa-nuget.purl`, `osv-nuget.purl` | `nuget` |
+| `nuget` | `packages.lock.json`, `packages.config`, `*.deps.json` | `ghsa-nuget.purl`, `osv-nuget.purl` | `nuget` |
 | `pub` | `pubspec.lock` | `ghsa-pub.purl`, `osv-pub.purl` | `dart` |
 | `hex` | `mix.lock` | `ghsa-hex.purl`, `osv-hex.purl` | `hex` |
 | `swift` | `Package.resolved` | `ghsa-swift.purl`, `osv-swift.purl` | `swift` |
@@ -66,20 +66,20 @@ Within a feed, entries are **pre-filtered on the package names your project cont
 | You scan… | Feeds loaded | Size pulled |
 |---|---|---|
 | a Rust repo (`Cargo.lock`) | `ghsa-cargo` + `osv-cargo` | **~0.5 MB** |
-| a Python repo (`requirements.txt`) | `ghsa-pypi` + `osv-pypi` | **~4 MB** |
+| a Python repo (`requirements.txt`) | `ghsa-pypi` + `osv-pypi` | **~16 MB** |
 | a Go repo (`go.sum`) | `ghsa-golang` + `osv-golang` | **~3 MB** |
 | an npm repo, GHSA only (default) | `ghsa.purl` | **~1 MB** |
 | a polyglot repo (npm + Python + Go) | only those 3 ecosystems' feeds | just their sum |
 | any repo that pins a Node.js or PHP version | + `osv-runtime.purl` | **~75 KB** |
-| **everything at once** | all 24 files | ~32 MB total (npm OSV alone is 16 MB) |
+| **everything at once** | all 24 files | varies with feed updates |
 
 Per-ecosystem feed sizes (GHSA / OSV), so you can see nothing is oversized:
 
 | npm | pypi | golang | maven | composer | cargo | nuget | gem | hex | pub | swift | actions |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.0M / 15.5M | 1.1M / 2.9M | 1.0M / 1.8M | 1.6M / 1.3M | 1.4M / 1.1M | 0.2M / 0.3M | 0.8M / 0.9M | 0.2M / 0.5M | 15K / 44K | 1K / 1K | 9K / 7K | 7K / 6K |
+| 1.0M / 15.5M | 1.2M / 14.3M | 1.0M / 1.8M | 1.6M / 1.3M | 1.4M / 1.1M | 0.2M / 0.3M | 0.8M / 0.9M | 0.2M / 0.5M | 15K / 44K | 1K / 1K | 9K / 7K | 7K / 6K |
 
-The npm OSV feed (mostly malware advisories) is the only large file, and it loads only for npm scans that explicitly opt into OSV.
+The npm and PyPI OSV feeds are the largest files; only scans of the relevant ecosystems that opt into OSV load them. The GitHub workflow downloads the complete immutable snapshot for consistency across both PR scans, but the scanner still processes only the relevant feeds.
 
 ### Docker images
 
@@ -397,13 +397,13 @@ For complete format specifications, see the [Data Formats documentation](docs/da
 - otherwise checked as **declared versions** (the lowest version each range allows); `git+`, `github:`, `catalog:`, `file:`, `patch:` specs and dist-tags such as `latest` are skipped
 
 **Other ecosystems' lockfiles/manifests** (see the [ecosystems table](#-supported-ecosystems) for the full list):
-- Python (`requirements.txt`, `requirements-*.txt`, `requirements_*.txt`, `*-requirements.txt`, `requirements/*.txt`, `constraints.txt`, `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`), Go (`go.sum`, `go.mod`), Rust (`Cargo.lock`), Ruby (`Gemfile.lock`), PHP (`composer.lock`), Maven/Gradle (`pom.xml`, `gradle.lockfile`, `*-gradle.lockfile`), NuGet (`packages.lock.json`), Dart (`pubspec.lock`), Elixir (`mix.lock`), Swift (`Package.resolved`), and GitHub Actions workflows (`.github/workflows/*.yml`)
+- Python (`requirements.txt`, `requirements-*.txt`, `requirements_*.txt`, `*-requirements.txt`, `requirements/*.txt`, `constraints.txt`, `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`, `pylock.toml`, `pylock.*.toml`), Go (`go.sum`, `go.mod`), Rust (`Cargo.lock`), Ruby (`Gemfile.lock`, `gems.locked`), PHP (`composer.lock`), Maven/Gradle (`pom.xml`, `gradle.lockfile`, `*-gradle.lockfile`), NuGet (`packages.lock.json`, `packages.config`, `*.deps.json`), Dart (`pubspec.lock`), Elixir (`mix.lock`), Swift (`Package.resolved`), and GitHub Actions workflows (`.github/workflows/*.yml`)
 
 **Git-ignored files** are scanned: a library often ignores its lockfile, yet the file on disk is what was installed. The scan says how many it scanned; `--exclude-gitignored` skips and lists them instead.
 
 **Pruned directories:** `node_modules`, `.yarn`, `.git` and `vendor` (`options.ignore_paths`), and, unless `--no-default-prune`, the trees that hold caches, package stores and build outputs rather than projects: `~/Library` (when the home directory is scanned; its `Mobile Documents` (iCloud Drive) and `CloudStorage` (Dropbox, Google Drive, OneDrive...) folders are scanned), `.Trash`, `.cache`, `.npm`, `.pnpm-store`, `.yarn/cache`, `.cargo/registry`, `.rustup`, `.gradle`, `.m2`, `site-packages` (virtualenvs), `__pycache__`, `.next`, `.nuxt`, `Pods` and `DerivedData`. The skipped directories are listed (`ℹ️  Skipping N cache, package-store or build directory(ies)`, and `files.pruned` in the JSON report). These rules apply below the scanned directory, never to it: `package-checker ios/Pods` or `package-checker ~/.cache/tool` scans that directory. A scanned directory given as a symlink is followed.
 
-**CycloneDX SBOMs** (`--sbom FILE`, repeatable): every component with a purl is checked like a lockfile entry, and its ecosystems pick the default feeds. `metadata.component` (the project itself) is not.
+**CycloneDX and SPDX JSON SBOMs** (`--sbom FILE`, repeatable): every component with a purl is checked like a lockfile entry, and its ecosystems pick the default feeds. `metadata.component` (the project itself) is not.
 
 **Maven: transitive dependencies.** `pom.xml` lists only the direct dependencies, and only those with a version in the file: versions managed by a parent POM or a BOM are not there, and neither are the transitive dependencies. The scan says how many dependencies it could not check. To check them all, generate a CycloneDX SBOM and scan it:
 
@@ -580,17 +580,32 @@ jobs:
   vulnerability-check:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
-      use-osv: true  # Add OSV in addition to default GHSA
+      # GHSA and OSV are enabled by default
       fail-on-vulnerabilities: true
 ```
 
 **Benefits:**
 
 - No installation or configuration required
-- Uses built-in GHSA feed by default (auto-updated every 12 hours with 200,000+ vulnerabilities)
-- Optionally add OSV feed for even more comprehensive coverage
-- Works with npm, Yarn, pnpm, Bun, and Deno projects
-- Automatic security reports in PR checks
+- GHSA and OSV enabled together by default (feeds refreshed every 12 hours)
+- Immutable per-run scanner and feed snapshots; stale or incomplete scans fail
+- All 12 ecosystems, runtime checks and automatic CycloneDX/SPDX inventory discovery
+- Full scans or PR differential mode (`mode: new`), including merge queues
+- JSON, CSV and SARIF artifacts, job summaries and optional GitHub Code Scanning
+- Matrix-safe artifacts and reusable workflow outputs
+- Optional extended coverage: Conan/C++, Haskell, R, Maven transitives, container
+  images and OS packages, license policy, and CycloneDX/SPDX inventory exports
+- Combined offline + live findings with alias deduplication and configurable severity gates
+
+The optional extended mode (`extended-scan: true`) uses a version- and
+checksum-pinned OSV Scanner provider, adds its results to our own, and
+rechecks supported resolved package versions against our feeds and explicit
+custom sources. Live queries share dependency identifiers with OSV/deps.dev;
+the default workflow does not require them. See [maximum coverage options](docs/ci.md#maximum-coverage-extended-source-and-image-scanning).
+
+The standalone CLI keeps GHSA as its default. Pin the workflow and `script-version`
+to a release or commit for reproducibility; `feed-version: main` keeps the
+advisories current.
 
 For more examples and other CI systems (GitLab CI, etc.), see the [CI/CD Integration documentation](docs/ci.md).
 
@@ -749,7 +764,7 @@ package-checker --help-ai prompt | pbcopy
 
 ## 📄 License
 
-MIT License — see the [`LICENSE`](LICENSE) file for details.
+Original application code: MIT — see [LICENSE](LICENSE). Data and bundled third-party packages retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ---
 

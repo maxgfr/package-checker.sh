@@ -160,9 +160,13 @@ class NetworkTests(CheckerCase):
             curl() { while [ "$1" != -o ]; do shift; done; cp all.zip "$2"; }
             fetch_runtime
         ''')
-        header, *lines = (self.root / "feeds/osv-runtime.purl").read_text().splitlines()
+        generated = (self.root / "feeds/osv-runtime.purl").read_text()
+        header, *lines = generated.splitlines()
         self.assertRegex(header, r"^# generated: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
-        self.assertEqual([line.split("?")[0] for line in lines], ["pkg:runtime/node@>=0 <2.0.0", "pkg:runtime/php@>=0 <2.0.0"])
+        self.assertIn("# adapted from: OSV.dev", generated)
+        self.assertIn("# upstream licenses: https://google.github.io/osv.dev/data/", generated)
+        self.assertEqual([line.split("?")[0] for line in lines if line.startswith("pkg:")],
+                         ["pkg:runtime/node@>=0 <2.0.0", "pkg:runtime/php@>=0 <2.0.0"])
         # An archive without any runtime advisory keeps the previous feed.
         with zipfile.ZipFile(self.root / "all.zip", "w") as archive:
             archive.writestr("BIT-redis-2026-1.json", advisory("BIT-redis-2026-1", "redis"))
@@ -171,7 +175,7 @@ class NetworkTests(CheckerCase):
             curl() { while [ "$1" != -o ]; do shift; done; cp all.zip "$2"; }
             fetch_runtime
         ''', code=1)
-        self.assertEqual(len((self.root / "feeds/osv-runtime.purl").read_text().splitlines()), 3)
+        self.assertEqual((self.root / "feeds/osv-runtime.purl").read_text(), generated)
 
     def test_parallel_feed_emission_and_invalid_input(self):
         advisory = {"id": "GHSA-fixture", "affected": [{"package": {"ecosystem": "npm", "name": "demo"}, "versions": ["1.0.0"]}]}

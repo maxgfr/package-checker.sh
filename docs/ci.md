@@ -27,6 +27,9 @@ on:
   schedule:
     - cron: '0 0 * * 1'  # Weekly on Monday
 
+permissions:
+  contents: read
+
 jobs:
   vulnerability-check:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
@@ -34,25 +37,52 @@ jobs:
       fail-on-vulnerabilities: true
 ```
 
-**Note:** The GHSA feeds are used by default (`use-ghsa` defaults to `true`), for every ecosystem detected in the repository. You can also:
+**The reusable workflow enables GHSA and OSV together by default**, for every
+detected ecosystem. The standalone CLI retains its GHSA-only default. The
+workflow uses an isolated copy of the scanner and a separate immutable feed
+snapshot for each run; the commit IDs are included in the artifact. A feed
+older than two days, a missing report, or an incomplete scan fails the job,
+even when findings are tolerated. Repository configuration is opt-in
+(`use-config: true`); only enable it for trusted configuration.
 
-- Use `use-osv: true` to add the OSV feed (in addition to GHSA)
-- Use both feeds explicitly with `use-ghsa: true` and `use-osv: true`
-- Provide your own custom vulnerability source URL with `source:`
+For reproducibility, pin both the workflow reference and `script-version` to
+the same release or commit containing the CI adapter. Keep `feed-version: main`
+to receive the latest advisories, or pin a feed snapshot for reproducible
+historical scans (`max-feed-age: 0` explicitly disables the freshness gate).
 
 #### Workflow Inputs
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
 | `use-ghsa` | Use the built-in GHSA feeds (every detected ecosystem) | No | `true` |
-| `use-osv` | Use the built-in OSV feeds (every detected ecosystem) | No | `false` |
+| `use-osv` | Use the built-in OSV feeds (every detected ecosystem) | No | `true` |
 | `source` | Vulnerability source URL or path (single source) | No* | - |
-| `sources` | Multiple vulnerability sources (one per line) | No* | - |
+| `sources` | Multiple vulnerability sources (one per line; takes precedence over `source`) | No* | - |
 | `source-format` | Format of the last custom source (`json`, `csv`, `purl`, `sarif`, `sbom-cyclonedx`, `trivy-json`) | No | Auto-detected |
 | `csv-columns` | CSV column mapping of the last custom source | No | `name,versions` |
 | `working-directory` | Directory to scan | No | `.` |
 | `fail-on-vulnerabilities` | Fail workflow if vulnerabilities found | No | `true` |
-| `script-version` | Version/branch of script to use | No | `main` |
+| `script-version` | Scanner and CI adapter ref | No | `main` |
+| `feed-version` | Advisory feed snapshot ref | No | `main` |
+| `max-feed-age` | Maximum generation age in days; 0 disables freshness gate | No | `2` |
+| `mode` | `full` or `new` (only new package/version/file/advisory findings) | No | `full` |
+| `base-ref` | Base commit SHA for `new` mode | No | PR or merge-group base SHA |
+| `upload-sarif` | Upload SARIF to GitHub Code Scanning | No | `false` |
+| `artifact-name` | Explicit unique artifact name | No | Generated, unique per invocation |
+| `use-config` | Enable repository configuration | No | `false` |
+| `checkout-submodules` | Include public Git submodules | No | `false` |
+| `discover-sboms` | Automatically scan CycloneDX and SPDX JSON inventories | No | `true` |
+| `extended-scan` | Supplement the local scanner with live OSV source coverage and resolution | No | `false` |
+| `images` | Explicit local or remote container image references, one per line | No | - |
+| `image-archives` | Container archive paths inside the working directory, one per line | No | - |
+| `license-scan` | Retrieve license metadata (enables live source scan) | No | `false` |
+| `license-allowlist` | Comma-separated allowed SPDX license identifiers | No | - |
+| `fail-on-license-violations` | Independently fail on selected license policy violations | No | `true` |
+| `fail-on-unknown-licenses` | Treat unknown license metadata as a violation of an allowlist | No | `true` |
+| `minimum-severity` | Gate on any, low, moderate, high or critical; unknown is always included | No | `any` |
+| `annotations` | Up to 10 inline finding annotations (full results remain in SARIF) | No | `true` |
+| `ref` | Custom checkout ref (full mode, artifact reports only) | No | Event ref |
+| `download-artifact` | Named same-run artifact with generated lockfiles/SBOMs (full mode) | No | - |
 | `additional-args` | Extra arguments for the script | No | - |
 | `only-package-json` | Scan only package.json files (skip lockfiles) | No | `false` |
 | `only-lockfiles` | Scan only lockfiles (skip package.json files) | No | `false` |
@@ -60,17 +90,151 @@ jobs:
 
 \* At least one source must be provided (`use-ghsa`, `use-osv`, `source`, or `sources`).
 
-The job uploads `vulnerability-report.json` and `vulnerability-report.csv` (written even when nothing is vulnerable) as the `vulnerability-scan-results` artifact.
+The job uploads a uniquely named `vulnerability-scan-results-*` artifact containing:
+
+- `reports/head/vulnerability-report.json` and `vulnerability-report.csv` (also for clean scans).
+- `reports/base/` reports when comparing a PR.
+- `reports/selected-findings.json` and `reports/results.sarif`.
+- `metadata/provenance.json` with the immutable scanner and feed commits.
+
+Workflow outputs: `complete`, `total-occurrences`, `selected-occurrences`,
+`blocking-occurrences`, `license-violations`, and `artifact-name`. Use the artifact-name output to download results in another job.
+SARIF references the manifest file at line 1 (not a source-code call site). The
+job summary includes coverage counters and vulnerability totals.
+
+#### Pull request and Code Scanning
+
+Use the full scan on push/schedule, and the differential scan for PRs and merge
+queues. The differential scan compares both revisions using the same snapshot;
+existing findings are retained in the complete head report. Any failed or
+incomplete baseline blocks the gate. The working directory must exist in both
+revisions. Use identical, trusted advisory sources in both scans.
+
+```yaml
+name: Dependency security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: '0 7 * * *'
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+jobs:
+  scan:
+    uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
+    with:
+      mode: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 'new' || 'full' }}
+      upload-sarif: true
+```
+
+Code Scanning upload is opt-in: the caller must grant the permissions above,
+and the repository must support GitHub Code Scanning. For callers without
+these permissions, leave `upload-sarif: false`; the SARIF artifact remains
+available. Do not use privileged `pull_request_target` to scan untrusted code.
+
+CycloneDX `*.cdx.json`, SPDX `*.spdx.json` and CycloneDX `bom.json` inventories are discovered by
+default in the working directory. Supply an inventory from a trusted build
+when a manifest alone cannot enumerate all transitive dependencies (notably
+Maven). The scanner does not run package-manager build or installation scripts.
+Use `additional-args: '--sbom path/to/inventory.json'` for other filenames.
+To consume a generated inventory from a previous job in the same workflow,
+upload that job's SBOM as an artifact, set `needs` on the scan job and pass
+`download-artifact: dependency-inventory`. The artifact is extracted into a
+fresh `.package-checker-input/` directory below the scan root; it is scanned
+as data, not executed. Custom checkout refs and downloaded artifacts are
+supported in full mode only. Code Scanning upload requires the event ref.
+
+
+#### Maximum coverage: extended source and image scanning
+
+The default workflow checks the 12 native ecosystems against a frozen GHSA +
+OSV feed snapshot, with no live dependency lookups. Set `extended-scan: true`
+to add the checksum-pinned OSV Scanner provider. This mode also scans
+additional OSV-supported inventories (including Conan/C++, Hackage/Haskell,
+CRAN/R, additional .NET and Gradle formats, and SPDX) and resolves supported
+Maven transitive dependencies through deps.dev. It retains the native findings
+and unions them with the live findings; it also checks resolved versioned
+PURLs in the 12 native ecosystems against our own feeds and any explicit
+`source` / `sources` inputs. Alias-aware deduplication preserves independent
+advisories. The extended provider scans broadly; native lockfile filters and
+`additional-args` apply to the local scanner, not the external provider.
+
+```yaml
+jobs:
+  scan:
+    uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
+    with:
+      extended-scan: true
+      license-scan: true
+      license-allowlist: MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC
+      minimum-severity: high
+      fail-on-unknown-licenses: true
+      upload-sarif: true
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+```
+
+**Privacy and trust:** extended scanning is explicit opt-in because the live
+provider sends package names/versions and resolution requests to OSV.dev and
+deps.dev. Do not enable it for confidential dependency inventories without
+approval. Both source scans in differential mode use the same pinned provider
+binary, but the online service can change between requests. Local GHSA/OSV
+feeds remain frozen for both scans. The provider uses a trusted empty
+configuration, disables call analysis, and never invokes its remediation
+command or installs project dependencies.
+
+For images, list explicit references (prefer immutable digests) or image
+archives; the provider extracts package metadata without running the images.
+The OSV provider may pull an explicitly requested image if it is not local.
+
+```yaml
+jobs:
+  scan:
+    uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
+    with:
+      extended-scan: true
+      images: |
+        alpine:3.22
+      # Or use image-archives with a tar from a trusted build artifact.
+      fail-on-vulnerabilities: true
+```
+
+Images/archives are full mode only. For an image built in another job, export
+it using `docker image save`, upload the archive as an artifact, and use
+`download-artifact` plus `image-archives: .package-checker-input/image.tar`.
+Use OCI/Docker archives supported by the pinned provider. Image package results
+remain in JSON/CSV and the gate; they are not represented as fictitious
+repository locations in GitHub SARIF.
+
+Extended artifacts include per-target raw OSV JSON and logs, normalized
+findings and inventories, CycloneDX 1.5 and SPDX 2.3 inventories, and
+`reports/head/combined-report.json` / `combined-report.csv`. The inventory
+exports describe packages extracted by the provider (not an assertion of a
+complete dependency graph). The original native JSON/CSV are unchanged.
+The combined gate retains all findings; `blocking-findings.json` reflects the
+severity threshold. License policy is evaluated separately and is not disabled
+by `fail-on-vulnerabilities: false`. Unknown severity is never silently dropped.
+
+Known limitations: the live provider's supported artifact types, dependency
+resolution, and third-party data availability determine extended coverage.
+Maven test dependencies and unresolved private artifacts may require trusted
+pre-generated SBOMs. No scanner can certify the absence of all vulnerabilities.
 
 #### Exit codes
 
-The script exits with `0` when nothing is vulnerable and the scan is complete, `1` when vulnerable packages are found, `2` on an error (invalid input, an unreadable or empty `--source`, unexpected failure, or a search that found no project file because directories could not be read) and `3` when the scan is incomplete (a requested feed missing or failing to load, all of them included, an unreadable, unparsable or unsupported project file, an unreadable directory, an unfetchable repository). `fail-on-vulnerabilities: false` only tolerates `1`: an error or an incomplete scan always fails the job, also when vulnerabilities were found (the script then exits `1`; the workflow reads `incomplete` from `vulnerability-report.json` and fails with `3`). When the scanned directory holds a `bun.lockb`, the workflow installs Bun (`oven-sh/setup-bun`) first, so the binary lockfile is read instead of leaving the scan incomplete.
+The standalone script exits with `0` when nothing is vulnerable and the scan is complete, `1` when vulnerable packages are found, `2` on an error (invalid input, an unreadable or empty `--source`, unexpected failure, or a search that found no project file because directories could not be read) and `3` when the scan is incomplete (a requested feed missing or failing to load, all of them included, an unreadable, unparsable or unsupported project file, an unreadable directory, an unfetchable repository). The workflow uses `--strict` and validates the JSON/CSV reports, expected source snapshot and freshness before deciding the gate. `fail-on-vulnerabilities: false` tolerates findings only; errors and incomplete scans always fail. When the scanned directory holds a `bun.lockb`, the workflow installs Bun (`oven-sh/setup-bun`) first, so the binary lockfile is read instead of leaving the scan incomplete.
 
-**Note on `lockfile-types`:** Available types are `npm`, `yarn`, `pnpm`, `bun`, `deno`.
+**Note on `lockfile-types`:** Available types are `npm`, `yarn`, `pnpm`, `bun`, `deno`, `python`, `go`, `rust`, `ruby`, `php`, `maven`, `nuget`, `dart`, `hex`, `swift`, `actions`.
 
 #### Advanced Examples
 
-**Check with both built-in feeds (GHSA and OSV):**
+**Check with both built-in feeds (GHSA and OSV; already the default):**
 
 ```yaml
 jobs:
@@ -78,7 +242,7 @@ jobs:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
       use-osv: true
-      # Note: GHSA is already used by default, no need to specify use-ghsa: true
+      # Both feeds are already enabled by default
 ```
 
 **Or explicitly specify both:**
@@ -92,14 +256,14 @@ jobs:
       use-osv: true
 ```
 
-**Check with default GHSA and custom source:**
+**Check with default GHSA + OSV and custom source:**
 
 ```yaml
 jobs:
   check:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
-      # GHSA is used by default
+      # GHSA and OSV are used by default
       source: 'https://example.com/custom-vulns.purl'
 ```
 
@@ -184,7 +348,7 @@ jobs:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
       only-package-json: true
-      # GHSA is used by default
+      # GHSA and OSV are used by default
 ```
 
 **Scan only lockfiles (skip package.json files):**
@@ -195,7 +359,7 @@ jobs:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
       only-lockfiles: true
-      # GHSA is used by default
+      # GHSA and OSV are used by default
 ```
 
 **Scan only specific lockfile types:**
@@ -206,7 +370,7 @@ jobs:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
       lockfile-types: 'yarn'
-      # GHSA is used by default
+      # GHSA and OSV are used by default
 ```
 
 **Scan only npm and yarn lockfiles:**
@@ -218,7 +382,7 @@ jobs:
     with:
       only-lockfiles: true
       lockfile-types: 'npm,yarn'
-      # GHSA is used by default
+      # GHSA and OSV are used by default
 ```
 
 #### Using Local Source Files
@@ -256,7 +420,7 @@ jobs:
   vulnerability-check:
     uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
     with:
-      use-osv: true  # Add OSV in addition to default GHSA
+      use-osv: true  # Both default feeds are enabled
       sources: |
         ./security/custom-advisories.purl
       fail-on-vulnerabilities: true

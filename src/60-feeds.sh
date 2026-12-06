@@ -220,12 +220,16 @@ select(((.database_specific | objects | .informational) // null) as $info
             "pkg:\($type)/\($pkg)@\($bounds)\($cap)?\($params)\($fix_override)"
         else empty end
     ),
-    # Exact versions only for entries without a SEMVER/ECOSYSTEM interval (e.g.
-    # MAL advisories, or ranges with only "limit" events): OSV enumerates every
-    # version a range covers, so emitting them alongside ranges is redundant and
-    # pushes feeds past the GitHub 100 MB file limit.
-    (if ($ranges | length) == 0 then
-        .versions[]? | strings | select(. != "") |
+    # Keep explicit versions when a record also has a GIT range: the version
+    # list can include releases covered by that range but not by the ecosystem
+    # interval. The scanner cannot interpret commit ancestry itself.
+    # For ordinary version-only ranges, avoid duplicating their enumeration.
+    (if ($ranges | length) == 0 or any(.ranges[]?; .type == "GIT") then
+        # The versions array contains exact release identifiers, not range
+        # expressions or dependency requirement strings. Malformed upstream
+        # entries such as "other-package==1.0" cannot identify this package.
+        .versions[]? | strings | select(. != "" and
+            (test("[[:space:]<>=,^~*|\\[\\]]") | not)) |
         "pkg:\($type)/\($pkg)@\(.)?\($params)"
     else empty end)
 )'
@@ -303,6 +307,16 @@ feed_generated_header() {
         FEED_GENERATED_AT="$EPOCH_ISO"
     fi
     printf '# generated: %s\n' "$FEED_GENERATED_AT"
+    case "${1:-}" in
+        ghsa)
+            printf '%s\n' '# adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)' \
+                '# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative'
+            ;;
+        osv)
+            printf '%s\n' '# adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)' \
+                '# upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative'
+            ;;
+    esac
 }
 
 # Replace a feed file with a staged one, atomically, only when the staged file
@@ -423,7 +437,7 @@ fetch_ghsa() {
             failed=1
             continue
         fi
-        if ! { feed_generated_header && { grep "^pkg:$t/" "$combined" || true; } | LC_ALL=C sort -u; } > "$staged" ||
+        if ! { feed_generated_header ghsa && { grep "^pkg:$t/" "$combined" || true; } | LC_ALL=C sort -u; } > "$staged" ||
             ! feed_install "$staged" "$out_file"; then
             rm -f "$staged"
             failed=1
@@ -508,7 +522,7 @@ fetch_osv() {
             failed=1
             continue
         fi
-        if ! { feed_generated_header && LC_ALL=C sort -u "$combined"; } > "$staged" || ! feed_install "$staged" "$out_file"; then
+        if ! { feed_generated_header osv && LC_ALL=C sort -u "$combined"; } > "$staged" || ! feed_install "$staged" "$out_file"; then
             rm -f "$staged"
             rm -rf "$eco_tmp"
             failed=1
@@ -567,7 +581,7 @@ fetch_runtime() {
     fi
     staged=$(mktemp "$out_file.tmp.XXXXXX") || { rm -rf "$tmp"; return 1; }
     # Other Bitnami packages listed in the same advisories are dropped.
-    if ! { feed_generated_header && { grep -E "^pkg:runtime/($names)@" "$tmp/combined.purl" || true; } | LC_ALL=C sort -u; } > "$staged" ||
+    if ! { feed_generated_header osv && { grep -E "^pkg:runtime/($names)@" "$tmp/combined.purl" || true; } | LC_ALL=C sort -u; } > "$staged" ||
         ! feed_install "$staged" "$out_file"; then
         echo "⚠️  No runtime advisory could be generated; previous runtime feed preserved" >&2
         rm -f "$staged"
@@ -858,6 +872,17 @@ resolve_default_feed() {
     local stale="" stale_ref=-1 stale_age="" data_dir_note=""
     FEED_PATH="" FEED_ORIGIN="" FEED_STALE=false FEED_FAILURE=missing
     prepare_default_source_lookup
+
+    # CI can supply an immutable, trusted snapshot shared by both PR scans.
+    # Never substitute a different feed in this mode.
+    if [ "$LOCAL_FEEDS_ONLY" = true ]; then
+        file="$data_dir/$name"
+        [ -f "$file" ] || return 1
+        feed_file_meta "$file"
+        FEED_PATH="$file" FEED_ORIGIN="$file"
+        feed_meta_fresh || FEED_STALE=true
+        return 0
+    fi
 
     local -a dirs=()
     [ -z "$data_dir" ] || dirs+=("$data_dir")

@@ -12,7 +12,7 @@ on:
         description: "Use the built-in OSV feeds (every detected ecosystem)"
         required: false
         type: boolean
-        default: false
+        default: true
       source:
         description: "Vulnerability source URL or path (JSON or CSV). For multiple sources, use the 'sources' input instead."
         required: false
@@ -42,12 +42,12 @@ on:
         type: boolean
         default: true
       script-version:
-        description: "Version or branch of the script to use (default: main)"
+        description: "Ref of package-checker (scanner and CI adapter); use a release or SHA to pin it"
         required: false
         type: string
         default: "main"
       additional-args:
-        description: "Additional arguments to pass to the script"
+        description: "Additional scanner arguments (shell-style quoting, parsed without evaluation)"
         required: false
         type: string
         default: ""
@@ -66,39 +66,231 @@ on:
         required: false
         type: string
         default: ""
+      feed-version:
+        description: "Ref of the built-in feeds (independent of the pinned scanner)"
+        type: string
+        default: "main"
+      max-feed-age:
+        description: "Maximum age in days of each built-in feed (0 disables the freshness check)"
+        type: number
+        default: 2
+      use-config:
+        description: "Apply repository configuration (only enable for trusted configuration)"
+        type: boolean
+        default: false
+      mode:
+        description: "full (all findings) or new (only findings introduced relative to base-ref)"
+        type: string
+        default: "full"
+      base-ref:
+        description: "Base commit for new mode; defaults to the PR or merge-group base SHA"
+        type: string
+        default: ""
+      artifact-name:
+        description: "Optional unique artifact name (default is unique per invocation)"
+        type: string
+        default: ""
+      upload-sarif:
+        description: "Upload SARIF to GitHub Code Scanning; caller must grant security-events: write"
+        type: boolean
+        default: false
+      checkout-submodules:
+        description: "Check out Git submodules (public submodules supported)"
+        type: boolean
+        default: false
+      ref:
+        description: "Optional commit, branch or tag to scan in full mode"
+        type: string
+        default: ""
+      download-artifact:
+        description: "Optional same-run artifact containing generated lockfiles or SBOMs (full mode)"
+        type: string
+        default: ""
+      discover-sboms:
+        description: "Discover CycloneDX/SPDX JSON inventories (*.cdx.json, *.spdx.json and CycloneDX bom.json)"
+        type: boolean
+        default: true
+      annotations:
+        description: "Show up to 10 finding annotations in the GitHub check"
+        type: boolean
+        default: true
+      extended-scan:
+        description: "Add live OSV coverage (additional ecosystems, vendored code and Maven transitive dependencies; sends package identities to OSV/deps.dev)"
+        type: boolean
+        default: false
+      images:
+        description: "Explicit container image references, one per line (full mode, never executed)"
+        type: string
+        default: ""
+      image-archives:
+        description: "Container image archive paths relative to the working directory, one per line (full mode)"
+        type: string
+        default: ""
+      license-scan:
+        description: "Request dependency license metadata from deps.dev"
+        type: boolean
+        default: false
+      license-allowlist:
+        description: "Comma-separated SPDX license identifiers; enable license policy checking when nonempty"
+        type: string
+        default: ""
+      fail-on-license-violations:
+        description: "Fail the gate on selected license policy violations independently of vulnerability policy"
+        type: boolean
+        default: true
+      fail-on-unknown-licenses:
+        description: "Treat unavailable license information as a violation when an allowlist is configured"
+        type: boolean
+        default: true
+      minimum-severity:
+        description: "Vulnerability gate threshold: any, low, moderate, high or critical (unknown always included)"
+        type: string
+        default: "any"
     secrets:
       github-token:
         description: "GitHub token for accessing private repositories (optional)"
         required: false
 
+    outputs:
+      complete:
+        description: "Whether the scan(s) completed and reports were validated"
+        value: ${{ jobs.check-vulnerabilities.outputs.complete }}
+      total-occurrences:
+        description: "Number of vulnerable package/version/file occurrences"
+        value: ${{ jobs.check-vulnerabilities.outputs.total-occurrences }}
+      selected-occurrences:
+        description: "Occurrences subject to the workflow gate (all or new)"
+        value: ${{ jobs.check-vulnerabilities.outputs.selected-occurrences }}
+      blocking-occurrences:
+        description: "Selected findings matching the severity threshold"
+        value: ${{ jobs.check-vulnerabilities.outputs.blocking-occurrences }}
+      license-violations:
+        description: "Selected license policy violations"
+        value: ${{ jobs.check-vulnerabilities.outputs.license-violations }}
+      artifact-name:
+        description: "Unique name of the uploaded JSON/CSV/SARIF artifact"
+        value: ${{ jobs.check-vulnerabilities.outputs.artifact-name }}
+
 jobs:
   check-vulnerabilities:
     name: Check for Vulnerable Packages
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     permissions:
       contents: read
+    outputs:
+      complete: ${{ steps.vuln-check.outputs.complete }}
+      total-occurrences: ${{ steps.vuln-check.outputs.total-occurrences }}
+      selected-occurrences: ${{ steps.vuln-check.outputs.selected-occurrences }}
+      blocking-occurrences: ${{ steps.vuln-check.outputs.blocking-occurrences }}
+      license-violations: ${{ steps.vuln-check.outputs.license-violations }}
+      artifact-name: ${{ steps.setup.outputs.artifact-name }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ inputs.mode == 'new' && '0' || '1' }}
+          submodules: ${{ inputs.checkout-submodules }}
+          ref: ${{ inputs.ref }}
 
-      # Downloaded outside the workspace: the script looks for feeds in a
-      # data/ folder next to itself, which must not be the scanned repo's.
-      - name: Download package-checker script
+      - name: Prepare isolated scanner and feed snapshot
+        id: setup
         env:
           SCRIPT_VERSION: ${{ inputs.script-version }}
+          FEED_VERSION: ${{ inputs.feed-version }}
+          ARTIFACT_NAME: ${{ inputs.artifact-name }}
+          MODE: ${{ inputs.mode }}
+          BASE_REF: ${{ inputs.base-ref || github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          SUBMODULES: ${{ inputs.checkout-submodules }}
+          TARGET_REF: ${{ inputs.ref }}
+          UPLOAD_SARIF: ${{ inputs.upload-sarif }}
+          INPUT_ARTIFACT: ${{ inputs.download-artifact }}
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
         run: |
-          mkdir -p "$RUNNER_TEMP/package-checker"
-          curl -fsSL "https://raw.githubusercontent.com/maxgfr/package-checker.sh/${SCRIPT_VERSION}/script.sh" -o "$RUNNER_TEMP/package-checker/package-checker.sh"
-          chmod +x "$RUNNER_TEMP/package-checker/package-checker.sh"
+          set -euo pipefail
+          case "$MODE" in full|new) ;; *) echo "::error::mode must be full or new"; exit 2 ;; esac
+          if [ "$MODE" = new ] && { [ -n "$TARGET_REF" ] || [ -n "$INPUT_ARTIFACT" ]; }; then
+            echo "::error::ref and download-artifact are only supported in full mode"
+            exit 2
+          fi
+          if [ -n "$TARGET_REF" ] && [ "$UPLOAD_SARIF" = true ]; then
+            echo "::error::upload-sarif requires the event checkout (omit ref); standalone SARIF is still available"
+            exit 2
+          fi
+          work=$(mktemp -d "$RUNNER_TEMP/package-checker.XXXXXX")
+          if [ -n "$ARTIFACT_NAME" ] && ! [[ "$ARTIFACT_NAME" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::artifact-name must contain only letters, digits, dots, underscores and hyphens"
+            exit 2
+          fi
+          echo "work=$work" >> "$GITHUB_OUTPUT"
+          echo "artifact-name=${ARTIFACT_NAME:-vulnerability-scan-results-${work##*.}}" >> "$GITHUB_OUTPUT"
 
-      # A bun.lockb is binary: the scanner reads it through bun, and without
-      # bun the scan is incomplete (exit 3). Install bun only when one is there.
-      - name: Detect bun.lockb
+          # Fetch the scanner and its adapter from a single immutable commit.
+          # Fetch feeds separately so a pinned scanner still uses current data.
+          url=https://github.com/maxgfr/package-checker.sh.git
+          git init -q "$work/repository"
+          git -C "$work/repository" remote add origin "$url"
+          git check-ref-format --allow-onelevel "$SCRIPT_VERSION"
+          git check-ref-format --allow-onelevel "$FEED_VERSION"
+          git -C "$work/repository" fetch --quiet --depth=1 origin "$SCRIPT_VERSION"
+          scanner_sha=$(git -C "$work/repository" rev-parse 'FETCH_HEAD^{commit}')
+          git -C "$work/repository" archive "$scanner_sha" script.sh ci | tar -x -C "$work"
+          if [ "$FEED_VERSION" = "$SCRIPT_VERSION" ]; then
+            feed_sha="$scanner_sha"
+          else
+            git -C "$work/repository" fetch --quiet --depth=1 origin "$FEED_VERSION"
+            feed_sha=$(git -C "$work/repository" rev-parse 'FETCH_HEAD^{commit}')
+          fi
+          git -C "$work/repository" archive "$feed_sha" data | tar -x -C "$work"
+          printf 'Scanner commit: %s\nFeed commit: %s\n' "$scanner_sha" "$feed_sha"
+          mkdir -p "$work/metadata"
+          printf '{"scanner_sha":"%s","feed_sha":"%s"}\n' "$scanner_sha" "$feed_sha" > "$work/metadata/provenance.json"
+
+          if [ -n "$INPUT_ARTIFACT" ]; then
+            destination=$(python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          path = (root / os.environ["WORKING_DIRECTORY"]).resolve()
+          if not path.is_relative_to(root) or not path.is_dir():
+              raise SystemExit("Invalid working directory")
+          destination = path / ".package-checker-input"
+          destination.mkdir(exist_ok=False)
+          print(destination)
+          PY
+            )
+            echo "artifact-directory=$destination" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$MODE" = new ]; then
+            if [[ ! "$BASE_REF" =~ ^[0-9a-fA-F]{40}$ ]]; then
+              echo "::error::new mode requires a base commit SHA (automatic for PRs and merge groups)"
+              exit 2
+            fi
+            git worktree add --detach "$work/base" "$BASE_REF"
+            if [ "$SUBMODULES" = true ]; then
+              git -C "$work/base" submodule update --init --recursive
+            fi
+          fi
+
+      - name: Download generated dependency inventory
+        if: inputs.download-artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.download-artifact }}
+          path: ${{ steps.setup.outputs.artifact-directory }}
+
+      - name: Detect binary Bun lockfiles
         id: bun
-        working-directory: ${{ inputs.working-directory }}
+        env:
+          WORK: ${{ steps.setup.outputs.work }}
         run: |
-          if find . -name bun.lockb -not -path '*/node_modules/*' -print -quit | grep -q . && ! command -v bun >/dev/null 2>&1; then
+          roots=("$GITHUB_WORKSPACE")
+          if [ -d "$WORK/base" ]; then roots+=("$WORK/base"); fi
+          lock=$(find "${roots[@]}" -type f -name bun.lockb -not -path '*/node_modules/*' -print -quit)
+          if [ -n "$lock" ] && ! command -v bun >/dev/null 2>&1; then
             echo "needed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -106,12 +298,17 @@ jobs:
         if: steps.bun.outputs.needed == 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
+      - name: Install optional OSV coverage provider
+        if: inputs.extended-scan || inputs.license-scan || inputs.license-allowlist != '' || inputs.images != '' || inputs.image-archives != ''
+        env:
+          WORK: ${{ steps.setup.outputs.work }}
+        run: bash "$WORK/ci/install-osv.sh" "$WORK/osv-scanner"
+
       - name: Run vulnerability check
         id: vuln-check
-        working-directory: ${{ inputs.working-directory }}
         env:
           GITHUB_TOKEN: ${{ secrets.github-token }}
-          # Inputs reach the shell as data, never as script text.
+          WORK: ${{ steps.setup.outputs.work }}
           INPUT_USE_GHSA: ${{ inputs.use-ghsa }}
           INPUT_USE_OSV: ${{ inputs.use-osv }}
           INPUT_SOURCE: ${{ inputs.source }}
@@ -123,98 +320,53 @@ jobs:
           INPUT_LOCKFILE_TYPES: ${{ inputs.lockfile-types }}
           INPUT_ADDITIONAL_ARGS: ${{ inputs.additional-args }}
           INPUT_FAIL_ON_VULNERABILITIES: ${{ inputs.fail-on-vulnerabilities }}
+          INPUT_USE_CONFIG: ${{ inputs.use-config }}
+          INPUT_DISCOVER_SBOMS: ${{ inputs.discover-sboms }}
+          INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+          INPUT_EXTENDED_SCAN: ${{ inputs.extended-scan }}
+          INPUT_IMAGES: ${{ inputs.images }}
+          INPUT_IMAGE_ARCHIVES: ${{ inputs.image-archives }}
+          INPUT_LICENSE_SCAN: ${{ inputs.license-scan }}
+          INPUT_LICENSE_ALLOWLIST: ${{ inputs.license-allowlist }}
+          INPUT_FAIL_ON_LICENSE_VIOLATIONS: ${{ inputs.fail-on-license-violations }}
+          INPUT_FAIL_ON_UNKNOWN_LICENSES: ${{ inputs.fail-on-unknown-licenses }}
+          INPUT_MINIMUM_SEVERITY: ${{ inputs.minimum-severity }}
+          MAX_FEED_AGE: ${{ inputs.max-feed-age }}
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
         run: |
           args=()
+          if [ -d "$WORK/base" ]; then args+=(--base "$WORK/base"); fi
+          python3 "$WORK/ci/check.py" --scanner "$WORK/script.sh" --feeds "$WORK/data" \
+            --osv-scanner "$WORK/osv-scanner" \
+            --root "$GITHUB_WORKSPACE" --working-directory "$WORKING_DIRECTORY" \
+            --max-feed-age "$MAX_FEED_AGE" --output "$WORK/reports" "${args[@]}"
 
-          # Built-in feeds for every detected ecosystem (not only npm)
-          if [ "$INPUT_USE_GHSA" = "true" ] && [ "$INPUT_USE_OSV" = "true" ]; then
-            echo "Using built-in GHSA and OSV feeds"
-            args+=(--default-source-ghsa-osv)
-          elif [ "$INPUT_USE_GHSA" = "true" ]; then
-            echo "Using built-in GHSA feed"
-            args+=(--default-source-ghsa)
-          elif [ "$INPUT_USE_OSV" = "true" ]; then
-            echo "Using built-in OSV feed"
-            args+=(--default-source-osv)
-          fi
-
-          # Multiple sources, one per line
-          custom=0
-          while IFS= read -r source_url; do
-            if [ -n "$source_url" ]; then
-              args+=(--source "$source_url")
-              custom=1
-            fi
-          done <<< "$INPUT_SOURCES"
-
-          if [ -n "$INPUT_SOURCE" ]; then
-            echo "Using single source from 'source' input"
-            args+=(--source "$INPUT_SOURCE")
-            custom=1
-          fi
-
-          if [ ${#args[@]} -eq 0 ]; then
-            echo "Error: No vulnerability source provided. Use one of:"
-            echo "  - use-ghsa: true"
-            echo "  - use-osv: true"
-            echo "  - source: <url-or-path>"
-            echo "  - sources: <multiple-urls-or-paths>"
-            exit 2
-          fi
-
-          # -f and --csv-columns qualify the last --source
-          if [ "$custom" = 1 ] && [ -n "$INPUT_SOURCE_FORMAT" ]; then
-            args+=(--format "$INPUT_SOURCE_FORMAT")
-          fi
-          if [ "$custom" = 1 ] && [ -n "$INPUT_CSV_COLUMNS" ]; then
-            args+=(--csv-columns "$INPUT_CSV_COLUMNS")
-          fi
-
-          if [ "$INPUT_ONLY_PACKAGE_JSON" = "true" ]; then
-            echo "Scanning only package.json files"
-            args+=(--only-package-json)
-          fi
-          if [ "$INPUT_ONLY_LOCKFILES" = "true" ]; then
-            echo "Scanning only lockfiles"
-            args+=(--only-lockfiles)
-          fi
-          if [ -n "$INPUT_LOCKFILE_TYPES" ]; then
-            echo "Filtering lockfile types: $INPUT_LOCKFILE_TYPES"
-            args+=(--lockfile-types "$INPUT_LOCKFILE_TYPES")
-          fi
-
-          if [ -n "$INPUT_ADDITIONAL_ARGS" ]; then
-            read -ra extra_args <<< "$INPUT_ADDITIONAL_ARGS"
-            args+=("${extra_args[@]}")
-          fi
-
-          args+=(--export-json vulnerability-report.json --export-csv vulnerability-report.csv)
-
-          echo "Running: package-checker.sh ${args[*]}"
-
-          # Exit codes: 0 clean, 1 vulnerable packages, 2 error, 3 incomplete
-          # scan (a feed or a file could not be read). An error or an
-          # incomplete scan always fails the job; findings only when requested.
-          # Findings win over an incomplete scan in the exit code (1, not 3),
-          # so a tolerated 1 is checked against the report.
-          status=0
-          "$RUNNER_TEMP/package-checker/package-checker.sh" "${args[@]}" || status=$?
-          if [ "$status" -eq 1 ] && [ "$INPUT_FAIL_ON_VULNERABILITIES" != "true" ]; then
-            if ! jq -e '.incomplete != true' vulnerability-report.json > /dev/null 2>&1; then
-              echo "::error::Vulnerabilities found and the scan is incomplete (see vulnerability-report.json: incomplete_reasons)"
-              exit 3
-            fi
-            echo "Vulnerabilities found but not failing the build"
-            exit 0
-          fi
-          exit "$status"
-
-      - name: Upload results (if available)
-        if: always()
+      - name: Upload reports
+        if: ${{ !cancelled() && steps.setup.outputs.artifact-name != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: vulnerability-scan-results
+          name: ${{ steps.setup.outputs.artifact-name }}
           path: |
-            ${{ inputs.working-directory }}/vulnerability-report.json
-            ${{ inputs.working-directory }}/vulnerability-report.csv
-          if-no-files-found: ignore
+            ${{ steps.setup.outputs.work }}/reports/
+            ${{ steps.setup.outputs.work }}/metadata/
+          if-no-files-found: error
+
+  upload-code-scanning:
+    name: Publish Code Scanning results
+    needs: check-vulnerabilities
+    if: ${{ !cancelled() && inputs.upload-sarif && needs.check-vulnerabilities.outputs.complete == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Inherit caller permissions; the scan job above always uses contents: read.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.check-vulnerabilities.outputs.artifact-name }}
+          path: ${{ runner.temp }}/package-checker-results
+      - uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        with:
+          sarif_file: ${{ runner.temp }}/package-checker-results/reports/results.sarif
+          category: package-checker-${{ inputs.mode }}

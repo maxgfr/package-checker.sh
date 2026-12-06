@@ -183,23 +183,36 @@ parse_sbom_to_lookup_eval() {
     '
 }
 
-# Print "eco|name|version" for every component of a CycloneDX SBOM (--sbom),
+# Print "eco|name|version" for every component of a CycloneDX or SPDX JSON
+# SBOM (--sbom),
 # at any nesting depth, from its purl. metadata.component is the project
 # itself and metadata.tools lists the generators: neither is a dependency.
 # Go purls carry a "v" prefix that go.sum parsing strips too.
 cyclonedx_components() {
     json_structural_lines "$1" | awk "$AWK_FEED_LIB$AWK_JSON_PATH"'
-    {
-        jp_step($0)
-        if (JP_EVENT != "scalar" || JP_KEY != "purl" || JP_PATH !~ /\/components\/#$/ || JP_PATH ~ /^\/#\/metadata\//) next
-        if (!purl_split(JP_VAL)) next
+    function emit_purl(purl) {
+        if (!purl_split(purl)) return
         if (PURL_TYPE == "golang") sub(/^v/, "", PURL_VERSION)
         print PURL_TYPE "|" canon_purl_name(PURL_TYPE, PURL_NAME) "|" PURL_VERSION
+    }
+    {
+        jp_step($0)
+        if (JP_EVENT == "scalar") {
+            if (JP_KEY == "purl" && JP_PATH ~ /\/components\/#$/ && JP_PATH !~ /^\/#\/metadata\//) {
+                emit_purl(JP_VAL)
+            } else if (JP_PATH ~ /^\/#\/packages\/#\/externalRefs\/#$/) {
+                if (JP_KEY == "referenceType") spdx_type = JP_VAL
+                else if (JP_KEY == "referenceLocator") spdx_purl = JP_VAL
+            }
+        } else if (JP_EVENT == "close" && JP_PATH ~ /^\/#\/packages\/#\/externalRefs\/#$/) {
+            if (tolower(spdx_type) == "purl") emit_purl(spdx_purl)
+            spdx_type = spdx_purl = ""
+        }
     }
     ' | sort -u
 }
 
-# Check the components of a CycloneDX SBOM given with --sbom, like a lockfile.
+# Check the components of a CycloneDX or SPDX JSON SBOM given with --sbom.
 # A Maven build lists its transitive dependencies only there (pom.xml does not).
 analyze_cyclonedx_inventory() {
     local lockfile="$1"

@@ -1,0 +1,55 @@
+name: Compare detection with OSV Scanner
+
+on:
+  schedule:
+    # Compare after the regularly scheduled feed refresh.
+    - cron: "30 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Scan public fixtures with package-checker
+        env:
+          INPUT_FAIL_ON_VULNERABILITIES: "false"
+        run: |
+          python3 ci/check.py --scanner "$GITHUB_WORKSPACE/script.sh" \
+            --feeds "$GITHUB_WORKSPACE/data" --root "$GITHUB_WORKSPACE" \
+            --working-directory test-fixtures --output "$RUNNER_TEMP/comparison-run"
+      - name: Scan public fixtures with OSV Scanner
+        uses: google/osv-scanner-action/osv-scanner-action@0e457b42d0120153c352875e9b758b1e5c58c7e5 # v2.7.1
+        id: osv
+        continue-on-error: true
+        with:
+          scan-args: |
+            --recursive
+            --no-resolve
+            --no-call-analysis=go
+            --no-call-analysis=rust
+            --all-packages
+            --all-vulns
+            --format=json
+            --output=osv-comparison.json
+            test-fixtures
+      - name: Compare normalized package versions
+        run: |
+          python3 ci/compare_osv.py "$RUNNER_TEMP/comparison-run/head/vulnerability-report.json" osv-comparison.json \
+            --output "$RUNNER_TEMP/comparison.json"
+      - name: Upload comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: osv-detection-comparison
+          path: |
+            ${{ runner.temp }}/comparison.json
+            ${{ runner.temp }}/comparison-run/
+            osv-comparison.json

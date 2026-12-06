@@ -15,6 +15,9 @@ jobs:
     name: Check with JSON
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       source: "https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/test-fixtures/test-vulnerabilities.json"
       fail-on-vulnerabilities: false
 
@@ -23,6 +26,9 @@ jobs:
     name: Check with CSV
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       source: "https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/test-fixtures/test-vulnerabilities.csv"
       source-format: "csv"
       csv-columns: "name,versions"
@@ -33,6 +39,9 @@ jobs:
     name: Check Without Failing Build
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       source: "../test-vulnerabilities.json"
       working-directory: "./test-fixtures/npm-project"
       fail-on-vulnerabilities: false
@@ -42,6 +51,9 @@ jobs:
     name: Check with Custom Args
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       source: "./test-fixtures/test-vulnerabilities.json"
       additional-args: "--no-config"
       fail-on-vulnerabilities: false
@@ -51,7 +63,11 @@ jobs:
     name: Check with GHSA Feed
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       use-ghsa: true
+      use-osv: false
       fail-on-vulnerabilities: false
 
   # Example 6: Check with built-in OSV feed
@@ -59,6 +75,10 @@ jobs:
     name: Check with OSV Feed
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
+      use-ghsa: false
       use-osv: true
       fail-on-vulnerabilities: false
 
@@ -67,6 +87,9 @@ jobs:
     name: Check with GHSA and OSV Feeds
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       use-ghsa: true
       use-osv: true
       fail-on-vulnerabilities: false
@@ -76,6 +99,9 @@ jobs:
     name: Check with GHSA and Custom Source
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       use-ghsa: true
       source: "https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/test-fixtures/test-vulnerabilities.json"
       fail-on-vulnerabilities: false
@@ -85,9 +111,37 @@ jobs:
     name: Check with Feeds and Multiple Sources
     uses: ./.github/workflows/reusable-check.yml
     with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0 # Fixtures run against the checked-out snapshot
       use-ghsa: true
       use-osv: true
       sources: |
         https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/test-fixtures/test-vulnerabilities.json
         https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/test-fixtures/test-vulnerabilities.csv
       fail-on-vulnerabilities: false
+
+  check-new-findings:
+    name: Compare pull request
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/reusable-check.yml
+    with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0
+      mode: new
+      fail-on-vulnerabilities: false
+
+  check-extended:
+    name: Check extended coverage with live public fixtures
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/reusable-check.yml
+    with:
+      script-version: ${{ github.sha }}
+      feed-version: ${{ github.sha }}
+      max-feed-age: 0
+      working-directory: tests/fixtures/extended
+      extended-scan: true
+      license-allowlist: Apache-2.0
+      fail-on-vulnerabilities: false
+      fail-on-license-violations: false

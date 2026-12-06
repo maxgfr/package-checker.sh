@@ -168,3 +168,83 @@ analyze_nuget_lock() {
         echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
     fi
 }
+
+# NuGet packages.config records exact installed versions in XML attributes.
+# Read complete tags (which may span lines), ignoring XML comments.
+analyze_nuget_packages_config() {
+    local lockfile="$1" eco="${2:-nuget}" packages pkg_name version
+    packages=$(set -o pipefail; awk '
+    function attr(tag, key,   pattern, value, q) {
+        pattern = "[[:space:]]" key "[[:space:]]*=[[:space:]]*[\"\047]"
+        if (!match(tag, pattern)) return ""
+        q = substr(tag, RSTART + RLENGTH - 1, 1)
+        value = substr(tag, RSTART + RLENGTH)
+        return substr(value, 1, index(value, q) - 1)
+    }
+    {
+        text = text " " $0
+        while (1) {
+            if (comment) {
+                end = index(text, "-->")
+                if (!end) { text = ""; break }
+                text = substr(text, end + 3); comment = 0
+            }
+            start = index(text, "<")
+            if (!start) { text = ""; break }
+            text = substr(text, start)
+            if (substr(text, 1, 4) == "<!--") {
+                comment = 1; text = substr(text, 5); continue
+            }
+            end = index(text, ">")
+            if (!end) break
+            tag = substr(text, 1, end)
+            text = substr(text, end + 1)
+            if (tag ~ /^<package[[:space:]]/) {
+                name = attr(tag, "id"); ver = attr(tag, "version")
+                if (name != "" && ver != "") print tolower(name) "|" ver
+            }
+        }
+    }
+    END { if (comment || text ~ /</) exit 1 }
+    ' "$lockfile" | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    while IFS='|' read -r pkg_name version; do
+        [ -n "$pkg_name" ] && [ -n "$version" ] || continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
+}
+
+# .NET runtime dependency manifest: the top-level libraries map contains
+# resolved PackageId/version keys. Only type=package is a NuGet release.
+analyze_nuget_deps_json() {
+    local lockfile="$1" eco="${2:-nuget}" packages pkg_name version
+    packages=$(set -o pipefail; json_structural_lines "$lockfile" | awk '
+    function emit() {
+        if (pkg != "" && kind == "package") {
+            slash = index(pkg, "/")
+            if (slash > 1) print tolower(substr(pkg, 1, slash - 1)) "|" substr(pkg, slash + 1)
+        }
+        pkg = ""; kind = ""
+    }
+    {
+        line = $0
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+        if (line ~ /[\{\[]$/) {
+            if (depth == 1 && line ~ /^"libraries"[[:space:]]*:/) libraries = 1
+            if (libraries && depth == 2 && line ~ /^"/) {
+                pkg = line; sub(/^"/, "", pkg); sub(/".*$/, "", pkg)
+            }
+            depth++
+        } else if (line == "}" || line == "]") {
+            depth--
+            if (libraries && depth == 2) emit()
+            if (depth == 1) libraries = 0
+        } else if (libraries && depth == 3 && line ~ /^"type"[[:space:]]*:/) {
+            kind = line; sub(/^"type"[[:space:]]*:[[:space:]]*"/, "", kind); sub(/".*$/, "", kind)
+        }
+    }
+    ' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    while IFS='|' read -r pkg_name version; do
+        [ -n "$pkg_name" ] && [ -n "$version" ] || continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
+}

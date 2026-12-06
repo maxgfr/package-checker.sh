@@ -839,7 +839,7 @@ class AuditRegressionTests(CheckerCase):
 
     def test_reusable_workflow_keeps_the_script_out_of_the_workspace(self):
         workflow = (ROOT / ".github/workflows/reusable-check.yml").read_text()
-        self.assertIn('-o "$RUNNER_TEMP/package-checker/package-checker.sh"', workflow)
+        self.assertIn('mktemp -d "$RUNNER_TEMP/package-checker.XXXXXX"', workflow)
         self.assertNotIn("$GITHUB_WORKSPACE/package-checker.sh", workflow)
 
 class MatchingGapRegressionTests(CheckerCase):

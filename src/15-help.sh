@@ -52,6 +52,8 @@ OPTIONS:
                             replaced atomically) and exit; --ecosystems limits them
     --strict                Exit 3 whenever the scan is incomplete, even with findings;
                             a missing requested feed stops the run before the scan
+    --local-feeds-only      Read built-in feeds exclusively from --data-dir; never
+                            substitute another copy or download them during a scan
     -f, --format FORMAT     Format of the preceding -s source: json, csv, purl, sarif,
                             sbom-cyclonedx or trivy-json (default: auto-detected from
                             the file extension, json when unknown)
@@ -94,7 +96,7 @@ OPTIONS:
                             maven, nuget, dart, hex, swift, actions) or purl types
                             (npm, pypi, golang, cargo, githubactions, ...).
                             Example: --ecosystems npm
-    --sbom FILE             Also scan the components of a CycloneDX JSON SBOM, like a
+    --sbom FILE             Also scan the components of a CycloneDX or SPDX JSON SBOM, like a
                             lockfile (can be used multiple times). Use it for Maven
                             transitive dependencies, which pom.xml does not list:
                             mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom

@@ -54,6 +54,26 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(len(lines), 1, lines)
         self.assertIn("@1.0.0?", lines[0])
 
+    def test_mixed_git_and_ecosystem_ranges_preserve_explicit_versions(self):
+        lines = self.emit([], affected=[{
+            "package": {"ecosystem": "npm", "name": "demo"},
+            "ranges": [
+                {"type": "GIT", "events": [{"introduced": "0"}, {"fixed": "a" * 40}]},
+                {"type": "SEMVER", "events": [{"introduced": "2.0.0"}, {"fixed": "3.0.0"}]},
+            ],
+            "versions": ["1.0.0", "2.1.0"],
+        }])
+        self.assertTrue(any("@1.0.0?" in line for line in lines), lines)
+        self.assertTrue(any("@>=2.0.0 <3.0.0?" in line for line in lines), lines)
+
+    def test_malformed_exact_version_is_not_interpreted_as_a_range(self):
+        lines = self.emit([], affected=[{
+            "package": {"ecosystem": "npm", "name": "demo"},
+            "versions": ["1.0.0", "other==1.0.0", ">=2.0.0", "1.0 2.0"],
+        }])
+        self.assertEqual(len(lines), 1)
+        self.assertIn("@1.0.0?", lines[0])
+
     def test_affected_entry_without_package_is_skipped(self):
         lines = self.emit([{"introduced": "0"}, {"fixed": "2.0.0"}])
         advisory_lines = self.emit([{"introduced": "0"}, {"fixed": "2.0.0"}],

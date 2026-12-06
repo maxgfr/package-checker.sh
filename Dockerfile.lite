@@ -7,7 +7,7 @@ FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34
 ARG VERSION=dev
 
 # Install only runtime dependencies
-RUN apk add --no-cache bash curl gawk
+RUN apk upgrade --no-cache && apk add --no-cache bash curl gawk
 
 # Create app directory
 WORKDIR /app
@@ -16,6 +16,13 @@ WORKDIR /app
 COPY script.sh /app/script.sh
 COPY prompt.md /app/prompt.md
 COPY docs/ai-guide.md /app/docs/ai-guide.md
+COPY LICENSE THIRD_PARTY_NOTICES.md /app/
+# Record exact third-party package versions, licenses and source commits.
+RUN awk -F: 'BEGIN { OFS="\t"; print "package", "version", "license", "origin", "aports_commit" } \
+    /^P:/ { p=substr($0,3) } /^V:/ { v=substr($0,3) } /^L:/ { l=substr($0,3) } \
+    /^o:/ { o=substr($0,3) } /^c:/ { c=substr($0,3) } \
+    /^$/ { if (p!="") print p,v,l,o,c; p=v=l=o=c="" } \
+    END { if (p!="") print p,v,l,o,c }' /lib/apk/db/installed > /app/third-party-packages.tsv
 
 # Make script executable
 RUN chmod +x /app/script.sh
@@ -36,4 +43,6 @@ LABEL description="Lightweight dependency vulnerability checker for every suppor
 LABEL version="${VERSION}"
 LABEL org.opencontainers.image.source="https://github.com/maxgfr/package-checker.sh"
 LABEL org.opencontainers.image.description="Lightweight version without data feeds (~27MB)"
+# MIT applies to the application, not all third-party image components.
 LABEL org.opencontainers.image.licenses="MIT"
+LABEL com.package-checker.license-scope="application-only; see /app/THIRD_PARTY_NOTICES.md"

@@ -133,6 +133,10 @@ jobs:
           context: .
           file: ${{ matrix.dockerfile }}
           push: true
+          # Fetch current Alpine patches on every publication; publish supply-chain metadata.
+          no-cache: true
+          sbom: true
+          provenance: mode=max
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

@@ -1,0 +1,68 @@
+name: Verify extended coverage
+
+on:
+  schedule:
+    - cron: "15 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extended-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install verified OSV Scanner
+        run: bash ci/install-osv.sh "$RUNNER_TEMP/osv-scanner"
+      - name: Prepare public fixtures and local image inventory
+        run: |
+          mkdir -p "$RUNNER_TEMP/extended-fixture/maven"
+          cp tests/fixtures/extended/{package-lock.json,conan.lock,cabal.project.freeze,renv.lock} "$RUNNER_TEMP/extended-fixture/"
+          cp test-fixtures/maven-project/pom.xml "$RUNNER_TEMP/extended-fixture/maven/"
+          docker build -f Dockerfile.lite -t package-checker-extended-fixture:local .
+          docker image save package-checker-extended-fixture:local -o "$RUNNER_TEMP/extended-fixture/checker.tar"
+      - name: Scan source, licenses and image
+        env:
+          INPUT_EXTENDED_SCAN: "true"
+          INPUT_LICENSE_ALLOWLIST: "Apache-2.0"
+          INPUT_IMAGE_ARCHIVES: "checker.tar"
+          INPUT_FAIL_ON_VULNERABILITIES: "false"
+          INPUT_FAIL_ON_LICENSE_VIOLATIONS: "false"
+        run: |
+          python3 ci/check.py --scanner "$GITHUB_WORKSPACE/script.sh" \
+            --feeds "$GITHUB_WORKSPACE/data" --root "$RUNNER_TEMP/extended-fixture" \
+            --osv-scanner "$RUNNER_TEMP/osv-scanner" --output "$RUNNER_TEMP/extended-reports"
+      - name: Assert actual extraction coverage
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          reports = Path(os.environ["RUNNER_TEMP"]) / "extended-reports" / "head"
+          source = json.loads((reports / "osv/source/normalized.json").read_text())
+          image = json.loads((reports / "osv/archive-1/normalized.json").read_text())
+          ecosystems = {p["ecosystem"] for p in source["inventory"]}
+          assert {"ConanCenter", "Hackage", "CRAN", "npm", "maven"} <= ecosystems, ecosystems
+          assert len([p for p in source["inventory"] if p["file"] == "maven/pom.xml"]) > 2
+          assert any(p["name"] == "left-pad" and p["licenses"] for p in source["inventory"])
+          assert any(p["ecosystem"].startswith("Alpine:") for p in image["inventory"])
+          print("Extended ecosystem, Maven transitive, license and image coverage verified")
+          PY
+      - name: Validate generated SBOM and SARIF schemas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema-validator"
+          "$RUNNER_TEMP/schema-validator/bin/pip" install --quiet check-jsonschema==0.36.0
+          validate="$RUNNER_TEMP/schema-validator/bin/check-jsonschema"
+          reports="$RUNNER_TEMP/extended-reports"
+          "$validate" --schemafile https://cyclonedx.org/schema/bom-1.5.schema.json "$reports"/head/osv/*/inventory.cdx.json
+          "$validate" --schemafile https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json "$reports"/head/osv/*/inventory.spdx.json
+          "$validate" --schemafile https://json.schemastore.org/sarif-2.1.0.json "$reports/results.sarif"
+      - name: Upload extended validation reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: extended-coverage-validation
+          path: ${{ runner.temp }}/extended-reports/

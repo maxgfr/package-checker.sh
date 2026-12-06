@@ -1,5 +1,27 @@
 #!/usr/bin/env bash
 # GENERATED FILE NOTICE: script.sh is built from src/ by ./build.sh — edit src/, not script.sh.
+# SPDX-License-Identifier: MIT
+# MIT License
+#
+# Copyright (c) 2025 Maxime Golfier
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 
 # Package Vulnerability Checker
 # Analyzes package.json and lockfiles to detect vulnerable packages from custom data sources
@@ -70,7 +92,7 @@ declare -A VULN_RECORDS           # lookup key (eco:name@version or eco:name:ran
 
 # Configuration defaults (can be overridden by config file)
 CONFIG_IGNORE_PATHS=("node_modules" ".yarn" ".git" "vendor")
-CONFIG_DEPENDENCY_TYPES=("dependencies" "devDependencies" "optionalDependencies")
+CONFIG_DEPENDENCY_TYPES=("dependencies" "devDependencies" "optionalDependencies" "peerDependencies")
 CONFIG_ECOSYSTEMS=""  # optional feed-loading override from config (options.ecosystems)
 CONFIG_RUNTIME_CHECK=true  # options.runtime_check (--no-runtime-check overrides)
 
@@ -92,6 +114,7 @@ GITIGNORED_SKIPPED=0
 # first; a local feed older than MAX_FEED_AGE_DAYS (--max-feed-age, default
 # PACKAGE_CHECKER_MAX_FEED_AGE, else 2; 0 = no limit) is replaced by a download when the network is reachable.
 FEED_DATA_DIR="${PACKAGE_CHECKER_DATA_DIR:-}"
+LOCAL_FEEDS_ONLY=false
 MAX_FEED_AGE_DAYS=2
 # Set when GitHub could not be reached during this run (connection failure or
 # timeout): the other feeds are not tried again, so a network that drops

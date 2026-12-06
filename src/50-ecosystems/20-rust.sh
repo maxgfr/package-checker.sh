@@ -37,7 +37,7 @@ analyze_toml_pkg_lock() {
         local_pkg = 0
     }
     # Start of a new [[package]] block: flush, then open the capture window.
-    /^[[:space:]]*\[\[package\]\][[:space:]]*$/ {
+    /^[[:space:]]*\[\[packages?\]\][[:space:]]*(#.*)?$/ {
         emit_pkg()
         in_pkg = 1
         next

@@ -46,7 +46,7 @@ ARG VERSION=dev
 ARG FEED_ECOSYSTEMS="all"
 
 # Install only runtime dependencies
-RUN apk add --no-cache bash curl gawk
+RUN apk upgrade --no-cache && apk add --no-cache bash curl gawk
 
 # Create app directory
 WORKDIR /app
@@ -55,6 +55,13 @@ WORKDIR /app
 COPY script.sh /app/script.sh
 COPY prompt.md /app/prompt.md
 COPY docs/ai-guide.md /app/docs/ai-guide.md
+COPY LICENSE THIRD_PARTY_NOTICES.md /app/
+# Record exact third-party package versions, licenses and source commits.
+RUN awk -F: 'BEGIN { OFS="\t"; print "package", "version", "license", "origin", "aports_commit" } \
+    /^P:/ { p=substr($0,3) } /^V:/ { v=substr($0,3) } /^L:/ { l=substr($0,3) } \
+    /^o:/ { o=substr($0,3) } /^c:/ { c=substr($0,3) } \
+    /^$/ { if (p!="") print p,v,l,o,c; p=v=l=o=c="" } \
+    END { if (p!="") print p,v,l,o,c }' /lib/apk/db/installed > /app/third-party-packages.tsv
 
 # Copy the pruned vulnerability data feeds from the builder stage
 COPY --from=builder /build/selected/ /app/data/
@@ -85,5 +92,7 @@ LABEL description="Vulnerability checker with built-in package vulnerability fee
 LABEL version="${VERSION}"
 LABEL org.opencontainers.image.source="https://github.com/maxgfr/package-checker.sh"
 LABEL org.opencontainers.image.description="Full version with built-in GHSA/OSV package vulnerability feeds (FEED_ECOSYSTEMS build-arg selects ecosystems; default all)"
+# MIT applies to the application, not all third-party image components.
 LABEL org.opencontainers.image.licenses="MIT"
+LABEL com.package-checker.license-scope="application-only; see /app/THIRD_PARTY_NOTICES.md"
 LABEL org.opencontainers.image.feed-ecosystems="${FEED_ECOSYSTEMS}"

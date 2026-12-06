@@ -19,6 +19,12 @@ for variant in "${variants[@]}"; do
     image="checker:validation-$variant"
     docker build --load -f "$dockerfile" ${build_args[@]+"${build_args[@]}"} -t "$image" .
     docker run --rm --entrypoint sh "$image" -c '! command -v jq'
+    docker run --rm --entrypoint sh "$image" -c '
+        test -s /app/LICENSE && test -s /app/THIRD_PARTY_NOTICES.md &&
+        test -s /app/third-party-packages.tsv &&
+        grep -q "^bash[[:space:]]" /app/third-party-packages.tsv &&
+        grep -q "^gawk[[:space:]]" /app/third-party-packages.tsv &&
+        grep -q "^curl[[:space:]]" /app/third-party-packages.tsv'
     status=0
     output=$(docker run --rm -v "$PWD/test-fixtures:/fixtures:ro" "$image" /fixtures/npm-project --source /fixtures/test-vulnerabilities.json) || status=$?
     test "$status" -eq 1

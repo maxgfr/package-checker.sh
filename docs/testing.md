@@ -29,6 +29,29 @@ npm-only subset build. These jobs execute after the changes are pushed.
 With a running local Docker engine, `bash tests/test-docker.sh` builds and checks
 the same four image variants without publishing them.
 
+## GitHub Action and differential validation
+
+The offline Python suite exercises the actual CI adapter with the real shell
+scanner: full and PR-differential scans, stale/missing feeds, invalid reports,
+report-only mode, annotations, CycloneDX discovery, and SARIF output. The
+workflow YAML is also checked by the actionlint CI job.
+
+`Compare detection with OSV Scanner` runs daily and on workflow dispatch. It
+scans only our public fixtures with the pinned OSV Scanner action and both
+local feed families, compares normalized package/version identities and
+advisory aliases, and uploads the results. Missing OSV package versions fail
+the comparison. Advisory-level differences remain visible separately (live
+data and data snapshots may differ). The comparison disables online Maven
+resolution for comparability; it does not prove exhaustive recall.
+
+The `Verify extended coverage` workflow runs daily and on demand. It installs
+a checksum-pinned provider, extracts public Conan/Haskell/R fixtures and Maven
+transitive dependencies, retrieves license metadata, scans an image exported
+from our own lightweight Dockerfile, and validates the generated SBOM and
+SARIF schemas. The offline test suite also exercises the external adapter
+through deterministic fake reports (union, license policy, severity gate,
+missing reports, image handling, and the local rescan of resolved packages).
+
 ## Reproducible performance comparison
 
 Keep the previous distributable outside the checkout, then run:

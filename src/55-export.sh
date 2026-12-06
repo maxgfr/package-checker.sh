@@ -78,6 +78,8 @@ export_vulnerabilities_json() {
         printf '    "total_unique_vulnerabilities": %s,\n' "${#unique[@]}"
         printf '    "total_occurrences": %s\n' "${#VULNERABLE_PACKAGES[@]}"
         printf '  },\n'
+        printf '  "coverage": {"package_checks": %s, "lockfiles_discovered": %s, "manifests_discovered": %s},\n' \
+            "${CHECKED_PACKAGE_COUNT:-0}" "${LOCKFILE_COUNT:-0}" "${PACKAGE_COUNT:-0}"
         export_scan_status_json
         printf '}\n'
     } > "$output_file" || return 1

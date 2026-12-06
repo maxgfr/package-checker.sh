@@ -425,7 +425,7 @@ discover_project_files() {
     done <<< "$found"
     RUNTIME_FILES=$(runtime_files_with_versions "$RUNTIME_FILES")
 
-    # ---- CycloneDX SBOMs given with --sbom ----
+    # ---- CycloneDX/SPDX SBOMs given with --sbom ----
     # Scanned like lockfiles, whatever their name or location (often a
     # git-ignored build output such as target/bom.json).
     local sbom
@@ -817,6 +817,10 @@ main() {
                 STRICT_MODE=true
                 shift
                 ;;
+            --local-feeds-only)
+                LOCAL_FEEDS_ONLY=true
+                shift
+                ;;
             --data-dir)
                 FEED_DATA_DIR="$2"
                 data_dir_flag=true
@@ -929,6 +933,11 @@ main() {
         fi
         echo -e "${YELLOW}⚠️  Warning: PACKAGE_CHECKER_DATA_DIR=$FEED_DATA_DIR is not a directory; ignored${NC}" >&2
         FEED_DATA_DIR=""
+    fi
+
+    if [ "$LOCAL_FEEDS_ONLY" = true ] && [ -z "$FEED_DATA_DIR" ]; then
+        echo "Error: --local-feeds-only requires --data-dir or PACKAGE_CHECKER_DATA_DIR" >&2
+        exit "$EXIT_ERROR"
     fi
 
     # PACKAGE_CHECKER_MAX_FEED_AGE: the default of --max-feed-age (the full
@@ -1054,7 +1063,7 @@ main() {
         # Unreadable files are reported when they are analyzed.
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
-            package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock) ;;
+            package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
         if ! json_is_valid_file "$project_input"; then

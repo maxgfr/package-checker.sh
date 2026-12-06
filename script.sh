@@ -1,5 +1,27 @@
 #!/usr/bin/env bash
 # GENERATED FILE NOTICE: script.sh is built from src/ by ./build.sh — edit src/, not script.sh.
+# SPDX-License-Identifier: MIT
+# MIT License
+#
+# Copyright (c) 2025 Maxime Golfier
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 
 # Package Vulnerability Checker
 # Analyzes package.json and lockfiles to detect vulnerable packages from custom data sources
@@ -70,7 +92,7 @@ declare -A VULN_RECORDS           # lookup key (eco:name@version or eco:name:ran
 
 # Configuration defaults (can be overridden by config file)
 CONFIG_IGNORE_PATHS=("node_modules" ".yarn" ".git" "vendor")
-CONFIG_DEPENDENCY_TYPES=("dependencies" "devDependencies" "optionalDependencies")
+CONFIG_DEPENDENCY_TYPES=("dependencies" "devDependencies" "optionalDependencies" "peerDependencies")
 CONFIG_ECOSYSTEMS=""  # optional feed-loading override from config (options.ecosystems)
 CONFIG_RUNTIME_CHECK=true  # options.runtime_check (--no-runtime-check overrides)
 
@@ -92,6 +114,7 @@ GITIGNORED_SKIPPED=0
 # first; a local feed older than MAX_FEED_AGE_DAYS (--max-feed-age, default
 # PACKAGE_CHECKER_MAX_FEED_AGE, else 2; 0 = no limit) is replaced by a download when the network is reachable.
 FEED_DATA_DIR="${PACKAGE_CHECKER_DATA_DIR:-}"
+LOCAL_FEEDS_ONLY=false
 MAX_FEED_AGE_DAYS=2
 # Set when GitHub could not be reached during this run (connection failure or
 # timeout): the other feeds are not tried again, so a network that drops
@@ -489,6 +512,8 @@ OPTIONS:
                             replaced atomically) and exit; --ecosystems limits them
     --strict                Exit 3 whenever the scan is incomplete, even with findings;
                             a missing requested feed stops the run before the scan
+    --local-feeds-only      Read built-in feeds exclusively from --data-dir; never
+                            substitute another copy or download them during a scan
     -f, --format FORMAT     Format of the preceding -s source: json, csv, purl, sarif,
                             sbom-cyclonedx or trivy-json (default: auto-detected from
                             the file extension, json when unknown)
@@ -531,7 +556,7 @@ OPTIONS:
                             maven, nuget, dart, hex, swift, actions) or purl types
                             (npm, pypi, golang, cargo, githubactions, ...).
                             Example: --ecosystems npm
-    --sbom FILE             Also scan the components of a CycloneDX JSON SBOM, like a
+    --sbom FILE             Also scan the components of a CycloneDX or SPDX JSON SBOM, like a
                             lockfile (can be used multiple times). Use it for Maven
                             transitive dependencies, which pom.xml does not list:
                             mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
@@ -2069,23 +2094,36 @@ parse_sbom_to_lookup_eval() {
     '
 }
 
-# Print "eco|name|version" for every component of a CycloneDX SBOM (--sbom),
+# Print "eco|name|version" for every component of a CycloneDX or SPDX JSON
+# SBOM (--sbom),
 # at any nesting depth, from its purl. metadata.component is the project
 # itself and metadata.tools lists the generators: neither is a dependency.
 # Go purls carry a "v" prefix that go.sum parsing strips too.
 cyclonedx_components() {
     json_structural_lines "$1" | awk "$AWK_FEED_LIB$AWK_JSON_PATH"'
-    {
-        jp_step($0)
-        if (JP_EVENT != "scalar" || JP_KEY != "purl" || JP_PATH !~ /\/components\/#$/ || JP_PATH ~ /^\/#\/metadata\//) next
-        if (!purl_split(JP_VAL)) next
+    function emit_purl(purl) {
+        if (!purl_split(purl)) return
         if (PURL_TYPE == "golang") sub(/^v/, "", PURL_VERSION)
         print PURL_TYPE "|" canon_purl_name(PURL_TYPE, PURL_NAME) "|" PURL_VERSION
+    }
+    {
+        jp_step($0)
+        if (JP_EVENT == "scalar") {
+            if (JP_KEY == "purl" && JP_PATH ~ /\/components\/#$/ && JP_PATH !~ /^\/#\/metadata\//) {
+                emit_purl(JP_VAL)
+            } else if (JP_PATH ~ /^\/#\/packages\/#\/externalRefs\/#$/) {
+                if (JP_KEY == "referenceType") spdx_type = JP_VAL
+                else if (JP_KEY == "referenceLocator") spdx_purl = JP_VAL
+            }
+        } else if (JP_EVENT == "close" && JP_PATH ~ /^\/#\/packages\/#\/externalRefs\/#$/) {
+            if (tolower(spdx_type) == "purl") emit_purl(spdx_purl)
+            spdx_type = spdx_purl = ""
+        }
     }
     ' | sort -u
 }
 
-# Check the components of a CycloneDX SBOM given with --sbom, like a lockfile.
+# Check the components of a CycloneDX or SPDX JSON SBOM given with --sbom.
 # A Maven build lists its transitive dependencies only there (pom.xml does not).
 analyze_cyclonedx_inventory() {
     local lockfile="$1"
@@ -4454,12 +4492,15 @@ ECOSYSTEM_REGISTRY=(
     "poetry.lock|pypi|analyze_toml_pkg_lock|python"
     "uv.lock|pypi|analyze_toml_pkg_lock|python"
     "pdm.lock|pypi|analyze_toml_pkg_lock|python"
+    "pylock.toml|pypi|analyze_toml_pkg_lock|python"
     "Pipfile.lock|pypi|analyze_pipfile_lock|python"
     "Gemfile.lock|gem|analyze_gemfile_lock|ruby"
+    "gems.locked|gem|analyze_gemfile_lock|ruby"
     "composer.lock|composer|analyze_composer_lock|php"
     "gradle.lockfile|maven|analyze_gradle_lockfile|maven"
     "pom.xml|maven|analyze_pom_xml|maven"
     "packages.lock.json|nuget|analyze_nuget_lock|nuget"
+    "packages.config|nuget|analyze_nuget_packages_config|nuget"
     "pubspec.lock|pub|analyze_pubspec_lock|dart"
     "mix.lock|hex|analyze_mix_lock|hex"
     "Package.resolved|swift|analyze_package_resolved|swift"
@@ -4491,6 +4532,8 @@ PATH_ECOSYSTEM_REGISTRY=(
     "*/.github/workflows/*|*.yml,*.yaml|githubactions|analyze_github_workflow|actions"
     "*|requirements-*.txt,requirements_*.txt,*-requirements.txt,*_requirements.txt,constraints.txt,constraints-*.txt|pypi|analyze_requirements_txt|python"
     "*|*-gradle.lockfile|maven|analyze_gradle_lockfile|maven"
+    "*|pylock.*.toml|pypi|analyze_toml_pkg_lock|python"
+    "*|*.deps.json|nuget|analyze_nuget_deps_json|nuget"
     "*/requirements/*|*.txt|pypi|analyze_requirements_txt|python"
 )
 
@@ -5047,7 +5090,7 @@ analyze_toml_pkg_lock() {
         local_pkg = 0
     }
     # Start of a new [[package]] block: flush, then open the capture window.
-    /^[[:space:]]*\[\[package\]\][[:space:]]*$/ {
+    /^[[:space:]]*\[\[packages?\]\][[:space:]]*(#.*)?$/ {
         emit_pkg()
         in_pkg = 1
         next
@@ -5697,6 +5740,86 @@ analyze_nuget_lock() {
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
         echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
     fi
+}
+
+# NuGet packages.config records exact installed versions in XML attributes.
+# Read complete tags (which may span lines), ignoring XML comments.
+analyze_nuget_packages_config() {
+    local lockfile="$1" eco="${2:-nuget}" packages pkg_name version
+    packages=$(set -o pipefail; awk '
+    function attr(tag, key,   pattern, value, q) {
+        pattern = "[[:space:]]" key "[[:space:]]*=[[:space:]]*[\"\047]"
+        if (!match(tag, pattern)) return ""
+        q = substr(tag, RSTART + RLENGTH - 1, 1)
+        value = substr(tag, RSTART + RLENGTH)
+        return substr(value, 1, index(value, q) - 1)
+    }
+    {
+        text = text " " $0
+        while (1) {
+            if (comment) {
+                end = index(text, "-->")
+                if (!end) { text = ""; break }
+                text = substr(text, end + 3); comment = 0
+            }
+            start = index(text, "<")
+            if (!start) { text = ""; break }
+            text = substr(text, start)
+            if (substr(text, 1, 4) == "<!--") {
+                comment = 1; text = substr(text, 5); continue
+            }
+            end = index(text, ">")
+            if (!end) break
+            tag = substr(text, 1, end)
+            text = substr(text, end + 1)
+            if (tag ~ /^<package[[:space:]]/) {
+                name = attr(tag, "id"); ver = attr(tag, "version")
+                if (name != "" && ver != "") print tolower(name) "|" ver
+            }
+        }
+    }
+    END { if (comment || text ~ /</) exit 1 }
+    ' "$lockfile" | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    while IFS='|' read -r pkg_name version; do
+        [ -n "$pkg_name" ] && [ -n "$version" ] || continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
+}
+
+# .NET runtime dependency manifest: the top-level libraries map contains
+# resolved PackageId/version keys. Only type=package is a NuGet release.
+analyze_nuget_deps_json() {
+    local lockfile="$1" eco="${2:-nuget}" packages pkg_name version
+    packages=$(set -o pipefail; json_structural_lines "$lockfile" | awk '
+    function emit() {
+        if (pkg != "" && kind == "package") {
+            slash = index(pkg, "/")
+            if (slash > 1) print tolower(substr(pkg, 1, slash - 1)) "|" substr(pkg, slash + 1)
+        }
+        pkg = ""; kind = ""
+    }
+    {
+        line = $0
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+        if (line ~ /[\{\[]$/) {
+            if (depth == 1 && line ~ /^"libraries"[[:space:]]*:/) libraries = 1
+            if (libraries && depth == 2 && line ~ /^"/) {
+                pkg = line; sub(/^"/, "", pkg); sub(/".*$/, "", pkg)
+            }
+            depth++
+        } else if (line == "}" || line == "]") {
+            depth--
+            if (libraries && depth == 2) emit()
+            if (depth == 1) libraries = 0
+        } else if (libraries && depth == 3 && line ~ /^"type"[[:space:]]*:/) {
+            kind = line; sub(/^"type"[[:space:]]*:[[:space:]]*"/, "", kind); sub(/".*$/, "", kind)
+        }
+    }
+    ' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    while IFS='|' read -r pkg_name version; do
+        [ -n "$pkg_name" ] && [ -n "$version" ] || continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
 }
 # Dart/Flutter (pub) dependency parser.
 #
@@ -6784,6 +6907,8 @@ export_vulnerabilities_json() {
         printf '    "total_unique_vulnerabilities": %s,\n' "${#unique[@]}"
         printf '    "total_occurrences": %s\n' "${#VULNERABLE_PACKAGES[@]}"
         printf '  },\n'
+        printf '  "coverage": {"package_checks": %s, "lockfiles_discovered": %s, "manifests_discovered": %s},\n' \
+            "${CHECKED_PACKAGE_COUNT:-0}" "${LOCKFILE_COUNT:-0}" "${PACKAGE_COUNT:-0}"
         export_scan_status_json
         printf '}\n'
     } > "$output_file" || return 1
@@ -7096,12 +7221,16 @@ select(((.database_specific | objects | .informational) // null) as $info
             "pkg:\($type)/\($pkg)@\($bounds)\($cap)?\($params)\($fix_override)"
         else empty end
     ),
-    # Exact versions only for entries without a SEMVER/ECOSYSTEM interval (e.g.
-    # MAL advisories, or ranges with only "limit" events): OSV enumerates every
-    # version a range covers, so emitting them alongside ranges is redundant and
-    # pushes feeds past the GitHub 100 MB file limit.
-    (if ($ranges | length) == 0 then
-        .versions[]? | strings | select(. != "") |
+    # Keep explicit versions when a record also has a GIT range: the version
+    # list can include releases covered by that range but not by the ecosystem
+    # interval. The scanner cannot interpret commit ancestry itself.
+    # For ordinary version-only ranges, avoid duplicating their enumeration.
+    (if ($ranges | length) == 0 or any(.ranges[]?; .type == "GIT") then
+        # The versions array contains exact release identifiers, not range
+        # expressions or dependency requirement strings. Malformed upstream
+        # entries such as "other-package==1.0" cannot identify this package.
+        .versions[]? | strings | select(. != "" and
+            (test("[[:space:]<>=,^~*|\\[\\]]") | not)) |
         "pkg:\($type)/\($pkg)@\(.)?\($params)"
     else empty end)
 )'
@@ -7179,6 +7308,16 @@ feed_generated_header() {
         FEED_GENERATED_AT="$EPOCH_ISO"
     fi
     printf '# generated: %s\n' "$FEED_GENERATED_AT"
+    case "${1:-}" in
+        ghsa)
+            printf '%s\n' '# adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)' \
+                '# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative'
+            ;;
+        osv)
+            printf '%s\n' '# adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)' \
+                '# upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative'
+            ;;
+    esac
 }
 
 # Replace a feed file with a staged one, atomically, only when the staged file
@@ -7299,7 +7438,7 @@ fetch_ghsa() {
             failed=1
             continue
         fi
-        if ! { feed_generated_header && { grep "^pkg:$t/" "$combined" || true; } | LC_ALL=C sort -u; } > "$staged" ||
+        if ! { feed_generated_header ghsa && { grep "^pkg:$t/" "$combined" || true; } | LC_ALL=C sort -u; } > "$staged" ||
             ! feed_install "$staged" "$out_file"; then
             rm -f "$staged"
             failed=1
@@ -7384,7 +7523,7 @@ fetch_osv() {
             failed=1
             continue
         fi
-        if ! { feed_generated_header && LC_ALL=C sort -u "$combined"; } > "$staged" || ! feed_install "$staged" "$out_file"; then
+        if ! { feed_generated_header osv && LC_ALL=C sort -u "$combined"; } > "$staged" || ! feed_install "$staged" "$out_file"; then
             rm -f "$staged"
             rm -rf "$eco_tmp"
             failed=1
@@ -7443,7 +7582,7 @@ fetch_runtime() {
     fi
     staged=$(mktemp "$out_file.tmp.XXXXXX") || { rm -rf "$tmp"; return 1; }
     # Other Bitnami packages listed in the same advisories are dropped.
-    if ! { feed_generated_header && { grep -E "^pkg:runtime/($names)@" "$tmp/combined.purl" || true; } | LC_ALL=C sort -u; } > "$staged" ||
+    if ! { feed_generated_header osv && { grep -E "^pkg:runtime/($names)@" "$tmp/combined.purl" || true; } | LC_ALL=C sort -u; } > "$staged" ||
         ! feed_install "$staged" "$out_file"; then
         echo "⚠️  No runtime advisory could be generated; previous runtime feed preserved" >&2
         rm -f "$staged"
@@ -7734,6 +7873,17 @@ resolve_default_feed() {
     local stale="" stale_ref=-1 stale_age="" data_dir_note=""
     FEED_PATH="" FEED_ORIGIN="" FEED_STALE=false FEED_FAILURE=missing
     prepare_default_source_lookup
+
+    # CI can supply an immutable, trusted snapshot shared by both PR scans.
+    # Never substitute a different feed in this mode.
+    if [ "$LOCAL_FEEDS_ONLY" = true ]; then
+        file="$data_dir/$name"
+        [ -f "$file" ] || return 1
+        feed_file_meta "$file"
+        FEED_PATH="$file" FEED_ORIGIN="$file"
+        feed_meta_fresh || FEED_STALE=true
+        return 0
+    fi
 
     local -a dirs=()
     [ -z "$data_dir" ] || dirs+=("$data_dir")
@@ -8425,7 +8575,7 @@ discover_project_files() {
     done <<< "$found"
     RUNTIME_FILES=$(runtime_files_with_versions "$RUNTIME_FILES")
 
-    # ---- CycloneDX SBOMs given with --sbom ----
+    # ---- CycloneDX/SPDX SBOMs given with --sbom ----
     # Scanned like lockfiles, whatever their name or location (often a
     # git-ignored build output such as target/bom.json).
     local sbom
@@ -8817,6 +8967,10 @@ main() {
                 STRICT_MODE=true
                 shift
                 ;;
+            --local-feeds-only)
+                LOCAL_FEEDS_ONLY=true
+                shift
+                ;;
             --data-dir)
                 FEED_DATA_DIR="$2"
                 data_dir_flag=true
@@ -8929,6 +9083,11 @@ main() {
         fi
         echo -e "${YELLOW}⚠️  Warning: PACKAGE_CHECKER_DATA_DIR=$FEED_DATA_DIR is not a directory; ignored${NC}" >&2
         FEED_DATA_DIR=""
+    fi
+
+    if [ "$LOCAL_FEEDS_ONLY" = true ] && [ -z "$FEED_DATA_DIR" ]; then
+        echo "Error: --local-feeds-only requires --data-dir or PACKAGE_CHECKER_DATA_DIR" >&2
+        exit "$EXIT_ERROR"
     fi
 
     # PACKAGE_CHECKER_MAX_FEED_AGE: the default of --max-feed-age (the full
@@ -9054,7 +9213,7 @@ main() {
         # Unreadable files are reported when they are analyzed.
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
-            package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock) ;;
+            package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
         if ! json_is_valid_file "$project_input"; then
