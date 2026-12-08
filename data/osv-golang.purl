@@ -1,4 +1,4 @@
-# generated: 2026-12-08T01:12:26Z
+# generated: 2026-12-08T23:03:00Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=osv
@@ -2334,8 +2334,8 @@ pkg:golang/github.com/canonical/pebble@>=0 <1.1.1?severity=moderate&ghsa=GHSA-46
 pkg:golang/github.com/canonical/pebble@>=0 <1.1.1?severity=unknown&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&id=GO-2024-2692&source=osv
 pkg:golang/github.com/canonical/pebble@>=1.2.0 <1.4.2?severity=moderate&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&source=osv
 pkg:golang/github.com/canonical/pebble@>=1.2.0 <1.4.2?severity=unknown&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&id=GO-2024-2692&source=osv
-pkg:golang/github.com/canonical/pebble@>=1.5.0 <1.7.3?severity=moderate&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&source=osv
 pkg:golang/github.com/canonical/pebble@>=1.5.0 <1.7.3?severity=unknown&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&id=GO-2024-2692&source=osv
+pkg:golang/github.com/canonical/pebble@>=1.5.0 <1.7.4?severity=moderate&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&source=osv
 pkg:golang/github.com/canonical/pebble@>=1.8.0 <1.10.2?severity=moderate&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&source=osv
 pkg:golang/github.com/canonical/pebble@>=1.8.0 <1.10.2?severity=unknown&ghsa=GHSA-4685-2x5r-65pj&cve=CVE-2024-3250&id=GO-2024-2692&source=osv
 pkg:golang/github.com/carina-io/carina@>=0?severity=unknown&cve=CVE-2024-32359&id=GO-2024-2809&source=osv
@@ -6506,8 +6506,11 @@ pkg:golang/github.com/greenpau/caddy-security@>=0?severity=unknown&ghsa=GHSA-vp6
 pkg:golang/github.com/greenpau/caddy-security@>=0?severity=unknown&ghsa=GHSA-xwmv-cx7p-fqfc&cve=CVE-2023-52430&id=GO-2024-2549&source=osv
 pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.0.4?severity=moderate&ghsa=GHSA-8394-6f8r-whxg&cve=CVE-2026-45099&source=osv
 pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.0.4?severity=unknown&ghsa=GHSA-8394-6f8r-whxg&cve=CVE-2026-45099&id=GO-2026-6241&source=osv
+pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.1.1?severity=high&ghsa=GHSA-mgh6-c957-m897&cve=CVE-2026-104193&source=osv
+pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.1.1?severity=moderate&ghsa=GHSA-qchr-fph4-5x9f&cve=CVE-2026-64673&source=osv
 pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.1.1?severity=moderate&ghsa=GHSA-wv6g-x823-wx9m&cve=CVE-2026-64672&source=osv
 pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.1.1?severity=unknown&ghsa=GHSA-wv6g-x823-wx9m&cve=CVE-2026-64672&id=GO-2026-6768&source=osv
+pkg:golang/github.com/gruntwork-io/terragrunt@>=0 <1.1.2?severity=low&ghsa=GHSA-hcvx-6gpv-2x44&cve=CVE-2026-115761&source=osv
 pkg:golang/github.com/gtsteffaniak/filebrowser/backend@>=0 <0.0.0-20260221163904-dbcfba993b85?severity=high&ghsa=GHSA-8vrh-3pm2-v4v6&cve=CVE-2026-27611&source=osv
 pkg:golang/github.com/gtsteffaniak/filebrowser/backend@>=0 <0.0.0-20260221163904-dbcfba993b85?severity=unknown&ghsa=GHSA-8vrh-3pm2-v4v6&cve=CVE-2026-27611&id=GO-2026-4546&source=osv
 pkg:golang/github.com/gtsteffaniak/filebrowser/backend@>=0 <0.0.0-20260307130210-09713b32a5f6?severity=high&ghsa=GHSA-525j-95gf-766f&cve=CVE-2026-30933&source=osv
@@ -7159,6 +7162,7 @@ pkg:golang/github.com/imgproxy/imgproxy/v4@>=0 <4.0.16?severity=unknown&ghsa=GHS
 pkg:golang/github.com/imgproxy/imgproxy/v4@>=0 <4.0.17?severity=unknown&ghsa=GHSA-494m-4556-wf5p&cve=CVE-2026-123615&id=GO-2026-6895&source=osv
 pkg:golang/github.com/imgproxy/imgproxy/v4@>=4.0.0 <4.0.16?severity=unknown&ghsa=GHSA-hff9-5pqw-6w9f&cve=CVE-2026-123614&id=GO-2026-6897&source=osv
 pkg:golang/github.com/imgproxy/imgproxy@>=0 <3.27.2?severity=moderate&ghsa=GHSA-j2hp-6m75-v4j4&cve=CVE-2025-24354&source=osv
+pkg:golang/github.com/imgproxy/imgproxy@>=0 <4.0.12?severity=high&ghsa=GHSA-8w7m-q6hg-mfqm&cve=CVE-2026-115582&source=osv
 pkg:golang/github.com/imgproxy/imgproxy@>=0?severity=unknown&ghsa=GHSA-9x7h-ggc3-xg47&cve=CVE-2023-30019&id=GO-2023-1761&source=osv
 pkg:golang/github.com/imgproxy/imgproxy@>=0?severity=unknown&ghsa=GHSA-ch9g-x9j7-rcgp&cve=CVE-2023-1496&id=GO-2023-1651&source=osv
 pkg:golang/github.com/imgproxy/imgproxy@>=0?severity=unknown&ghsa=GHSA-j2hp-6m75-v4j4&cve=CVE-2025-24354&id=GO-2025-3422&source=osv
@@ -12329,6 +12333,7 @@ pkg:golang/github.com/portainer/portainer@>=0 <0.6.1-0.20260418042824-3a8ed40943
 pkg:golang/github.com/portainer/portainer@>=0 <0.6.1-0.20260420150728-3502ed029339?severity=unknown&ghsa=GHSA-rrmm-9v76-h3p4&cve=CVE-2026-44848&id=GO-2026-5639&source=osv
 pkg:golang/github.com/portainer/portainer@>=0 <0.6.1-0.20260604061523-d2b56efcb4e4?severity=unknown&ghsa=GHSA-x626-fcwx-f5pc&cve=CVE-2026-55761&id=GO-2026-6324&source=osv
 pkg:golang/github.com/portainer/portainer@>=0 <2.20.2?severity=high&ghsa=GHSA-9mjw-79r6-c9m8&cve=CVE-2024-33662&source=osv
+pkg:golang/github.com/portainer/portainer@>=2.22.0 <2.39.0?severity=moderate&ghsa=GHSA-xgxf-49p8-rqqp&cve=CVE-2026-102644&source=osv&fixed=
 pkg:golang/github.com/portainer/portainer@>=2.33.0 <2.33.8?severity=critical&ghsa=GHSA-5fxq-qcf3-244w&cve=CVE-2026-44849&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.33.0 <2.33.8?severity=critical&ghsa=GHSA-rrmm-9v76-h3p4&cve=CVE-2026-44848&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.33.0 <2.33.8?severity=high&ghsa=GHSA-7fw3-x4r2-g7wc&cve=CVE-2026-44850&source=osv
@@ -12344,12 +12349,14 @@ pkg:golang/github.com/portainer/portainer@>=2.39.0 <2.39.2?severity=high&ghsa=GH
 pkg:golang/github.com/portainer/portainer@>=2.39.0 <2.39.2?severity=high&ghsa=GHSA-jvp4-q659-95mj&cve=CVE-2026-44883&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.39.0 <2.39.2?severity=high&ghsa=GHSA-rpgq-m5fp-32wr&cve=CVE-2026-44881&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.39.0 <2.39.4?severity=high&ghsa=GHSA-x626-fcwx-f5pc&cve=CVE-2026-55761&source=osv
+pkg:golang/github.com/portainer/portainer@>=2.39.0 <2.39.4?severity=moderate&ghsa=GHSA-xgxf-49p8-rqqp&cve=CVE-2026-102644&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.41.0?severity=critical&ghsa=GHSA-5fxq-qcf3-244w&cve=CVE-2026-44849&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.41.0?severity=critical&ghsa=GHSA-rrmm-9v76-h3p4&cve=CVE-2026-44848&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.41.0?severity=high&ghsa=GHSA-7fw3-x4r2-g7wc&cve=CVE-2026-44850&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.41.0?severity=high&ghsa=GHSA-jvp4-q659-95mj&cve=CVE-2026-44883&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.41.0?severity=high&ghsa=GHSA-rpgq-m5fp-32wr&cve=CVE-2026-44881&source=osv
 pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.43.0?severity=high&ghsa=GHSA-x626-fcwx-f5pc&cve=CVE-2026-55761&source=osv
+pkg:golang/github.com/portainer/portainer@>=2.40.0 <2.44.0?severity=moderate&ghsa=GHSA-xgxf-49p8-rqqp&cve=CVE-2026-102644&source=osv
 pkg:golang/github.com/prasmussen/glot-code-runner@>=0 <=2018-05-19?severity=critical&ghsa=GHSA-vj95-2f9q-x7h6&cve=CVE-2018-15747&source=osv
 pkg:golang/github.com/prebid/prebid-server/v2@>=0 <=2.32.0?severity=critical&ghsa=GHSA-4p3g-4hcj-wpvx&cve=CVE-2026-54735&source=osv
 pkg:golang/github.com/prebid/prebid-server/v3@>=0 <=3.30.0?severity=critical&ghsa=GHSA-4p3g-4hcj-wpvx&cve=CVE-2026-54735&source=osv
@@ -15378,6 +15385,8 @@ pkg:golang/gogs.io/gogs@>=0 <0.14.3?severity=moderate&ghsa=GHSA-744x-3838-5r56&c
 pkg:golang/gogs.io/gogs@>=0 <0.14.3?severity=moderate&ghsa=GHSA-vcm5-gvmp-78mp&cve=CVE-2026-52807&source=osv
 pkg:golang/gogs.io/gogs@>=0 <0.14.3?severity=moderate&ghsa=GHSA-xp79-5mx3-jx52&cve=CVE-2026-52814&source=osv
 pkg:golang/gogs.io/gogs@>=0 <0.14.3?severity=moderate&ghsa=GHSA-xxhq-69mf-w8cr&cve=CVE-2026-52802&source=osv
+pkg:golang/gogs.io/gogs@>=0 <0.14.4?severity=critical&ghsa=GHSA-2grc-qr7q-6m36&cve=CVE-2026-82401&source=osv
+pkg:golang/gogs.io/gogs@>=0 <0.14.4?severity=moderate&ghsa=GHSA-mxrh-2rxr-6mqc&cve=CVE-2026-84362&source=osv
 pkg:golang/gogs.io/gogs@>=0 <=0.13.3?severity=high&ghsa=GHSA-mq8m-42gh-wq7r&cve=CVE-2025-8110&source=osv
 pkg:golang/gogs.io/gogs@>=0 <=0.13.3?severity=high&ghsa=GHSA-vgjm-2cpf-4g7c&cve=CVE-2026-26276&source=osv
 pkg:golang/gogs.io/gogs@>=0 <=0.13.3?severity=moderate&ghsa=GHSA-vgvf-m4fw-938j&cve=CVE-2026-26195&source=osv
