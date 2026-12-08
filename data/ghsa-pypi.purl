@@ -1,4 +1,4 @@
-# generated: 2026-12-07T06:03:12Z
+# generated: 2026-12-08T01:12:26Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:pypi/accelerate@>=0 <=1.14.0?severity=moderate&ghsa=GHSA-4j2p-28q2-5m79&cve=CVE-2026-69112&source=ghsa
@@ -2036,6 +2036,8 @@ pkg:pypi/eventlet@>=0 <0.35.2?severity=moderate&ghsa=GHSA-3rq5-2g8h-59hc&cve=CVE
 pkg:pypi/eventlet@>=0 <0.40.3?severity=moderate&ghsa=GHSA-hw6f-rjfj-j7j7&cve=CVE-2025-58068&source=ghsa
 pkg:pypi/eventlet@>=0.10 <0.31.0?severity=moderate&ghsa=GHSA-9p9m-jm8w-94p2&cve=CVE-2021-21419&source=ghsa
 pkg:pypi/everos@>=0 <1.0.1?severity=high&ghsa=GHSA-c795-2g9c-j48m&source=ghsa
+pkg:pypi/everos@>=0 <1.1.4?severity=high&ghsa=GHSA-grm3-hcqf-hm28&cve=CVE-2026-115875&source=ghsa
+pkg:pypi/everos@>=1.2.0rc1 <1.2.1?severity=high&ghsa=GHSA-grm3-hcqf-hm28&cve=CVE-2026-115875&source=ghsa
 pkg:pypi/excel-mcp-server@>=0 <0.1.8?severity=critical&ghsa=GHSA-j98m-w3xp-9f56&cve=CVE-2026-40576&source=ghsa
 pkg:pypi/executor-engine@0.3.4?severity=high&ghsa=GHSA-jwjq-c2gw-w78m&source=ghsa
 pkg:pypi/executor-engine@0.3.5?severity=high&ghsa=GHSA-jwjq-c2gw-w78m&source=ghsa
@@ -3426,6 +3428,7 @@ pkg:pypi/llamafactory@>=0 <0.9.1?severity=high&ghsa=GHSA-hj3w-wrh4-44vp&cve=CVE-
 pkg:pypi/llamafactory@>=0 <0.9.3?severity=moderate&ghsa=GHSA-f2f7-gj54-6vpv&cve=CVE-2025-46567&source=ghsa
 pkg:pypi/llamafactory@>=0 <0.9.4?severity=high&ghsa=GHSA-527m-2xhr-j27g&cve=CVE-2025-61784&source=ghsa
 pkg:pypi/llamafactory@>=0 <=0.9.3?severity=high&ghsa=GHSA-xj56-p8mm-qmxj&cve=CVE-2025-53002&source=ghsa
+pkg:pypi/llm-council-core@>=0.22.0 <0.39.0?severity=moderate&ghsa=GHSA-fpxw-qr53-pxfp&cve=CVE-2026-77304&source=ghsa
 pkg:pypi/llm@>=0 <=0.27.1?severity=critical&ghsa=GHSA-g76p-4vg5-f4qh&cve=CVE-2026-31236&source=ghsa
 pkg:pypi/lmcache@>=0 <=0.4.6?severity=low&ghsa=GHSA-3hh9-752g-5g22&cve=CVE-2026-10813&source=ghsa
 pkg:pypi/lmcache@>=0.3.9 <0.5.6?severity=critical&ghsa=GHSA-w5f2-9q9c-ff4h&cve=CVE-2026-105192&source=ghsa
@@ -4053,6 +4056,7 @@ pkg:pypi/monai@>=0 <1.6.0?severity=high&ghsa=GHSA-rghg-q7wp-9767&source=ghsa
 pkg:pypi/monai@>=0 <1.6.0?severity=high&ghsa=GHSA-wg9g-w2j2-8pgr&source=ghsa
 pkg:pypi/monai@>=0 <1.6.1?severity=critical&ghsa=GHSA-6hp3-vr39-rqw8&cve=CVE-2026-48705&source=ghsa
 pkg:pypi/moonraker@>=0 <0.10.0?severity=low&ghsa=GHSA-3jqf-v4mv-747g&cve=CVE-2026-24130&source=ghsa
+pkg:pypi/morgan@>=0 <0.15.0?severity=high&ghsa=GHSA-c57w-9q2x-54pc&cve=CVE-2026-77284&source=ghsa
 pkg:pypi/motioneye@>=0 <0.43.1b1?severity=high&ghsa=GHSA-2c7w-v459-cwgf&cve=CVE-2022-25568&source=ghsa
 pkg:pypi/motioneye@>=0 <0.43.1b5?severity=high&ghsa=GHSA-j945-qm58-4gjx&cve=CVE-2025-60787&source=ghsa
 pkg:pypi/motioneye@>=0 <0.44.0?severity=critical&ghsa=GHSA-phv5-334h-mxcw&source=ghsa
@@ -4215,6 +4219,7 @@ pkg:pypi/neutron@>=8.0.0 <8.1.1?severity=high&ghsa=GHSA-qpwc-p365-pqrr&cve=CVE-2
 pkg:pypi/neutron@>=8.0.0 <8.3.0-11.1?severity=moderate&ghsa=GHSA-hvxr-2fvv-c3wq&cve=CVE-2017-7543&source=ghsa
 pkg:pypi/neutron@>=9.0.0 <9.3.1-2.1?severity=moderate&ghsa=GHSA-hvxr-2fvv-c3wq&cve=CVE-2017-7543&source=ghsa
 pkg:pypi/nextcloud-mcp-server@>=0 <0.117.2?severity=critical&ghsa=GHSA-8vh3-g2qg-2h2c&cve=CVE-2026-55640&source=ghsa
+pkg:pypi/nextcloud-mcp-server@>=0 <0.126.4?severity=high&ghsa=GHSA-x88r-fhx7-52h6&cve=CVE-2026-62970&source=ghsa
 pkg:pypi/nfstream@5.2.0?severity=moderate&ghsa=GHSA-whmq-cfm5-j8mj&cve=CVE-2020-25340&source=ghsa
 pkg:pypi/ni-measurementlink-service@>=0 <1.1.1?severity=high&ghsa=GHSA-3f48-9j7q-q2gv&cve=CVE-2023-4570&source=ghsa
 pkg:pypi/ni-measurementlink-service@>=1.2.0.dev0 <1.2.0?severity=high&ghsa=GHSA-3f48-9j7q-q2gv&cve=CVE-2023-4570&source=ghsa
