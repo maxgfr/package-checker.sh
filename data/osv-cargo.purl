@@ -1,4 +1,4 @@
-# generated: 2026-12-08T23:03:00Z
+# generated: 2026-12-09T09:30:40Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -752,6 +752,7 @@ pkg:cargo/aws-sigv4@>=0.9.0 <0.9.1?severity=moderate&ghsa=GHSA-mjv9-vp6w-3rc9&cv
 pkg:cargo/aws-sigv4@>=0.9.0-0 <0.9.1?severity=moderate&ghsa=GHSA-mjv9-vp6w-3rc9&cve=CVE-2023-30610&id=RUSTSEC-2023-0125&source=osv
 pkg:cargo/aws-smithy-http-server@>=0 <0.66.5?severity=high&ghsa=GHSA-jvxp-qmx7-gjpx&cve=CVE-2026-16756&source=osv
 pkg:cargo/aws-smithy-json@>=0 <0.62.7?severity=high&ghsa=GHSA-8ffr-xgwf-xj56&cve=CVE-2026-18140&source=osv
+pkg:cargo/aws-smithy-json@>=0.0.0-0 <0.62.7?severity=high&ghsa=GHSA-8ffr-xgwf-xj56&cve=CVE-2026-18140&id=RUSTSEC-2026-0661&source=osv
 pkg:cargo/axum-core@>=0 <0.2.8?severity=high&ghsa=GHSA-m77f-652q-wwp4&cve=CVE-2022-3212&source=osv
 pkg:cargo/axum-core@>=0.0.0-0 <0.2.8?severity=unknown&ghsa=GHSA-m77f-652q-wwp4&cve=CVE-2022-3212&id=RUSTSEC-2022-0055&source=osv
 pkg:cargo/axum-core@>=0.3.0-rc.1 <0.3.0-rc.2?severity=high&ghsa=GHSA-m77f-652q-wwp4&cve=CVE-2022-3212&source=osv
