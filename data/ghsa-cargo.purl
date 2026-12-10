@@ -1,4 +1,4 @@
-# generated: 2026-12-09T09:30:40Z
+# generated: 2026-12-10T02:20:04Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=ghsa
@@ -85,6 +85,7 @@ pkg:cargo/apache-avro@>=0 <0.14.0?severity=high&ghsa=GHSA-3w5g-989p-35r8&cve=CVE
 pkg:cargo/apache-avro@>=0 <0.14.0?severity=high&ghsa=GHSA-v456-chpw-6mmw&cve=CVE-2022-35724&source=ghsa
 pkg:cargo/apache-avro@>=0 <0.14.0?severity=high&ghsa=GHSA-wcm8-86x6-8mv3&cve=CVE-2022-36124&source=ghsa
 pkg:cargo/apollo-compiler@>=0 <1.27.0?severity=high&ghsa=GHSA-7mpv-9xg6-5r79&cve=CVE-2025-31496&source=ghsa
+pkg:cargo/apollo-federation@>=2.16.0 <2.16.1?severity=moderate&ghsa=GHSA-6p7q-4gq4-4vf7&cve=CVE-2026-102283&source=ghsa
 pkg:cargo/apollo-router@>=0 <1.52.1?severity=high&ghsa=GHSA-fmj9-77q8-g6c4&cve=CVE-2024-43414&source=ghsa
 pkg:cargo/apollo-router@>=0 <1.61.12?severity=high&ghsa=GHSA-g8jh-vg5j-4h3f&cve=CVE-2025-64347&source=ghsa
 pkg:cargo/apollo-router@>=0 <1.61.12?severity=high&ghsa=GHSA-x33c-7c2v-mrj9&cve=CVE-2025-64173&source=ghsa
@@ -93,12 +94,15 @@ pkg:cargo/apollo-router@>=0 <1.61.2?severity=high&ghsa=GHSA-3j43-9v8v-cp3f&cve=C
 pkg:cargo/apollo-router@>=0 <1.61.2?severity=high&ghsa=GHSA-75m2-jhh5-j5g2&cve=CVE-2025-32034&source=ghsa
 pkg:cargo/apollo-router@>=0 <1.61.2?severity=high&ghsa=GHSA-84m6-5m72-45fp&cve=CVE-2025-32033&source=ghsa
 pkg:cargo/apollo-router@>=0 <1.61.2?severity=high&ghsa=GHSA-94hh-jmq8-2fgp&cve=CVE-2025-32032&source=ghsa
+pkg:cargo/apollo-router@>=0 <2.10.5?severity=moderate&ghsa=GHSA-69r6-7hv4-h9f2&cve=CVE-2026-102284&source=ghsa
 pkg:cargo/apollo-router@>=0.9.5 <1.40.2?severity=high&ghsa=GHSA-cgqf-3cq5-wvcj&cve=CVE-2024-28101&source=ghsa
 pkg:cargo/apollo-router@>=1.28.0 <1.29.1?severity=moderate&ghsa=GHSA-w8vq-3hf9-xppx&cve=CVE-2023-41317&source=ghsa
 pkg:cargo/apollo-router@>=1.31.0 <1.33.0?severity=high&ghsa=GHSA-r344-xw3p-2frj&cve=CVE-2023-45812&source=ghsa
 pkg:cargo/apollo-router@>=1.44.0 <1.45.1?severity=critical&ghsa=GHSA-q9p4-hw9m-fj2v&cve=CVE-2024-32971&source=ghsa
 pkg:cargo/apollo-router@>=1.7.0 <1.52.1?severity=high&ghsa=GHSA-x6xq-whh3-gg32&cve=CVE-2024-43783&source=ghsa
+pkg:cargo/apollo-router@>=1.8.0 <2.10.5?severity=high&ghsa=GHSA-gr6h-4wpf-xp52&cve=CVE-2026-102287&source=ghsa
 pkg:cargo/apollo-router@>=2.0.0 <2.10.2?severity=moderate&ghsa=GHSA-hff2-gcpx-8f4p&source=ghsa
+pkg:cargo/apollo-router@>=2.0.0 <2.10.5?severity=high&ghsa=GHSA-m5q4-q9rr-m3vr&cve=CVE-2026-102285&source=ghsa
 pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.1.1?severity=high&ghsa=GHSA-3j43-9v8v-cp3f&cve=CVE-2025-32380&source=ghsa
 pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.1.1?severity=high&ghsa=GHSA-75m2-jhh5-j5g2&cve=CVE-2025-32034&source=ghsa
 pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.1.1?severity=high&ghsa=GHSA-84m6-5m72-45fp&cve=CVE-2025-32033&source=ghsa
@@ -106,6 +110,11 @@ pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.1.1?severity=high&ghsa=GHSA-94hh-jmq8
 pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.8.1?severity=high&ghsa=GHSA-g8jh-vg5j-4h3f&cve=CVE-2025-64347&source=ghsa
 pkg:cargo/apollo-router@>=2.0.0-alpha.0 <2.8.1?severity=high&ghsa=GHSA-x33c-7c2v-mrj9&cve=CVE-2025-64173&source=ghsa
 pkg:cargo/apollo-router@>=2.11.0 <2.12.1?severity=moderate&ghsa=GHSA-hff2-gcpx-8f4p&source=ghsa
+pkg:cargo/apollo-router@>=2.11.0 <2.16.1?severity=high&ghsa=GHSA-gr6h-4wpf-xp52&cve=CVE-2026-102287&source=ghsa
+pkg:cargo/apollo-router@>=2.11.0 <2.16.1?severity=high&ghsa=GHSA-m5q4-q9rr-m3vr&cve=CVE-2026-102285&source=ghsa
+pkg:cargo/apollo-router@>=2.11.0 <2.16.1?severity=moderate&ghsa=GHSA-69r6-7hv4-h9f2&cve=CVE-2026-102284&source=ghsa
+pkg:cargo/apollo-router@>=2.12.0 <2.16.1?severity=moderate&ghsa=GHSA-8j6q-96xg-96rr&cve=CVE-2026-102286&source=ghsa
+pkg:cargo/apollo-router@>=2.16.0 <2.16.1?severity=moderate&ghsa=GHSA-6p7q-4gq4-4vf7&cve=CVE-2026-102283&source=ghsa
 pkg:cargo/appendix@>=0 <=0.2.0?severity=moderate&ghsa=GHSA-fvhr-7j8m-3cvc&cve=CVE-2020-36469&source=ghsa
 pkg:cargo/arc-swap@>=0.4.2 <0.4.8?severity=high&ghsa=GHSA-9pqx-g3jh-qpqq&cve=CVE-2020-35711&source=ghsa
 pkg:cargo/arc-swap@>=1.0.0 <1.1.0?severity=high&ghsa=GHSA-9pqx-g3jh-qpqq&cve=CVE-2020-35711&source=ghsa

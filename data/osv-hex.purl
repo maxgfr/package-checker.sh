@@ -1,4 +1,4 @@
-# generated: 2026-12-09T09:30:40Z
+# generated: 2026-12-10T02:20:04Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:hex/MongooseIM@>=0 <1.3.2?severity=high&ghsa=GHSA-5v5w-44w6-q5hv&cve=CVE-2014-2829&source=osv
@@ -221,6 +221,7 @@ pkg:hex/boruta@>=3.0.0-beta.1?severity=unknown&ghsa=GHSA-5q9h-vf5j-fr2g&cve=CVE-
 pkg:hex/boruta@>=3.0.0-beta.1?severity=unknown&ghsa=GHSA-w869-fcf2-68vp&cve=CVE-2026-65635&id=EEF-CVE-2026-65635&source=osv
 pkg:hex/boruta@>=3.0.0-beta.1?severity=unknown&ghsa=GHSA-xjv8-vmh5-xhf6&cve=CVE-2026-53431&id=EEF-CVE-2026-53431&source=osv
 pkg:hex/brotli@>=0.3.0 <0.3.4?severity=unknown&id=EEF-CVE-2026-111497&source=osv
+pkg:hex/chromic_pdf@>=1.15.0 <1.18.0?severity=unknown&ghsa=GHSA-h7pp-632v-pgqg&cve=CVE-2026-142369&id=EEF-CVE-2026-142369&source=osv
 pkg:hex/cloak@>=0.1.0-pre?severity=unknown&cve=CVE-2026-95105&id=EEF-CVE-2026-95105&source=osv
 pkg:hex/cloak@>=0.7.0 <1.0.0-alpha.0?severity=unknown&cve=CVE-2026-94206&id=EEF-CVE-2026-94206&source=osv
 pkg:hex/cloak_ecto@>=1.0.0-alpha.0?severity=unknown&cve=CVE-2026-94206&id=EEF-CVE-2026-94206&source=osv
@@ -287,6 +288,7 @@ pkg:hex/flop@>=0.27.0 <0.27.3?severity=unknown&cve=CVE-2026-130411&id=EEF-CVE-20
 pkg:hex/flop@>=0.28.0 <0.28.1?severity=unknown&cve=CVE-2026-130411&id=EEF-CVE-2026-130411&source=osv
 pkg:hex/flop@>=0.29.0 <0.29.2?severity=unknown&cve=CVE-2026-130411&id=EEF-CVE-2026-130411&source=osv
 pkg:hex/flop@>=0.8.0 <0.26.7?severity=unknown&cve=CVE-2026-130411&id=EEF-CVE-2026-130411&source=osv
+pkg:hex/gen_rpc@>=1.0.0?severity=unknown&cve=CVE-2026-107184&id=EEF-CVE-2026-107184&source=osv
 pkg:hex/grpc@>=0.3.0-alpha.2 <1.0.0?severity=unknown&ghsa=GHSA-q8gf-9rvj-gmgj&cve=CVE-2026-48854&id=EEF-CVE-2026-48854&source=osv
 pkg:hex/grpc@>=0.3.1 <1.0.0?severity=high&ghsa=GHSA-q8gf-9rvj-gmgj&cve=CVE-2026-48854&source=osv
 pkg:hex/grpc@>=0.3.1 <1.0.0?severity=unknown&ghsa=GHSA-c2h9-f9cc-27xh&cve=CVE-2026-121809&id=EEF-CVE-2026-121809&source=osv
@@ -502,10 +504,13 @@ pkg:hex/phoenix_html@>=0 <3.0.4?severity=moderate&ghsa=GHSA-j3gg-r6gp-95q2&cve=C
 pkg:hex/phoenix_html@>=1.0.0 <3.3.5?severity=unknown&cve=CVE-2026-117645&id=EEF-CVE-2026-117645&source=osv
 pkg:hex/phoenix_html@>=4.0.0 <4.4.0?severity=unknown&cve=CVE-2026-117645&id=EEF-CVE-2026-117645&source=osv
 pkg:hex/phoenix_live_view@>=0.16.0 <1.0.20?severity=unknown&ghsa=GHSA-v4p7-3pm2-wq6c&cve=CVE-2026-126334&id=EEF-CVE-2026-126334&source=osv
+pkg:hex/phoenix_live_view@>=0.18.0 <1.0.21?severity=unknown&ghsa=GHSA-j3px-pm98-mpw3&cve=CVE-2026-144442&id=EEF-CVE-2026-144442&source=osv
 pkg:hex/phoenix_live_view@>=0.5.0 <1.0.19?severity=unknown&ghsa=GHSA-36m4-rm57-3prf&cve=CVE-2026-64941&id=EEF-CVE-2026-64941&source=osv
 pkg:hex/phoenix_live_view@>=1.1.0-rc.0 <1.1.33?severity=unknown&ghsa=GHSA-36m4-rm57-3prf&cve=CVE-2026-64941&id=EEF-CVE-2026-64941&source=osv
 pkg:hex/phoenix_live_view@>=1.1.0-rc.0 <1.1.34?severity=unknown&ghsa=GHSA-v4p7-3pm2-wq6c&cve=CVE-2026-126334&id=EEF-CVE-2026-126334&source=osv
+pkg:hex/phoenix_live_view@>=1.1.0-rc.0 <1.1.35?severity=unknown&ghsa=GHSA-j3px-pm98-mpw3&cve=CVE-2026-144442&id=EEF-CVE-2026-144442&source=osv
 pkg:hex/phoenix_live_view@>=1.2.0-rc.0 <1.2.14?severity=unknown&ghsa=GHSA-v4p7-3pm2-wq6c&cve=CVE-2026-126334&id=EEF-CVE-2026-126334&source=osv
+pkg:hex/phoenix_live_view@>=1.2.0-rc.0 <1.2.16?severity=unknown&ghsa=GHSA-j3px-pm98-mpw3&cve=CVE-2026-144442&id=EEF-CVE-2026-144442&source=osv
 pkg:hex/phoenix_live_view@>=1.2.0-rc.0 <1.2.9?severity=unknown&ghsa=GHSA-36m4-rm57-3prf&cve=CVE-2026-64941&id=EEF-CVE-2026-64941&source=osv
 pkg:hex/phoenix_live_view@>=1.2.2 <1.2.7?severity=unknown&ghsa=GHSA-5cgh-g58j-m9cq&cve=CVE-2026-58228&id=EEF-CVE-2026-58228&source=osv
 pkg:hex/phoenix_storybook@>=0.2.0 <1.1.0?severity=high&ghsa=GHSA-833p-95jq-929q&cve=CVE-2026-8469&source=osv
