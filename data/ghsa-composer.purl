@@ -1,4 +1,4 @@
-# generated: 2026-12-10T02:20:04Z
+# generated: 2026-12-11T05:13:11Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=ghsa
@@ -8753,6 +8753,8 @@ pkg:composer/reportico-web/reportico@>=0 <=8.1.0?severity=moderate&ghsa=GHSA-2q2
 pkg:composer/reportico-web/reportico@>=0 <=8.1.0?severity=moderate&ghsa=GHSA-pww3-x2g7-x8q2&cve=CVE-2023-48865&source=ghsa
 pkg:composer/rhukster/dom-sanitizer@>=0 <1.0.10?severity=moderate&ghsa=GHSA-93vf-569f-22cq&cve=CVE-2026-40301&source=ghsa
 pkg:composer/rhukster/dom-sanitizer@>=0 <1.0.7?severity=moderate&ghsa=GHSA-2ghm-r75j-pjx2&cve=CVE-2023-49146&source=ghsa
+pkg:composer/riari/laravel-forum@>=7.0.3 <7.0.4?severity=moderate&ghsa=GHSA-xwh8-95w6-jjqc&cve=CVE-2026-77515&source=ghsa
+pkg:composer/riari/laravel-forum@>=8.0.0 <8.0.2?severity=moderate&ghsa=GHSA-xwh8-95w6-jjqc&cve=CVE-2026-77515&source=ghsa
 pkg:composer/rmccue/requests@>=1.6.0 <1.8.0?severity=critical&ghsa=GHSA-52qp-jpq7-6c54&cve=CVE-2021-29476&source=ghsa
 pkg:composer/roadiz/documents@>=0 <2.3.42?severity=moderate&ghsa=GHSA-rc55-58f4-687g&cve=CVE-2026-33486&source=ghsa
 pkg:composer/roadiz/documents@>=2.4.0 <2.5.44?severity=moderate&ghsa=GHSA-rc55-58f4-687g&cve=CVE-2026-33486&source=ghsa
@@ -9642,7 +9644,11 @@ pkg:composer/spatie/schema-org@>=4.0.0 <4.0.2?severity=low&ghsa=GHSA-hwmc-r6mf-j
 pkg:composer/spencer14420/sp-php-email-handler@>=0 <1.0.0?severity=high&ghsa=GHSA-mj5r-x73q-fjw6&cve=CVE-2024-53860&source=ghsa
 pkg:composer/spipu/html2pdf@>=0 <5.2.4?severity=high&ghsa=GHSA-6m93-343m-3jrc&cve=CVE-2021-45394&source=ghsa
 pkg:composer/spipu/html2pdf@>=0 <5.2.8?severity=moderate&ghsa=GHSA-99fg-2h75-m92h&cve=CVE-2023-39062&source=ghsa
+pkg:composer/spiral/framework@>=0 <3.13.1?severity=critical&ghsa=GHSA-c84m-p8px-4wpx&cve=CVE-2026-77402&source=ghsa
+pkg:composer/spiral/framework@>=3.14.0 <3.17.1?severity=critical&ghsa=GHSA-c84m-p8px-4wpx&cve=CVE-2026-77402&source=ghsa
 pkg:composer/spiral/roadrunner@>=0 <2025.1.0?severity=critical&ghsa=GHSA-g9pc-8g42-g6vq&cve=CVE-2025-22871&source=ghsa
+pkg:composer/spiral/session@>=0 <3.13.1?severity=critical&ghsa=GHSA-c84m-p8px-4wpx&cve=CVE-2026-77402&source=ghsa
+pkg:composer/spiral/session@>=3.14.0 <3.17.1?severity=critical&ghsa=GHSA-c84m-p8px-4wpx&cve=CVE-2026-77402&source=ghsa
 pkg:composer/spomky-labs/otphp@>=0 <11.4.3?severity=high&ghsa=GHSA-g7m4-839x-ch6v&source=ghsa
 pkg:composer/spomky-labs/otphp@>=0 <11.4.3?severity=moderate&ghsa=GHSA-2jx3-65f3-xr8r&source=ghsa
 pkg:composer/spoon/library@>=0 <1.4.1?severity=critical&ghsa=GHSA-2p2x-mw56-jc98&cve=CVE-2019-15521&source=ghsa
@@ -12540,8 +12546,8 @@ pkg:composer/wpglobus/wpglobus@>=0 <1.9.7?severity=moderate&ghsa=GHSA-v9h6-53fx-
 pkg:composer/wpmetabox/meta-box@>=0 <5.11.2?severity=high&ghsa=GHSA-m4q3-832v-44j6&cve=CVE-2025-14675&source=ghsa
 pkg:composer/wwbn/avideo@>=0 <12.4?severity=critical&ghsa=GHSA-pgvh-p3g4-86jw&cve=CVE-2023-25313&source=ghsa
 pkg:composer/wwbn/avideo@>=0 <12.4?severity=high&ghsa=GHSA-2fch-hv74-fgw9&source=ghsa
-pkg:composer/wwbn/avideo@>=0 <12.4?severity=high&ghsa=GHSA-6vrj-ph27-qfp3&cve=CVE-2023-30854&source=ghsa
 pkg:composer/wwbn/avideo@>=0 <12.4?severity=high&ghsa=GHSA-xr9h-p2rc-rpqm&cve=CVE-2023-30860&source=ghsa
+pkg:composer/wwbn/avideo@>=0 <14.3?severity=high&ghsa=GHSA-6vrj-ph27-qfp3&cve=CVE-2023-30854&source=ghsa
 pkg:composer/wwbn/avideo@>=0 <14.3?severity=moderate&ghsa=GHSA-f98p-2hc5-fm7v&cve=CVE-2024-34899&source=ghsa
 pkg:composer/wwbn/avideo@>=0 <21.0?severity=critical&ghsa=GHSA-v8jw-8w5p-23g3&cve=CVE-2026-28502&source=ghsa&fixed=
 pkg:composer/wwbn/avideo@>=0 <21.0?severity=moderate&ghsa=GHSA-rcqw-6466-3mv7&cve=CVE-2026-27568&source=ghsa
