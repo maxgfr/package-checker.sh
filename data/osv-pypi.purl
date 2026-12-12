@@ -1,4 +1,4 @@
-# generated: 2026-12-11T05:13:11Z
+# generated: 2026-12-12T05:01:30Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
@@ -59,6 +59,7 @@ pkg:pypi/abhamzufu@1.0.0?severity=critical&id=MAL-2025-191670&source=osv
 pkg:pypi/abilityrequests@0.0.5?severity=critical&id=MAL-2025-41615&source=osv
 pkg:pypi/abilityrequests@0.0.6?severity=critical&id=MAL-2025-41615&source=osv
 pkg:pypi/abseil-py@0.1.0?severity=critical&id=MAL-2026-10760&source=osv
+pkg:pypi/abstractintegratedmodule@>=0.1.0 <0.8.2?severity=moderate&ghsa=GHSA-fph3-ppxq-vg3g&cve=CVE-2026-97383&source=osv
 pkg:pypi/acapy-agent-didx@0.0.0.1?severity=critical&id=MAL-2025-2928&source=osv
 pkg:pypi/accelerate@>=0 <=1.14.0?severity=high&ghsa=GHSA-4j2p-28q2-5m79&cve=CVE-2026-69112&id=PYSEC-2026-3804&source=osv
 pkg:pypi/accelerate@>=0 <=1.14.0?severity=moderate&ghsa=GHSA-4j2p-28q2-5m79&cve=CVE-2026-69112&source=osv
@@ -4820,6 +4821,7 @@ pkg:pypi/async-http-tools@0.70.125?severity=critical&id=MAL-2026-3702&source=osv
 pkg:pypi/async-substrate-interface-sub@1.5.156?severity=critical&id=MAL-2026-1894&source=osv
 pkg:pypi/async-substrate-interface-sub@1.5.157?severity=critical&id=MAL-2026-1894&source=osv
 pkg:pypi/async-substrate-interface-upgrade@1.5.17?severity=critical&id=MAL-2026-51&source=osv
+pkg:pypi/async-upnp-client@>=0 <0.47.1?severity=low&ghsa=GHSA-94v4-2fvf-ff8p&cve=CVE-2026-75515&source=osv
 pkg:pypi/asyncaiosignal@0.3?severity=critical&id=MAL-2025-2937&source=osv
 pkg:pypi/asyncaiosignal@0.4?severity=critical&id=MAL-2025-2937&source=osv
 pkg:pypi/asyncaiosignal@0.5?severity=critical&id=MAL-2025-2937&source=osv
@@ -6671,6 +6673,7 @@ pkg:pypi/btcli@9.9.3?severity=critical&id=MAL-2025-47750&source=osv
 pkg:pypi/btcli@9.9.4?severity=critical&id=MAL-2025-47750&source=osv
 pkg:pypi/btcoinlib@>=0?severity=critical&id=MAL-2023-1670&source=osv
 pkg:pypi/bticoinlib@>=0?severity=critical&id=MAL-2023-1671&source=osv
+pkg:pypi/btrfs-backup-ng@>=0 <0.8.4?severity=moderate&ghsa=GHSA-vr25-6vrh-869j&cve=CVE-2026-86057&source=osv
 pkg:pypi/bttcli@1.1.0?severity=critical&id=MAL-2026-3401&source=osv
 pkg:pypi/buddyme@0.2.3?severity=critical&id=MAL-2026-4743&source=osv
 pkg:pypi/buddyme@0.2.5?severity=critical&id=MAL-2026-4743&source=osv
@@ -11739,7 +11742,7 @@ pkg:pypi/django-cms@>=0 <5.0.9?severity=moderate&ghsa=GHSA-6x92-6vx4-5fwr&cve=CV
 pkg:pypi/django-cms@>=0 <5.0.9?severity=moderate&ghsa=GHSA-6x92-6vx4-5fwr&cve=CVE-2026-63003&source=osv
 pkg:pypi/django-cms@>=0 <5.0.9?severity=moderate&ghsa=GHSA-8qj2-c6q4-f399&cve=CVE-2026-61663&id=PYSEC-2026-3823&source=osv
 pkg:pypi/django-cms@>=0 <5.0.9?severity=moderate&ghsa=GHSA-8qj2-c6q4-f399&cve=CVE-2026-61663&source=osv
-pkg:pypi/django-cms@>=3.0 <5.0.10?severity=high&ghsa=GHSA-vwcw-r26r-22cc&source=osv
+pkg:pypi/django-cms@>=3.0 <5.0.10?severity=high&ghsa=GHSA-vwcw-r26r-22cc&cve=CVE-2026-149038&source=osv
 pkg:pypi/django-cms@>=3.1 <3.1.1?severity=unknown&ghsa=GHSA-2pqc-gv8q-pvqv&cve=CVE-2015-5081&id=PYSEC-2017-11&source=osv
 pkg:pypi/django-cms@>=3.1.0b1 <3.1.1?severity=high&ghsa=GHSA-2pqc-gv8q-pvqv&cve=CVE-2015-5081&source=osv
 pkg:pypi/django-cms@>=3.11.7 <3.11.9?severity=moderate&ghsa=GHSA-gv5h-5655-h4mv&cve=CVE-2024-11319&source=osv
@@ -11760,7 +11763,7 @@ pkg:pypi/django-cms@>=5.0.0 <5.0.13?severity=moderate&ghsa=GHSA-mgv8-5r6j-2gjq&s
 pkg:pypi/django-cms@>=5.0.0a1 <5.0.12?severity=high&ghsa=GHSA-79vf-xh44-8cpm&source=osv
 pkg:pypi/django-cms@>=5.0.8 <5.0.9?severity=moderate&ghsa=GHSA-hvq6-2r72-p2x7&cve=CVE-2026-75526&id=PYSEC-2026-3825&source=osv
 pkg:pypi/django-cms@>=5.0.8 <5.0.9?severity=moderate&ghsa=GHSA-hvq6-2r72-p2x7&cve=CVE-2026-75526&source=osv
-pkg:pypi/django-cms@>=5.1.0 <5.1.1?severity=high&ghsa=GHSA-vwcw-r26r-22cc&source=osv
+pkg:pypi/django-cms@>=5.1.0 <5.1.1?severity=high&ghsa=GHSA-vwcw-r26r-22cc&cve=CVE-2026-149038&source=osv
 pkg:pypi/django-cms@>=5.1.0 <5.1.1?severity=moderate&ghsa=GHSA-x6qc-fv74-f8r2&cve=CVE-2026-137007&source=osv
 pkg:pypi/django-cms@>=5.1.0 <5.1.2?severity=moderate&ghsa=GHSA-8rrx-5c4m-whxc&source=osv
 pkg:pypi/django-cms@>=5.1.0 <5.1.3?severity=moderate&ghsa=GHSA-cx9c-3cc5-gg94&source=osv
@@ -13859,8 +13862,18 @@ pkg:pypi/django@>=5.2 <5.2.15?severity=unknown&ghsa=GHSA-qpc8-7fxc-cm4p&cve=CVE-
 pkg:pypi/django@>=5.2 <5.2.16?severity=moderate&ghsa=GHSA-3h9f-r86x-qvjx&cve=CVE-2026-48588&id=PYSEC-2026-2090&source=osv
 pkg:pypi/django@>=5.2 <5.2.16?severity=unknown&ghsa=GHSA-8qcx-xf44-272x&cve=CVE-2026-53878&id=PYSEC-2026-2092&source=osv
 pkg:pypi/django@>=5.2 <5.2.16?severity=unknown&ghsa=GHSA-crhf-3pfg-w68w&cve=CVE-2026-53877&id=PYSEC-2026-2091&source=osv
+pkg:pypi/django@>=5.2 <5.2.17?severity=moderate&ghsa=GHSA-2f9m-qhxg-w5v5&cve=CVE-2026-15337&source=osv
+pkg:pypi/django@>=5.2 <5.2.19?severity=moderate&ghsa=GHSA-cc89-hg86-h2hx&cve=CVE-2026-111211&source=osv
+pkg:pypi/django@>=5.2 <5.2.19?severity=moderate&ghsa=GHSA-gmp6-3w93-2w6x&cve=CVE-2026-111362&source=osv
 pkg:pypi/django@>=5.2 <5.2.1?severity=moderate&ghsa=GHSA-8j24-cjrq-gr2m&cve=CVE-2025-32873&source=osv
 pkg:pypi/django@>=5.2 <5.2.1?severity=unknown&ghsa=GHSA-8j24-cjrq-gr2m&cve=CVE-2025-32873&id=PYSEC-2025-37&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=critical&ghsa=GHSA-c7wh-8726-4mmj&cve=CVE-2026-132092&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=high&ghsa=GHSA-fh3p-824r-m74q&cve=CVE-2026-124827&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=moderate&ghsa=GHSA-2q44-jvmf-fqjp&cve=CVE-2026-115868&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=moderate&ghsa=GHSA-6v66-qxmf-99r3&cve=CVE-2026-125673&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=moderate&ghsa=GHSA-863v-qwvv-xg3r&cve=CVE-2026-127929&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=moderate&ghsa=GHSA-hp5x-9rj6-742r&cve=CVE-2026-132809&source=osv
+pkg:pypi/django@>=5.2 <5.2.20?severity=moderate&ghsa=GHSA-q4vj-h54x-h77f&cve=CVE-2026-119642&source=osv
 pkg:pypi/django@>=5.2 <5.2.2?severity=moderate&ghsa=GHSA-7xr5-9hcq-chf9&cve=CVE-2025-48432&source=osv
 pkg:pypi/django@>=5.2 <5.2.2?severity=unknown&ghsa=GHSA-7xr5-9hcq-chf9&cve=CVE-2025-48432&id=PYSEC-2025-47&source=osv
 pkg:pypi/django@>=5.2 <5.2.6?severity=high&ghsa=GHSA-6w2r-r2m5-xq5w&cve=CVE-2025-57833&id=PYSEC-2025-105&source=osv
@@ -13884,6 +13897,15 @@ pkg:pypi/django@>=5.2a1 <5.2.8?severity=critical&ghsa=GHSA-frmv-pr5f-9mcr&cve=CV
 pkg:pypi/django@>=5.2a1 <5.2.8?severity=high&ghsa=GHSA-qw25-v68c-qjf3&cve=CVE-2025-64458&source=osv
 pkg:pypi/django@>=5.2a1 <5.2.9?severity=moderate&ghsa=GHSA-rqw2-ghq9-44m7&cve=CVE-2025-13372&source=osv
 pkg:pypi/django@>=5.2a1 <5.2.9?severity=moderate&ghsa=GHSA-vrcr-9hj9-jcg6&cve=CVE-2025-64460&source=osv
+pkg:pypi/django@>=6.0 <6.0.10?severity=moderate&ghsa=GHSA-cc89-hg86-h2hx&cve=CVE-2026-111211&source=osv
+pkg:pypi/django@>=6.0 <6.0.10?severity=moderate&ghsa=GHSA-gmp6-3w93-2w6x&cve=CVE-2026-111362&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=critical&ghsa=GHSA-c7wh-8726-4mmj&cve=CVE-2026-132092&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=high&ghsa=GHSA-fh3p-824r-m74q&cve=CVE-2026-124827&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=moderate&ghsa=GHSA-2q44-jvmf-fqjp&cve=CVE-2026-115868&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=moderate&ghsa=GHSA-6v66-qxmf-99r3&cve=CVE-2026-125673&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=moderate&ghsa=GHSA-863v-qwvv-xg3r&cve=CVE-2026-127929&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=moderate&ghsa=GHSA-hp5x-9rj6-742r&cve=CVE-2026-132809&source=osv
+pkg:pypi/django@>=6.0 <6.0.11?severity=moderate&ghsa=GHSA-q4vj-h54x-h77f&cve=CVE-2026-119642&source=osv
 pkg:pypi/django@>=6.0 <6.0.2?severity=high&ghsa=GHSA-33mw-q7rj-mjwj&cve=CVE-2025-14550&id=PYSEC-2026-43&source=osv
 pkg:pypi/django@>=6.0 <6.0.2?severity=high&ghsa=GHSA-4rrr-2h4v-f3j9&cve=CVE-2026-1285&id=PYSEC-2026-45&source=osv
 pkg:pypi/django@>=6.0 <6.0.2?severity=moderate&ghsa=GHSA-2mcm-79hx-8fxw&cve=CVE-2025-13473&id=PYSEC-2026-42&source=osv
@@ -13919,6 +13941,7 @@ pkg:pypi/django@>=6.0 <6.0.6?severity=unknown&ghsa=GHSA-qpc8-7fxc-cm4p&cve=CVE-2
 pkg:pypi/django@>=6.0 <6.0.7?severity=moderate&ghsa=GHSA-3h9f-r86x-qvjx&cve=CVE-2026-48588&id=PYSEC-2026-2090&source=osv
 pkg:pypi/django@>=6.0 <6.0.7?severity=unknown&ghsa=GHSA-8qcx-xf44-272x&cve=CVE-2026-53878&id=PYSEC-2026-2092&source=osv
 pkg:pypi/django@>=6.0 <6.0.7?severity=unknown&ghsa=GHSA-crhf-3pfg-w68w&cve=CVE-2026-53877&id=PYSEC-2026-2091&source=osv
+pkg:pypi/django@>=6.0 <6.0.8?severity=moderate&ghsa=GHSA-2f9m-qhxg-w5v5&cve=CVE-2026-15337&source=osv
 pkg:pypi/django@>=6.0 <6.0.8?severity=unknown&ghsa=GHSA-q238-5cxm-5c9h&cve=CVE-2026-15830&id=PYSEC-2026-3717&source=osv
 pkg:pypi/django@>=6.0.0 <6.0.6?severity=low&ghsa=GHSA-8cjm-8mp7-r2xf&cve=CVE-2026-8404&source=osv
 pkg:pypi/django@>=6.0.0 <6.0.6?severity=low&ghsa=GHSA-923m-gv2p-w5qp&cve=CVE-2026-48587&source=osv
@@ -13936,7 +13959,17 @@ pkg:pypi/django@>=6.0a1 <6.0.2?severity=moderate&ghsa=GHSA-6426-9fv3-65x8&cve=CV
 pkg:pypi/django@>=6.0a1 <6.0.8?severity=high&ghsa=GHSA-wvqv-fj8w-qmhm&cve=CVE-2026-15307&id=PYSEC-2026-4035&source=osv
 pkg:pypi/django@>=6.0a1 <6.0.8?severity=high&ghsa=GHSA-wvqv-fj8w-qmhm&cve=CVE-2026-15307&source=osv
 pkg:pypi/django@>=6.0a1 <6.0.8?severity=moderate&ghsa=GHSA-q238-5cxm-5c9h&cve=CVE-2026-15830&source=osv
+pkg:pypi/django@>=6.1 <6.1.3?severity=moderate&ghsa=GHSA-gmp6-3w93-2w6x&cve=CVE-2026-111362&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=critical&ghsa=GHSA-c7wh-8726-4mmj&cve=CVE-2026-132092&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=high&ghsa=GHSA-fh3p-824r-m74q&cve=CVE-2026-124827&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=moderate&ghsa=GHSA-2q44-jvmf-fqjp&cve=CVE-2026-115868&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=moderate&ghsa=GHSA-6v66-qxmf-99r3&cve=CVE-2026-125673&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=moderate&ghsa=GHSA-863v-qwvv-xg3r&cve=CVE-2026-127929&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=moderate&ghsa=GHSA-hp5x-9rj6-742r&cve=CVE-2026-132809&source=osv
+pkg:pypi/django@>=6.1 <6.1.4?severity=moderate&ghsa=GHSA-q4vj-h54x-h77f&cve=CVE-2026-119642&source=osv
+pkg:pypi/django@>=6.1.0 <6.1.3?severity=moderate&ghsa=GHSA-cc89-hg86-h2hx&cve=CVE-2026-111211&source=osv
 pkg:pypi/django@>=6.1a1 <6.1.1?severity=moderate&ghsa=GHSA-q238-5cxm-5c9h&cve=CVE-2026-15830&source=osv
+pkg:pypi/django@>=6.1a1 <6.1?severity=moderate&ghsa=GHSA-2f9m-qhxg-w5v5&cve=CVE-2026-15337&source=osv
 pkg:pypi/djangocms-attributes-field@>=0 <4.0.0?severity=moderate&ghsa=GHSA-vxcv-4xvf-pc22&cve=CVE-2024-11406&id=PYSEC-2026-1303&source=osv
 pkg:pypi/djangocms-attributes-field@>=0 <4.0.0?severity=moderate&ghsa=GHSA-vxcv-4xvf-pc22&cve=CVE-2024-11406&source=osv
 pkg:pypi/djangocms-moderation@>=0 <2.4.0?severity=moderate&ghsa=GHSA-pj7p-238h-76pv&cve=CVE-2026-69139&source=osv
@@ -52424,9 +52457,10 @@ pkg:pypi/notebook@>=7.0.0 <7.5.6?severity=critical&ghsa=GHSA-mqcg-5x36-vfcg&cve=
 pkg:pypi/notebook@>=7.0.0 <7.5.6?severity=high&ghsa=GHSA-mqcg-5x36-vfcg&cve=CVE-2026-42557&source=osv
 pkg:pypi/notebook@>=7.0.0 <7.5.6?severity=high&ghsa=GHSA-rch3-82jr-f9w9&cve=CVE-2026-40171&source=osv
 pkg:pypi/notebook@>=7.0.0 <7.5.6?severity=unknown&ghsa=GHSA-rch3-82jr-f9w9&cve=CVE-2026-40171&id=PYSEC-2026-2682&source=osv
+pkg:pypi/notebook@>=7.5.0 <7.5.8?severity=high&ghsa=GHSA-6966-vjj6-99xv&cve=CVE-2026-102831&source=osv
 pkg:pypi/notebook@>=7.5.0 <7.6.3?severity=high&ghsa=GHSA-6966-vjj6-99xv&cve=CVE-2026-102831&id=PYSEC-2026-4112&source=osv
-pkg:pypi/notebook@>=7.5.0 <7.6.3?severity=high&ghsa=GHSA-6966-vjj6-99xv&cve=CVE-2026-102831&source=osv
 pkg:pypi/notebook@>=7.5.6 <7.6.3?severity=moderate&ghsa=GHSA-jwrc-gm9j-263p&cve=CVE-2026-102832&source=osv
+pkg:pypi/notebook@>=7.6.0 <7.6.3?severity=high&ghsa=GHSA-6966-vjj6-99xv&cve=CVE-2026-102831&source=osv
 pkg:pypi/notes-mcp@>=0 <=0.1.4?severity=high&ghsa=GHSA-vc5j-42hh-j3mr&cve=CVE-2026-7212&id=PYSEC-2026-2684&source=osv
 pkg:pypi/notes-mcp@>=0 <=0.1.4?severity=moderate&ghsa=GHSA-vc5j-42hh-j3mr&cve=CVE-2026-7212&source=osv
 pkg:pypi/notoken887@0.1.0?severity=critical&id=MAL-2024-11648&source=osv

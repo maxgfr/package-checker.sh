@@ -1,4 +1,4 @@
-# generated: 2026-12-11T05:13:11Z
+# generated: 2026-12-12T05:01:30Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:nuget/adplug@>=0 <2.3.3?severity=critical&ghsa=GHSA-874w-m2v2-mj64&cve=CVE-2019-15151&source=ghsa
@@ -14,6 +14,7 @@ pkg:nuget/akka.remote@>=1.2.0 <1.5.52?severity=critical&ghsa=GHSA-jhpv-4q4f-43g5
 pkg:nuget/akka@>=0 <1.4.46?severity=moderate&ghsa=GHSA-gpv5-rp6w-58r8&source=ghsa
 pkg:nuget/akka@>=1.5.0-alpha1 <1.5.0-alpha3?severity=moderate&ghsa=GHSA-gpv5-rp6w-58r8&source=ghsa
 pkg:nuget/alastairlundy.cliinvoke.specializations@>=1.0.0-rc.1 <2.0.2?severity=high&ghsa=GHSA-wrvw-254r-wpmv&cve=CVE-2026-100368&source=ghsa
+pkg:nuget/alastairlundy.cliinvoke@2.0.2?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
 pkg:nuget/alastairlundy.cliinvoke@>=2.0.0-alpha.1 <2.0.2?severity=high&ghsa=GHSA-j73w-8hfr-4gc9&cve=CVE-2026-100369&source=ghsa
 pkg:nuget/amazon.cdk.aws.codebuild@>=1.75.0 <=1.204.0?severity=low&ghsa=GHSA-464c-974j-9xm6&source=ghsa
 pkg:nuget/amazon.cdk.lib@>=0 <2.253.0?severity=low&ghsa=GHSA-464c-974j-9xm6&source=ghsa
@@ -142,8 +143,14 @@ pkg:nuget/cliinvoke.specializations@>=3.0.0-alpha.1 <3.0.0-beta.1?severity=high&
 pkg:nuget/cliinvoke.specializations@>=3.0.0-alpha.8 <3.0.0-beta.1?severity=high&ghsa=GHSA-wrvw-254r-wpmv&cve=CVE-2026-100368&source=ghsa
 pkg:nuget/cliinvoke@>=2.0.0 <2.8.5?severity=high&ghsa=GHSA-j73w-8hfr-4gc9&cve=CVE-2026-100369&source=ghsa
 pkg:nuget/cliinvoke@>=2.10.0 <2.10.5?severity=high&ghsa=GHSA-j73w-8hfr-4gc9&cve=CVE-2026-100369&source=ghsa
+pkg:nuget/cliinvoke@>=2.10.5 <2.10.8?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
+pkg:nuget/cliinvoke@>=2.11.0 <2.11.5?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
+pkg:nuget/cliinvoke@>=2.8.5 <2.10.8?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
 pkg:nuget/cliinvoke@>=2.9.0 <2.9.4?severity=high&ghsa=GHSA-j73w-8hfr-4gc9&cve=CVE-2026-100369&source=ghsa
+pkg:nuget/cliinvoke@>=2.9.4 <2.10.8?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
 pkg:nuget/cliinvoke@>=3.0.0-alpha.1 <3.0.0-beta.2?severity=high&ghsa=GHSA-j73w-8hfr-4gc9&cve=CVE-2026-100369&source=ghsa
+pkg:nuget/cliinvoke@>=3.0.0-beta.2 <3.0.3?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
+pkg:nuget/cliinvoke@>=3.1.0-alpha.1 <3.1.0-beta.2?severity=high&ghsa=GHSA-h4rx-7jm8-fr3g&cve=CVE-2026-149199&source=ghsa
 pkg:nuget/compositec1.core@>=0 <6.13?severity=critical&ghsa=GHSA-gfhp-jgp6-838j&cve=CVE-2022-39256&source=ghsa
 pkg:nuget/coreftp@>=0 <=2.0?severity=moderate&ghsa=GHSA-w393-h95m-f879&cve=CVE-2019-9648&source=ghsa
 pkg:nuget/corewcf.kafka@>=0 <1.8.1?severity=moderate&ghsa=GHSA-m744-jhq9-ppw6&cve=CVE-2026-54775&source=ghsa
@@ -199,9 +206,13 @@ pkg:nuget/dnn.platform@>=6.0.0 <10.0.1?severity=moderate&ghsa=GHSA-pf4h-vrv6-cmv
 pkg:nuget/dnn.platform@>=6.0.0 <10.0.1?severity=moderate&ghsa=GHSA-wwc9-wmm3-2pmf&cve=CVE-2025-52485&source=ghsa
 pkg:nuget/dnn.platform@>=7.0.0 <10.0.1?severity=high&ghsa=GHSA-fjhg-3mrh-mm7h&cve=CVE-2025-52487&source=ghsa
 pkg:nuget/dns@>=0 <7.0.0?severity=critical&ghsa=GHSA-g3wc-xv93-445q&cve=CVE-2021-4248&source=ghsa
+pkg:nuget/dotnet-debug@>=0.0.710501 <0.0.745403?severity=moderate&ghsa=GHSA-jfx5-jp5x-pm67&cve=CVE-2026-118738&source=ghsa
 pkg:nuget/dotnet-debugger-extensions@>=0 <9.0.607601?severity=high&ghsa=GHSA-hpw7-8qpc-34p3&cve=CVE-2025-24043&source=ghsa
+pkg:nuget/dotnet-debugger-extensions@>=8.0.550103 <10.0.745403?severity=moderate&ghsa=GHSA-jfx5-jp5x-pm67&cve=CVE-2026-118738&source=ghsa
 pkg:nuget/dotnet-dump@>=0 <9.0.607501?severity=high&ghsa=GHSA-hpw7-8qpc-34p3&cve=CVE-2025-24043&source=ghsa
+pkg:nuget/dotnet-dump@>=1.0.3-preview5.19228.1 <10.0.745401?severity=moderate&ghsa=GHSA-jfx5-jp5x-pm67&cve=CVE-2026-118738&source=ghsa
 pkg:nuget/dotnet-sos@>=0 <9.0.607501?severity=high&ghsa=GHSA-hpw7-8qpc-34p3&cve=CVE-2025-24043&source=ghsa
+pkg:nuget/dotnet-sos@>=1.0.3-preview5.19228.1 <10.0.745401?severity=moderate&ghsa=GHSA-jfx5-jp5x-pm67&cve=CVE-2026-118738&source=ghsa
 pkg:nuget/dotnetcasclient@>=0 <1.0.2?severity=critical&ghsa=GHSA-9fc5-q25c-r2wr&cve=CVE-2014-4172&source=ghsa
 pkg:nuget/dotnetnuke.core@>=0 <03.02.01?severity=moderate&ghsa=GHSA-xr96-7ccp-pg5c&cve=CVE-2007-0660&source=ghsa
 pkg:nuget/dotnetnuke.core@>=0 <10.1.0?severity=critical&ghsa=GHSA-2qxc-mf4x-wr29&cve=CVE-2025-59545&source=ghsa
@@ -5286,17 +5297,23 @@ pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.2.3?severity=high&ghsa=GHS
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.4.18?severity=critical&ghsa=GHSA-gvvw-8j96-8g5r&cve=CVE-2026-32179&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.4.19?severity=critical&ghsa=GHSA-92f5-vc22-8j33&cve=CVE-2026-62815&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.4.20?severity=critical&ghsa=GHSA-w5f4-fx9m-m4q7&cve=CVE-2026-105794&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.5.14?severity=critical&ghsa=GHSA-4jrm-58g5-fxfv&cve=CVE-2026-135352&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.openssl@>=0 <2.5.14?severity=high&ghsa=GHSA-cq3q-3qc2-2cpx&cve=CVE-2026-139922&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.2.0 <2.2.7?severity=high&ghsa=GHSA-2x7m-gf85-3745&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.3.0 <2.3.5?severity=high&ghsa=GHSA-2x7m-gf85-3745&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.5.0 <2.5.11?severity=critical&ghsa=GHSA-w5f4-fx9m-m4q7&cve=CVE-2026-105794&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.5.0-ci.532574 <2.5.7?severity=critical&ghsa=GHSA-gvvw-8j96-8g5r&cve=CVE-2026-32179&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.5.3 <2.5.10?severity=critical&ghsa=GHSA-92f5-vc22-8j33&cve=CVE-2026-62815&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.6.0 <2.6.1?severity=critical&ghsa=GHSA-w5f4-fx9m-m4q7&cve=CVE-2026-105794&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.6.0-rc <2.6.5?severity=critical&ghsa=GHSA-4jrm-58g5-fxfv&cve=CVE-2026-135352&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.openssl@>=2.6.0-rc <2.6.5?severity=high&ghsa=GHSA-cq3q-3qc2-2cpx&cve=CVE-2026-139922&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.1.12?severity=high&ghsa=GHSA-2x7m-gf85-3745&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.2.3?severity=high&ghsa=GHSA-fr44-546p-7xcp&cve=CVE-2023-36435&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.2.3?severity=high&ghsa=GHSA-xh5m-8qqp-c5x7&cve=CVE-2023-38171&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.4.18?severity=critical&ghsa=GHSA-gvvw-8j96-8g5r&cve=CVE-2026-32179&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.4.19?severity=critical&ghsa=GHSA-92f5-vc22-8j33&cve=CVE-2026-62815&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.5.14?severity=critical&ghsa=GHSA-4jrm-58g5-fxfv&cve=CVE-2026-135352&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.schannel@>=0 <2.5.14?severity=high&ghsa=GHSA-cq3q-3qc2-2cpx&cve=CVE-2026-139922&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=1.9.0 <2.5.12?severity=moderate&ghsa=GHSA-2mxg-prvg-9jfg&cve=CVE-2026-85790&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.2.0 <2.2.7?severity=high&ghsa=GHSA-2x7m-gf85-3745&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.3.0 <2.3.5?severity=high&ghsa=GHSA-2x7m-gf85-3745&source=ghsa
@@ -5304,6 +5321,8 @@ pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.5.0-ci.532574 <2.5.7?severit
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.5.11-ci.156755675 <2.5.11-ci.159417053?severity=critical&ghsa=GHSA-5gjq-3f94-rcf7&cve=CVE-2026-105016&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.5.3 <2.5.10?severity=critical&ghsa=GHSA-92f5-vc22-8j33&cve=CVE-2026-62815&source=ghsa
 pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.6.0 <2.6.3?severity=moderate&ghsa=GHSA-2mxg-prvg-9jfg&cve=CVE-2026-85790&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.6.0-rc <2.6.5?severity=critical&ghsa=GHSA-4jrm-58g5-fxfv&cve=CVE-2026-135352&source=ghsa
+pkg:nuget/microsoft.native.quic.msquic.schannel@>=2.6.0-rc <2.6.5?severity=high&ghsa=GHSA-cq3q-3qc2-2cpx&cve=CVE-2026-139922&source=ghsa
 pkg:nuget/microsoft.net.build.containers@>=0 <7.0.307?severity=high&ghsa=GHSA-p8rx-fwgq-rh2f&cve=CVE-2023-35390&source=ghsa
 pkg:nuget/microsoft.net.build.containers@>=10.0.0 <10.0.10?severity=high&ghsa=GHSA-55jh-fwmh-39m4&cve=CVE-2026-50526&source=ghsa
 pkg:nuget/microsoft.net.build.containers@>=8.0.0 <8.0.29?severity=high&ghsa=GHSA-55jh-fwmh-39m4&cve=CVE-2026-50526&source=ghsa
@@ -6697,14 +6716,18 @@ pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.15?severity=hig
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-r8h3-p8p6-ggp7&cve=CVE-2026-114158&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-x8x8-p968-x646&cve=CVE-2026-118745&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-xf35-v9jh-g65w&cve=CVE-2026-114152&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.4?severity=high&ghsa=GHSA-73j8-2gch-69rq&cve=CVE-2026-26127&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.6?severity=low&ghsa=GHSA-vmwf-m9c5-3jvc&cve=CVE-2026-32178&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=10.0.0 <10.0.8?severity=high&ghsa=GHSA-rg75-q538-x34v&cve=CVE-2026-32175&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-arm64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa
@@ -6908,7 +6931,9 @@ pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.15?severity=high&
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-r8h3-p8p6-ggp7&cve=CVE-2026-114158&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-x8x8-p968-x646&cve=CVE-2026-118745&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-xf35-v9jh-g65w&cve=CVE-2026-114152&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa
@@ -6916,7 +6941,9 @@ pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.4?severity=high&g
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.6?severity=low&ghsa=GHSA-vmwf-m9c5-3jvc&cve=CVE-2026-32178&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.8?severity=high&ghsa=GHSA-rg75-q538-x34v&cve=CVE-2026-32175&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=10.0.0 <10.0.9?severity=moderate&ghsa=GHSA-7q4v-2mr6-5gpx&cve=CVE-2026-45491&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x64@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa
@@ -7046,14 +7073,18 @@ pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.15?severity=high&
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-r8h3-p8p6-ggp7&cve=CVE-2026-114158&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-x8x8-p968-x646&cve=CVE-2026-118745&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.15?severity=high&ghsa=GHSA-xf35-v9jh-g65w&cve=CVE-2026-114152&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.16?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.4?severity=high&ghsa=GHSA-73j8-2gch-69rq&cve=CVE-2026-26127&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.6?severity=low&ghsa=GHSA-vmwf-m9c5-3jvc&cve=CVE-2026-32178&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=10.0.0 <10.0.8?severity=high&ghsa=GHSA-rg75-q538-x34v&cve=CVE-2026-32175&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=critical&ghsa=GHSA-xgmw-vgg5-rr4v&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-f3q6-ghr7-mw27&cve=CVE-2026-133293&source=ghsa
+pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-g8h8-gjm6-rcx9&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-jhxf-6qff-p2jg&cve=CVE-2026-128145&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-mr7c-36pq-2g89&cve=CVE-2026-136570&source=ghsa
 pkg:nuget/microsoft.netcore.app.runtime.win-x86@>=11.0.0 <11.0.1?severity=high&ghsa=GHSA-v6gj-8rrw-2vg5&cve=CVE-2026-133285&source=ghsa

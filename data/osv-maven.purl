@@ -1,4 +1,4 @@
-# generated: 2026-12-11T05:13:11Z
+# generated: 2026-12-12T05:01:30Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=osv
@@ -5687,6 +5687,7 @@ pkg:maven/org.apache.struts/struts2-core@>=2.5.0 <2.5.13?severity=moderate&ghsa=
 pkg:maven/org.apache.struts/struts2-core@>=2.5.0 <=2.5.33?severity=high&ghsa=GHSA-qcfc-hmrc-59x7&cve=CVE-2025-68493&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=2.5.0 <=2.5.33?severity=high&ghsa=GHSA-xx7v-hqxh-cjr9&cve=CVE-2025-64775&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=2.5.12 <6.13.0?severity=high&ghsa=GHSA-6c5p-fc94-w7q4&cve=CVE-2026-133641&source=osv
+pkg:maven/org.apache.struts/struts2-core@>=2.5.12 <6.13.0?severity=high&ghsa=GHSA-mq7h-p8jq-h3pp&cve=CVE-2026-133640&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=2.5.14 <6.12.0?severity=high&ghsa=GHSA-8536-jvj9-v78f&cve=CVE-2026-104712&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=6.0.0 <6.1.1?severity=high&ghsa=GHSA-qcfc-hmrc-59x7&cve=CVE-2025-68493&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=6.0.0 <6.1.2.1?severity=high&ghsa=GHSA-4g42-gqrg-4633&cve=CVE-2023-34396&source=osv
@@ -5709,6 +5710,7 @@ pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.4.0?severity=high&ghsa=GHSA-
 pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=critical&ghsa=GHSA-mxcr-j5q5-7m98&cve=CVE-2026-133642&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=high&ghsa=GHSA-33cv-52c3-g6g9&cve=CVE-2026-133638&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=high&ghsa=GHSA-6c5p-fc94-w7q4&cve=CVE-2026-133641&source=osv
+pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=high&ghsa=GHSA-mq7h-p8jq-h3pp&cve=CVE-2026-133640&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=moderate&ghsa=GHSA-482h-9v2m-w23f&cve=CVE-2026-133636&source=osv
 pkg:maven/org.apache.struts/struts2-core@>=7.0.0 <7.5.0?severity=moderate&ghsa=GHSA-5jqp-rc23-6528&cve=CVE-2026-133643&source=osv
 pkg:maven/org.apache.struts/struts2-dojo-plugin@>=0.4.1 <0.4.3?severity=moderate&ghsa=GHSA-rm26-w253-9qv7&cve=CVE-2007-6726&source=osv
@@ -11039,7 +11041,7 @@ pkg:maven/org.openidentityplatform.openam/openam-push-notification@>=0 <16.1.1?s
 pkg:maven/org.openidentityplatform.openam/openam-radius@>=0 <16.1.1?severity=high&ghsa=GHSA-386j-6m86-78f9&cve=CVE-2026-46560&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-scripting@>=0 <16.1.1?severity=high&ghsa=GHSA-69j4-qvqr-hpw3&cve=CVE-2026-47424&source=osv
 pkg:maven/org.openidentityplatform.openam/openam@>=0 <16.0.6?severity=critical&ghsa=GHSA-2cqq-rpvq-g5qj&cve=CVE-2026-33439&source=osv
-pkg:maven/org.openidentityplatform.opendj/opendj-dsml-servlet@>=0 <5.1.2?severity=critical&ghsa=GHSA-68r5-9hpg-7qw9&source=osv
+pkg:maven/org.openidentityplatform.opendj/opendj-dsml-servlet@>=0 <5.1.2?severity=critical&ghsa=GHSA-68r5-9hpg-7qw9&cve=CVE-2026-77279&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <4.9.3?severity=high&ghsa=GHSA-93qr-h8pr-4593&cve=CVE-2025-27497&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <5.1.1?severity=critical&ghsa=GHSA-43x2-g84q-fmqx&cve=CVE-2026-46495&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <5.1.2?severity=critical&ghsa=GHSA-p279-2cqp-84jg&cve=CVE-2026-73644&source=osv
