@@ -1,4 +1,4 @@
-# generated: 2026-12-14T03:10:14Z
+# generated: 2026-12-15T09:26:01Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=osv
@@ -11179,6 +11179,7 @@ pkg:golang/github.com/mvt-project/androidqf@>=0 <1.8.3?severity=low&ghsa=GHSA-76
 pkg:golang/github.com/mvt-project/androidqf@>=0 <1.8.3?severity=low&ghsa=GHSA-jf2q-463c-6f52&source=osv
 pkg:golang/github.com/mvt-project/androidqf@>=0 <1.8.3?severity=unknown&ghsa=GHSA-763j-3p5v-jfc6&id=GO-2026-5206&source=osv
 pkg:golang/github.com/mvt-project/androidqf@>=0 <1.8.3?severity=unknown&ghsa=GHSA-jf2q-463c-6f52&id=GO-2026-5464&source=osv
+pkg:golang/github.com/mysteriumnetwork/node@>=0.0.0-20230518140606-83051199cd64 <0.0.0-20251114073527-bc099fcaff59?severity=high&ghsa=GHSA-p7gf-g6r8-g65h&cve=CVE-2026-31309&source=osv
 pkg:golang/github.com/naiba/nezha@>=0.20.0?severity=moderate&ghsa=GHSA-6x26-5727-rrm9&cve=CVE-2026-47268&source=osv
 pkg:golang/github.com/naiba/nezha@>=0.20.0?severity=unknown&ghsa=GHSA-4g6j-g789-rghm&cve=CVE-2026-48119&id=GO-2026-5119&source=osv
 pkg:golang/github.com/naiba/nezha@>=0.20.0?severity=unknown&ghsa=GHSA-6x26-5727-rrm9&cve=CVE-2026-47268&id=GO-2026-5194&source=osv
@@ -12443,7 +12444,7 @@ pkg:golang/github.com/prebid/prebid-server/v3@>=0 <=3.30.0?severity=critical&ghs
 pkg:golang/github.com/prebid/prebid-server/v4@>=0 <4.4.0?severity=critical&ghsa=GHSA-4p3g-4hcj-wpvx&cve=CVE-2026-54735&source=osv
 pkg:golang/github.com/prebid/prebid-server/v4@>=0 <4.4.0?severity=unknown&ghsa=GHSA-4p3g-4hcj-wpvx&cve=CVE-2026-54735&id=GO-2026-6139&source=osv
 pkg:golang/github.com/prebid/prebid-server@>=0 <=0.275.0?severity=critical&ghsa=GHSA-4p3g-4hcj-wpvx&cve=CVE-2026-54735&source=osv
-pkg:golang/github.com/prest/prest/v2@>=0 <2.0.0-rc2?severity=critical&ghsa=GHSA-p46v-f2x8-qp98&cve=CVE-2025-58450&source=osv&fixed=
+pkg:golang/github.com/prest/prest/v2@>=0 <2.0.0-rc3?severity=critical&ghsa=GHSA-p46v-f2x8-qp98&cve=CVE-2025-58450&source=osv
 pkg:golang/github.com/prest/prest/v2@>=0 <2.4.0?severity=high&ghsa=GHSA-v9v2-98xq-627c&cve=CVE-2026-104129&source=osv
 pkg:golang/github.com/prest/prest/v2@>=0 <2.4.0?severity=unknown&ghsa=GHSA-v9v2-98xq-627c&cve=CVE-2026-104129&id=GO-2026-7020&source=osv
 pkg:golang/github.com/prest/prest/v2@>=0?severity=unknown&ghsa=GHSA-p46v-f2x8-qp98&cve=CVE-2025-58450&id=GO-2025-3941&source=osv
@@ -14830,6 +14831,7 @@ pkg:golang/github.com/zalando/skipper@>=0 <0.27.26?severity=unknown&ghsa=GHSA-8q
 pkg:golang/github.com/zalando/skipper@>=0 <0.27.35?severity=high&ghsa=GHSA-8qqm-fp2q-v734&cve=CVE-2026-65838&source=osv
 pkg:golang/github.com/zalando/skipper@>=0 <0.27.37?severity=high&ghsa=GHSA-5gpm-rgj3-9q76&cve=CVE-2026-86043&source=osv
 pkg:golang/github.com/zalando/skipper@>=0 <0.27.37?severity=unknown&ghsa=GHSA-5gpm-rgj3-9q76&cve=CVE-2026-86043&id=GO-2026-6495&source=osv
+pkg:golang/github.com/zannbryan-lab/go-sdk@>=0 <0.1.0?severity=critical&id=MAL-2026-21820&source=osv
 pkg:golang/github.com/zarf-dev/zarf/src/pkg/archive@>=0.54.0 <0.73.1?severity=high&ghsa=GHSA-hcm4-6hpj-vghm&cve=CVE-2026-29064&source=osv
 pkg:golang/github.com/zarf-dev/zarf@>=0.23.0 <0.74.2?severity=high&ghsa=GHSA-pj97-4p9w-gx3q&cve=CVE-2026-40090&source=osv
 pkg:golang/github.com/zarf-dev/zarf@>=0.37.0 <0.74.2?severity=unknown&ghsa=GHSA-pj97-4p9w-gx3q&cve=CVE-2026-40090&id=GO-2026-5542&source=osv
