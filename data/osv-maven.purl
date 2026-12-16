@@ -1,4 +1,4 @@
-# generated: 2026-12-16T05:32:12Z
+# generated: 2026-12-16T20:45:17Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=osv
@@ -36,6 +36,7 @@ pkg:maven/axis/axis@>=0 <=1.4?severity=high&ghsa=GHSA-h9gj-rqrw-x4fq&cve=CVE-201
 pkg:maven/axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-55w9-c3g2-4rrh&cve=CVE-2012-5784&source=osv
 pkg:maven/axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-96jq-75wh-2658&cve=CVE-2018-8032&source=osv
 pkg:maven/axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-r53v-vm87-f72c&cve=CVE-2014-3596&source=osv
+pkg:maven/axis/axis@>=1.0 <=1.4?severity=critical&ghsa=GHSA-988f-c54m-f8jj&cve=CVE-2026-90436&source=osv
 pkg:maven/be.cylab/snakeyaml@1.25.1?severity=moderate&ghsa=GHSA-c4r9-r8fh-9vj2&cve=CVE-2022-38749&source=osv
 pkg:maven/be.e_contract.dssp/dssp-client@>=0 <1.3.2?severity=critical&ghsa=GHSA-77cc-w3wm-6whp&cve=CVE-2016-15011&source=osv
 pkg:maven/bouncycastle/bcprov-jdk14@>=0 <1.38?severity=high&ghsa=GHSA-m26p-m559-g5j5&cve=CVE-2007-6721&source=osv
@@ -3633,6 +3634,7 @@ pkg:maven/org.apache.axis/axis@>=0 <=1.4?severity=high&ghsa=GHSA-h9gj-rqrw-x4fq&
 pkg:maven/org.apache.axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-55w9-c3g2-4rrh&cve=CVE-2012-5784&source=osv
 pkg:maven/org.apache.axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-96jq-75wh-2658&cve=CVE-2018-8032&source=osv
 pkg:maven/org.apache.axis/axis@>=0 <=1.4?severity=moderate&ghsa=GHSA-r53v-vm87-f72c&cve=CVE-2014-3596&source=osv
+pkg:maven/org.apache.axis/axis@>=1.0 <=1.4?severity=critical&ghsa=GHSA-988f-c54m-f8jj&cve=CVE-2026-90436&source=osv
 pkg:maven/org.apache.axis2.wso2/axis2@>=0 <1.5.2?severity=high&ghsa=GHSA-23vv-v25h-qwqw&cve=CVE-2010-1632&source=osv
 pkg:maven/org.apache.axis2.wso2/axis2@>=1.4.1 <1.6.0?severity=moderate&ghsa=GHSA-23x8-j7hm-5xwf&cve=CVE-2010-2103&source=osv
 pkg:maven/org.apache.axis2/axis2-transport-http@>=0 <1.8.0?severity=moderate&ghsa=GHSA-wwq7-pxwc-p4rc&cve=CVE-2012-5785&source=osv
@@ -8380,6 +8382,7 @@ pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-9998-894r-fwvr&cve=CVE-2026-69205&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-9vwc-pc8p-253q&cve=CVE-2026-69203&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-cp4q-fqw9-4hf6&cve=CVE-2026-69218&source=osv
+pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-jrxx-w2m8-5hf5&cve=CVE-2026-69209&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-p83c-4wj9-p6w9&cve=CVE-2026-69217&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=high&ghsa=GHSA-vmm3-xgcx-67hm&cve=CVE-2026-54556&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.12@>=0 <0.23.35?severity=moderate&ghsa=GHSA-9xww-74xv-gjfp&cve=CVE-2026-69206&source=osv
@@ -8392,6 +8395,7 @@ pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-9998-894r-fwvr&cve=CVE-2026-69205&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-9vwc-pc8p-253q&cve=CVE-2026-69203&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-cp4q-fqw9-4hf6&cve=CVE-2026-69218&source=osv
+pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-jrxx-w2m8-5hf5&cve=CVE-2026-69209&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-p83c-4wj9-p6w9&cve=CVE-2026-69217&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=high&ghsa=GHSA-vmm3-xgcx-67hm&cve=CVE-2026-54556&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=0 <0.23.35?severity=moderate&ghsa=GHSA-9xww-74xv-gjfp&cve=CVE-2026-69206&source=osv
@@ -8404,6 +8408,7 @@ pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-9998-894r-fwvr&cve=CVE-2026-69205&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-9vwc-pc8p-253q&cve=CVE-2026-69203&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-cp4q-fqw9-4hf6&cve=CVE-2026-69218&source=osv
+pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-jrxx-w2m8-5hf5&cve=CVE-2026-69209&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-vmm3-xgcx-67hm&cve=CVE-2026-54556&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=moderate&ghsa=GHSA-9xww-74xv-gjfp&cve=CVE-2026-69206&source=osv
 pkg:maven/org.http4s/http4s-ember-core_2.13@>=1.0.0-M1 <1.0.0-M47?severity=moderate&ghsa=GHSA-jrpm-956j-96jg&cve=CVE-2026-69216&source=osv
@@ -8416,6 +8421,7 @@ pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-8f
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-9998-894r-fwvr&cve=CVE-2026-69205&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-9vwc-pc8p-253q&cve=CVE-2026-69203&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-cp4q-fqw9-4hf6&cve=CVE-2026-69218&source=osv
+pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-jrxx-w2m8-5hf5&cve=CVE-2026-69209&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-p83c-4wj9-p6w9&cve=CVE-2026-69217&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=high&ghsa=GHSA-vmm3-xgcx-67hm&cve=CVE-2026-54556&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=0 <0.23.35?severity=moderate&ghsa=GHSA-9xww-74xv-gjfp&cve=CVE-2026-69206&source=osv
@@ -8428,6 +8434,7 @@ pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghs
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-9998-894r-fwvr&cve=CVE-2026-69205&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-9vwc-pc8p-253q&cve=CVE-2026-69203&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-cp4q-fqw9-4hf6&cve=CVE-2026-69218&source=osv
+pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-jrxx-w2m8-5hf5&cve=CVE-2026-69209&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=high&ghsa=GHSA-vmm3-xgcx-67hm&cve=CVE-2026-54556&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=moderate&ghsa=GHSA-9xww-74xv-gjfp&cve=CVE-2026-69206&source=osv
 pkg:maven/org.http4s/http4s-ember-core_3@>=1.0.0-M1 <1.0.0-M47?severity=moderate&ghsa=GHSA-jrpm-956j-96jg&cve=CVE-2026-69216&source=osv
