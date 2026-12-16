@@ -1,4 +1,4 @@
-# generated: 2026-12-15T09:26:01Z
+# generated: 2026-12-16T05:32:12Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:npm/101@>=1.0.0 <=1.6.3?severity=critical&ghsa=GHSA-cwcx-rxgc-cmw3&cve=CVE-2021-25943&source=ghsa
@@ -3278,7 +3278,7 @@ pkg:npm/bodymen@>=0 <1.1.1?severity=moderate&ghsa=GHSA-8h84-8j4f-p97q&cve=CVE-20
 pkg:npm/bodymen@>=0.0.0?severity=moderate&ghsa=GHSA-vhxc-fhm5-qcp9&cve=CVE-2022-25296&source=ghsa
 pkg:npm/boogeyman@>=0.0.0?severity=critical&ghsa=GHSA-9hc2-w9gg-q6jw&source=ghsa
 pkg:npm/bootbox@>=0 <=5.5.2?severity=moderate&ghsa=GHSA-87mg-h5r3-hw88&source=ghsa
-pkg:npm/bootbox@>=3.2.0 <=6.0.0?severity=moderate&ghsa=GHSA-m4ch-4m5f-2gp6&cve=CVE-2023-46998&source=ghsa
+pkg:npm/bootbox@>=3.2.0 <=6.0.4?severity=moderate&ghsa=GHSA-m4ch-4m5f-2gp6&cve=CVE-2023-46998&source=ghsa
 pkg:npm/bootstrap-multiselect@>=0 <2.0.0?severity=moderate&ghsa=GHSA-gv5r-9gxr-v74w&cve=CVE-2025-47204&source=ghsa
 pkg:npm/bootstrap-sass@>=0 <3.4.0?severity=moderate&ghsa=GHSA-3mgp-fx93-9xv5&cve=CVE-2018-20676&source=ghsa
 pkg:npm/bootstrap-sass@>=0 <3.4.0?severity=moderate&ghsa=GHSA-ph58-4vrj-w6hr&cve=CVE-2018-20677&source=ghsa
@@ -3585,6 +3585,7 @@ pkg:npm/codecov@>=0 <3.6.5?severity=high&ghsa=GHSA-5q88-cjfq-g2mh&cve=CVE-2020-7
 pkg:npm/codecov@>=0 <3.7.1?severity=moderate&ghsa=GHSA-xp63-6vf5-xf3v&cve=CVE-2020-15123&source=ghsa
 pkg:npm/codem-transcode@>=0 <0.5.0?severity=high&ghsa=GHSA-rph7-j9qr-h8q8&cve=CVE-2013-7377&source=ghsa
 pkg:npm/codemirror@>=0 <5.58.2?severity=moderate&ghsa=GHSA-4gw3-8f77-f72c&cve=CVE-2020-7760&source=ghsa
+pkg:npm/coder.coder-remote@>=0.1.20 <1.14.6?severity=high&ghsa=GHSA-9q2g-22gh-hmgg&cve=CVE-2026-69154&source=ghsa
 pkg:npm/codewhale@>=0 <0.9.0?severity=high&ghsa=GHSA-3mgh-93r5-r7jf&cve=CVE-2026-83816&source=ghsa
 pkg:npm/codewhale@>=0 <0.9.0?severity=high&ghsa=GHSA-8hp3-xxrg-v9c8&cve=CVE-2026-83817&source=ghsa
 pkg:npm/codewhale@>=0.8.41 <0.8.64?severity=critical&ghsa=GHSA-6v2g-fpxh-pmmh&cve=CVE-2026-75856&source=ghsa
@@ -7100,10 +7101,12 @@ pkg:npm/network-ai@>=0 <5.12.2?severity=high&ghsa=GHSA-2fmp-9rvw-hc96&source=ghs
 pkg:npm/network-ai@>=0 <5.12.2?severity=moderate&ghsa=GHSA-48x2-6pr9-2jjf&source=ghsa
 pkg:npm/network-ai@>=0 <5.12.2?severity=moderate&ghsa=GHSA-6x2m-p4xp-wg22&source=ghsa
 pkg:npm/network-ai@>=0 <5.12.2?severity=moderate&ghsa=GHSA-jvcm-f35g-w78p&source=ghsa
+pkg:npm/network-ai@>=0 <5.13.4?severity=high&ghsa=GHSA-3jf7-33vc-hgf4&source=ghsa
 pkg:npm/network-ai@>=0 <5.4.5?severity=high&ghsa=GHSA-j3vx-cx2r-pvg8&cve=CVE-2026-46701&source=ghsa
 pkg:npm/network-ai@>=0 <5.7.2?severity=critical&ghsa=GHSA-r78r-rwrf-rjwp&cve=CVE-2026-48814&source=ghsa
 pkg:npm/network-ai@>=0 <5.9.1?severity=critical&ghsa=GHSA-qw6v-5fcf-5666&cve=CVE-2026-54051&source=ghsa
 pkg:npm/network-ai@>=5.0.0 <5.12.2?severity=moderate&ghsa=GHSA-mxjx-28vx-xjjj&source=ghsa
+pkg:npm/network-ai@>=5.12.2 <5.13.4?severity=moderate&ghsa=GHSA-m4jg-6w3q-gm86&source=ghsa
 pkg:npm/network-manager@>=0 <=1.0.2?severity=critical&ghsa=GHSA-ph32-23p8-9rw5&cve=CVE-2019-10786&source=ghsa
 pkg:npm/network@>=0 <0.7.0?severity=high&ghsa=GHSA-vvh2-82c7-ppfg&cve=CVE-2024-21488&source=ghsa
 pkg:npm/next-auth@>=0 <3.29.10?severity=critical&ghsa=GHSA-xv97-c62v-4587&cve=CVE-2022-35924&source=ghsa
@@ -9520,10 +9523,13 @@ pkg:npm/semver-regex@>=0 <3.1.4?severity=low&ghsa=GHSA-4x5v-gmq8-25ch&cve=CVE-20
 pkg:npm/semver-regex@>=4.0.0 <4.0.1?severity=high&ghsa=GHSA-44c6-4v22-4mhx&cve=CVE-2021-3795&source=ghsa
 pkg:npm/semver-regex@>=4.0.0 <4.0.3?severity=low&ghsa=GHSA-4x5v-gmq8-25ch&cve=CVE-2021-43307&source=ghsa
 pkg:npm/semver-tags@>=0 <=0.4.10?severity=high&ghsa=GHSA-8h3g-hcwp-6hxq&cve=CVE-2022-25853&source=ghsa
+pkg:npm/semver@>=0 <5.7.3?severity=moderate&ghsa=GHSA-rfgr-cjwv-66j6&cve=CVE-2026-137201&source=ghsa
 pkg:npm/semver@>=1.0.4 <4.3.2?severity=high&ghsa=GHSA-x6fg-f45m-jf5q&cve=CVE-2015-8855&source=ghsa
 pkg:npm/semver@>=2.0.0-alpha <5.7.2?severity=high&ghsa=GHSA-c2qf-rxjj-qqgw&cve=CVE-2022-25883&source=ghsa
 pkg:npm/semver@>=6.0.0 <6.3.1?severity=high&ghsa=GHSA-c2qf-rxjj-qqgw&cve=CVE-2022-25883&source=ghsa
+pkg:npm/semver@>=6.0.0 <6.3.2?severity=moderate&ghsa=GHSA-rfgr-cjwv-66j6&cve=CVE-2026-137201&source=ghsa
 pkg:npm/semver@>=7.0.0 <7.5.2?severity=high&ghsa=GHSA-c2qf-rxjj-qqgw&cve=CVE-2022-25883&source=ghsa
+pkg:npm/semver@>=7.0.0 <7.8.6?severity=moderate&ghsa=GHSA-rfgr-cjwv-66j6&cve=CVE-2026-137201&source=ghsa
 pkg:npm/sencisho@>=0 <=0.3.3?severity=high&ghsa=GHSA-6866-x7cf-rmh5&cve=CVE-2017-16092&source=ghsa
 pkg:npm/send@>=0 <0.11.1?severity=moderate&ghsa=GHSA-jgqf-hwc5-hh37&cve=CVE-2015-8859&source=ghsa
 pkg:npm/send@>=0 <0.19.0?severity=low&ghsa=GHSA-m6fv-jmcg-4jfg&cve=CVE-2024-43799&source=ghsa
@@ -10861,8 +10867,7 @@ pkg:npm/vue-i18n@>=12.0.0-alpha.4 <12.0.0-alpha.10?severity=high&ghsa=GHSA-7356-
 pkg:npm/vue-i18n@>=12.0.0-alpha.4 <12.0.0-alpha.10?severity=high&ghsa=GHSA-9qc3-h48f-7h96&cve=CVE-2026-144408&source=ghsa
 pkg:npm/vue-i18n@>=12.0.0-alpha.4 <12.0.0-alpha.13?severity=moderate&ghsa=GHSA-786j-gfwp-vhm5&cve=CVE-2026-144406&source=ghsa
 pkg:npm/vue-i18n@>=12.0.0-alpha.4 <12.0.0-alpha.5?severity=high&ghsa=GHSA-83rm-6c8r-g728&cve=CVE-2026-118257&source=ghsa
-pkg:npm/vue-i18n@>=7.0.0 <9.0.0?severity=high&ghsa=GHSA-mp7h-j8pr-w35w&cve=CVE-2026-144409&source=ghsa&fixed=
-pkg:npm/vue-i18n@>=9.0.0 <11.4.14?severity=high&ghsa=GHSA-mp7h-j8pr-w35w&cve=CVE-2026-144409&source=ghsa
+pkg:npm/vue-i18n@>=7.0.0 <11.4.14?severity=high&ghsa=GHSA-mp7h-j8pr-w35w&cve=CVE-2026-144409&source=ghsa
 pkg:npm/vue-i18n@>=9.0.0 <9.14.5?severity=moderate&ghsa=GHSA-x8qp-wqqm-57ph&cve=CVE-2025-53892&source=ghsa
 pkg:npm/vue-i18n@>=9.0.0-beta.5 <11.4.14?severity=low&ghsa=GHSA-8rc2-428q-7ww3&cve=CVE-2026-118256&source=ghsa
 pkg:npm/vue-i18n@>=9.1.0 <9.14.3?severity=high&ghsa=GHSA-p2ph-7g93-hw3m&cve=CVE-2025-27597&source=ghsa

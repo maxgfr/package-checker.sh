@@ -1,4 +1,4 @@
-# generated: 2026-12-15T09:26:01Z
+# generated: 2026-12-16T05:32:12Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -1279,7 +1279,6 @@ pkg:cargo/dync@>=0.0.0-0 <0.5.0?severity=moderate&ghsa=GHSA-qxjq-v4wf-ppvh&cve=C
 pkg:cargo/dynoxide-rs@>=0.9.3 <0.9.13?severity=high&ghsa=GHSA-89vp-x53w-74fx&cve=CVE-2026-42559&id=RUSTSEC-2026-0140&source=osv
 pkg:cargo/dynoxide-rs@>=0.9.3 <0.9.13?severity=high&ghsa=GHSA-fvh2-gm75-j4j7&cve=CVE-2026-42559&source=osv
 pkg:cargo/eazip@>=0.2.5 <0.2.7?severity=high&id=RUSTSEC-2026-0503&source=osv
-pkg:cargo/ecdsa@>=0.17.0-rc.23 <0.17.1?severity=high&id=RUSTSEC-2026-0675&source=osv
 pkg:cargo/ed25519-dalek@>=0 <2.0.0?severity=moderate&ghsa=GHSA-w5vr-6qhr-36cc&cve=CVE-2022-50237&source=osv
 pkg:cargo/ed25519-dalek@>=0.0.0-0 <2.0.0?severity=unknown&ghsa=GHSA-w5vr-6qhr-36cc&cve=CVE-2022-50237&id=RUSTSEC-2022-0093&source=osv
 pkg:cargo/electrumd@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0465&source=osv
@@ -1378,6 +1377,7 @@ pkg:cargo/finch-rust@>=0.0.0-0?severity=unknown&ghsa=GHSA-f8h5-x737-x4xr&id=RUST
 pkg:cargo/finch-rust@>=0?severity=critical&ghsa=GHSA-f8h5-x737-x4xr&source=osv
 pkg:cargo/finch_cli_rust@>=0.0.0-0?severity=unknown&ghsa=GHSA-6v2j-vr4h-f632&id=RUSTSEC-2025-0152&source=osv
 pkg:cargo/finch_cli_rust@>=0?severity=critical&ghsa=GHSA-6v2j-vr4h-f632&source=osv
+pkg:cargo/fips204@>=0.0.0-0 <0.5.1?severity=moderate&ghsa=GHSA-qm6h-6xvj-x26r&id=RUSTSEC-2026-0682&source=osv
 pkg:cargo/fixurjavainstall@>=0 <0.8.1?severity=low&ghsa=GHSA-fq3w-p4fg-mw73&source=osv
 pkg:cargo/flatbuffers@>=0 <22.9.29?severity=critical&ghsa=GHSA-3jch-9qgp-4844&source=osv
 pkg:cargo/flatbuffers@>=0.0.0-0 <22.9.29?severity=critical&ghsa=GHSA-3jch-9qgp-4844&id=RUSTSEC-2021-0122&source=osv

@@ -1,4 +1,4 @@
-# generated: 2026-12-15T09:26:01Z
+# generated: 2026-12-16T05:32:12Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=ghsa
@@ -124,12 +124,12 @@ pkg:composer/akeneo/pim-community-dev@>=1.4 <1.4.28?severity=critical&ghsa=GHSA-
 pkg:composer/akeneo/pim-community-dev@>=1.5 <1.5.15?severity=critical&ghsa=GHSA-q8cr-xphm-7gfv&cve=CVE-2017-1000009&source=ghsa
 pkg:composer/akeneo/pim-community-dev@>=1.6 <1.6.6?severity=critical&ghsa=GHSA-q8cr-xphm-7gfv&cve=CVE-2017-1000009&source=ghsa
 pkg:composer/akeneo/pim-community-dev@>=6.0.0 <6.0.53?severity=high&ghsa=GHSA-w9wc-4xcq-8gr6&cve=CVE-2022-46157&source=ghsa
-pkg:composer/alextselegidis/easyappointments@1.5.2?severity=high&ghsa=GHSA-4vmm-5qvc-w5p7&cve=CVE-2026-55651&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.4.3?severity=critical&ghsa=GHSA-r6cm-wg48-rh2r&cve=CVE-2022-0482&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.5.0?severity=high&ghsa=GHSA-9qvw-fhj2-xqmv&cve=CVE-2023-1367&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.5.0?severity=moderate&ghsa=GHSA-8c6q-26w6-qwhg&cve=CVE-2023-3700&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.5.2-beta.1?severity=moderate&ghsa=GHSA-2f28-69j7-85hf&cve=CVE-2025-50383&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.6.0?severity=low&ghsa=GHSA-w8xc-8g92-v77h&cve=CVE-2026-52839&source=ghsa
+pkg:composer/alextselegidis/easyappointments@>=0 <1.6.1?severity=high&ghsa=GHSA-4vmm-5qvc-w5p7&cve=CVE-2026-55651&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.6.1?severity=low&ghsa=GHSA-8hm4-r66f-29wr&cve=CVE-2026-52841&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.6.1?severity=low&ghsa=GHSA-996f-334j-67g7&cve=CVE-2026-52838&source=ghsa
 pkg:composer/alextselegidis/easyappointments@>=0 <1.6.1?severity=low&ghsa=GHSA-pm5p-7w5h-jm5q&cve=CVE-2026-52840&source=ghsa
@@ -1684,6 +1684,7 @@ pkg:composer/drupal/core-recommended@>=8.8.0 <10.2.11?severity=moderate&ghsa=GHS
 pkg:composer/drupal/core@6.20?severity=critical&ghsa=GHSA-hcq9-hmgf-6qr9&cve=CVE-2011-2715&source=ghsa
 pkg:composer/drupal/core@6.20?severity=moderate&ghsa=GHSA-qp8q-gwf5-hqh2&cve=CVE-2011-2714&source=ghsa
 pkg:composer/drupal/core@9.3.6?severity=moderate&ghsa=GHSA-62cf-jvpp-48q6&cve=CVE-2024-22362&source=ghsa
+pkg:composer/drupal/core@>=0 <10.6.22?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.0.11?severity=critical&ghsa=GHSA-rjqg-3h9m-fx5x&cve=CVE-2023-5256&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.0.8?severity=critical&ghsa=GHSA-8849-cv9f-vccm&cve=CVE-2023-31250&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.2.10?severity=moderate&ghsa=GHSA-52jr-x6h6-xj6g&cve=CVE-2024-11942&source=ghsa
@@ -1725,6 +1726,7 @@ pkg:composer/drupal/core@>=11.0.0 <11.1.9?severity=low&ghsa=GHSA-mhpg-hpj5-73r2&
 pkg:composer/drupal/core@>=11.0.0 <11.1.9?severity=moderate&ghsa=GHSA-m6vv-vcj8-w8m7&cve=CVE-2025-13081&source=ghsa
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&source=ghsa
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=ghsa
+pkg:composer/drupal/core@>=11.0.0 <11.3.22?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-2qph-q8xw-gv7q&cve=CVE-2025-31674&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-39g6-x4x8-5jcm&cve=CVE-2025-3057&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-wpp8-fjgf-pwc7&cve=CVE-2025-31673&source=ghsa
@@ -1738,6 +1740,7 @@ pkg:composer/drupal/core@>=11.3.0 <11.3.10?severity=critical&ghsa=GHSA-ghwc-95x2
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&source=ghsa
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-pw6f-3999-xp7g&cve=CVE-2026-6367&source=ghsa
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=ghsa
+pkg:composer/drupal/core@>=11.4.0 <11.4.13?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-4gh5-3hqj-x3pj&cve=CVE-2016-3165&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-69g8-g9jq-74v7&cve=CVE-2016-3171&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-836p-6p4j-35cg&cve=CVE-2016-3164&source=ghsa
