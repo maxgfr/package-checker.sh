@@ -1,4 +1,4 @@
-# generated: 2026-12-16T20:45:17Z
+# generated: 2026-12-17T04:34:41Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -1114,6 +1114,7 @@ pkg:cargo/cranelift-codegen@>=0.92.0 <0.92.1?severity=critical&ghsa=GHSA-ff4p-7x
 pkg:cargo/cranelift-codegen@>=0.92.0 <0.92.1?severity=low&ghsa=GHSA-xm67-587q-r2vw&cve=CVE-2023-27477&source=osv
 pkg:cargo/cranelift-codegen@>=0.93.0 <0.93.1?severity=critical&ghsa=GHSA-ff4p-7xrq-q5r8&cve=CVE-2023-26489&source=osv
 pkg:cargo/cranelift-codegen@>=0.93.0 <0.93.1?severity=low&ghsa=GHSA-xm67-587q-r2vw&cve=CVE-2023-27477&source=osv
+pkg:cargo/crate-seal@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0683&source=osv
 pkg:cargo/crayon@>=0 <=0.7.1?severity=high&ghsa=GHSA-m833-jv95-mfjh&cve=CVE-2020-35889&source=osv
 pkg:cargo/crayon@>=0.0.0-0?severity=high&ghsa=GHSA-m833-jv95-mfjh&cve=CVE-2020-35889&id=RUSTSEC-2020-0037&source=osv
 pkg:cargo/crayon@>=0.6.0 <=0.7.1?severity=high&ghsa=GHSA-xfhw-6mc4-mgxf&source=osv
@@ -1696,6 +1697,7 @@ pkg:cargo/hyper@>=0.14.0 <0.14.3?severity=moderate&ghsa=GHSA-6hfq-h8hq-87mf&cve=
 pkg:cargo/hyper@>=0.14.0-0 <0.14.3?severity=high&ghsa=GHSA-6hfq-h8hq-87mf&cve=CVE-2021-21299&id=RUSTSEC-2021-0020&source=osv
 pkg:cargo/i_tree@>=0.0.0-0 <0.10.0?severity=unknown&id=RUSTSEC-2025-0165&source=osv
 pkg:cargo/i_triangle@>=0.0.0-0 <0.29.0?severity=unknown&id=RUSTSEC-2025-0164&source=osv
+pkg:cargo/i_triangle@>=0.34.0 <0.53.0?severity=unknown&id=RUSTSEC-2026-0685&source=osv
 pkg:cargo/iana-time-zone@>=0.1.43 <0.1.45?severity=moderate&ghsa=GHSA-3fg9-hcq5-vxrc&source=osv
 pkg:cargo/iana-time-zone@>=0.1.43 <0.1.45?severity=unknown&ghsa=GHSA-3fg9-hcq5-vxrc&id=RUSTSEC-2022-0049&source=osv
 pkg:cargo/ic-cdk@>=0.10.0-0 <0.10.1?severity=high&ghsa=GHSA-rwq6-crjg-9cpw&cve=CVE-2024-7884&id=RUSTSEC-2024-0372&source=osv
@@ -3628,6 +3630,7 @@ pkg:cargo/vodozemac@>=0.11.0 <0.11.2?severity=unknown&ghsa=GHSA-mxcm-mrw6-c446&i
 pkg:cargo/vodozemac@>=0.5.0 <0.6.0?severity=low&ghsa=GHSA-c3hm-hxwf-g5c6&cve=CVE-2024-34063&source=osv
 pkg:cargo/vodozemac@>=0.5.0 <0.6.0?severity=unknown&ghsa=GHSA-c3hm-hxwf-g5c6&cve=CVE-2024-34063&id=RUSTSEC-2024-0342&source=osv
 pkg:cargo/vproxy@>=0 <2.4.0?severity=high&ghsa=GHSA-7h24-c332-p48c&cve=CVE-2025-54581&source=osv
+pkg:cargo/warm-cache@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0684&source=osv
 pkg:cargo/warp@>=0 <0.3.3?severity=high&ghsa=GHSA-8v4j-7jgf-5rg9&source=osv
 pkg:cargo/warp@>=0.0.0-0 <0.3.3?severity=unknown&ghsa=GHSA-8v4j-7jgf-5rg9&id=RUSTSEC-2022-0082&source=osv
 pkg:cargo/wasapi@>=0.20.0 <0.25.0?severity=unknown&id=RUSTSEC-2026-0332&source=osv
