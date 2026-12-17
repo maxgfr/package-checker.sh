@@ -1,4 +1,4 @@
-# generated: 2026-12-17T04:34:41Z
+# generated: 2026-12-17T17:37:23Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=osv
@@ -4163,6 +4163,7 @@ pkg:golang/github.com/dhowden/tag@>=0 <0.0.0-20201120070457-d52dcb253c63?severit
 pkg:golang/github.com/dhowden/tag@>=0 <0.0.0-20201120070457-d52dcb253c63?severity=unknown&ghsa=GHSA-27mh-3343-6hg5&cve=CVE-2020-29242&id=GO-2021-0097&source=osv
 pkg:golang/github.com/digitalocean/droplet-agent@>=0 <=0.0.0-20260107162243-1101ffcb5672?severity=high&ghsa=GHSA-fh3m-562m-w4f6&cve=CVE-2026-24516&source=osv
 pkg:golang/github.com/digitalocean/droplet-agent@>=0?severity=unknown&ghsa=GHSA-fh3m-562m-w4f6&cve=CVE-2026-24516&id=GO-2026-4854&source=osv
+pkg:golang/github.com/dimetro-only/slv@>=0?severity=critical&id=MAL-2026-21954&source=osv
 pkg:golang/github.com/dinever/golf@>=0 <0.3.0?severity=high&ghsa=GHSA-q9qr-jwpw-3qvv&cve=CVE-2016-15005&source=osv
 pkg:golang/github.com/dinever/golf@>=0 <0.3.0?severity=unknown&ghsa=GHSA-q9qr-jwpw-3qvv&cve=CVE-2016-15005&id=GO-2020-0045&source=osv
 pkg:golang/github.com/disintegration/imaging@>=0 <=1.6.2?severity=low&ghsa=GHSA-q7pp-wcgr-pffx&cve=CVE-2023-36308&source=osv
@@ -4665,6 +4666,7 @@ pkg:golang/github.com/etcd-io/etcd@>=0 <3.3.23?severity=moderate&ghsa=GHSA-chh6-
 pkg:golang/github.com/etcd-io/etcd@>=0 <3.4.26?severity=low&ghsa=GHSA-3p4g-rcw5-8298&cve=CVE-2023-32082&source=osv
 pkg:golang/github.com/etcd-io/etcd@>=3.4.0-rc.0 <3.4.10?severity=moderate&ghsa=GHSA-chh6-ppwq-jh92&cve=CVE-2020-15113&source=osv
 pkg:golang/github.com/etcd-io/etcd@>=3.5.0 <3.5.9?severity=low&ghsa=GHSA-3p4g-rcw5-8298&cve=CVE-2023-32082&source=osv
+pkg:golang/github.com/etherdev12/go-rpc@>=0.1.3?severity=critical&id=MAL-2026-21955&source=osv
 pkg:golang/github.com/ethereum/go-ethereum@>=0 <1.10.17?severity=moderate&ghsa=GHSA-wjxw-gh3m-7pm5&cve=CVE-2022-29177&source=osv
 pkg:golang/github.com/ethereum/go-ethereum@>=0 <1.10.17?severity=unknown&ghsa=GHSA-wjxw-gh3m-7pm5&cve=CVE-2022-29177&id=GO-2022-0456&source=osv
 pkg:golang/github.com/ethereum/go-ethereum@>=0 <1.10.8?severity=unknown&ghsa=GHSA-9856-9gg9-qcmq&cve=CVE-2021-39137&id=GO-2022-0254&source=osv
@@ -7323,6 +7325,7 @@ pkg:golang/github.com/ixofoundation/ixo-blockchain@>=0 <=1.6.0?severity=critical
 pkg:golang/github.com/ixofoundation/ixo-blockchain@>=0?severity=unknown&ghsa=GHSA-w3rp-4cm2-4wgc&cve=CVE-2026-61604&id=GO-2026-6595&source=osv
 pkg:golang/github.com/j3ssie/osmedeus@>=0 <=4.6.4?severity=critical&ghsa=GHSA-wvv7-wm5v-w2gv&cve=CVE-2024-51735&source=osv
 pkg:golang/github.com/j3ssie/osmedeus@>=0?severity=unknown&ghsa=GHSA-wvv7-wm5v-w2gv&cve=CVE-2024-51735&id=GO-2024-3254&source=osv
+pkg:golang/github.com/jack8960/guuidx@>=0?severity=critical&id=MAL-2026-21956&source=osv
 pkg:golang/github.com/jackc/pgproto3/v2@>=0 <2.3.3?severity=high&ghsa=GHSA-7jwh-3vrq-q3m8&cve=CVE-2024-27304&source=osv
 pkg:golang/github.com/jackc/pgproto3/v2@>=0 <2.3.3?severity=unknown&ghsa=GHSA-7jwh-3vrq-q3m8&cve=CVE-2024-27304&id=GO-2024-2606&source=osv
 pkg:golang/github.com/jackc/pgproto3/v2@>=2.0.0 <=2.3.3?severity=high&ghsa=GHSA-jqcq-xjh3-6g23&cve=CVE-2026-32286&source=osv

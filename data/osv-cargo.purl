@@ -1,4 +1,4 @@
-# generated: 2026-12-17T04:34:41Z
+# generated: 2026-12-17T17:37:23Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -2265,6 +2265,11 @@ pkg:cargo/ntpd@>=0.3.1 <1.1.3?severity=high&ghsa=GHSA-2xpx-vcmq-5f72&cve=CVE-202
 pkg:cargo/ntru@>=0.0.0-0?severity=unknown&ghsa=GHSA-fq33-vmhv-48xh&id=RUSTSEC-2023-0032&source=osv
 pkg:cargo/ntru@>=0.4.3 <=0.5.6?severity=moderate&ghsa=GHSA-fq33-vmhv-48xh&source=osv
 pkg:cargo/num-bigint@>=0.4.1 <0.4.3?severity=moderate&ghsa=GHSA-v935-pqmr-g8v9&source=osv
+pkg:cargo/numkeys-client@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0686&source=osv
+pkg:cargo/numkeys-core@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0690&source=osv
+pkg:cargo/numkeys-crypto@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0687&source=osv
+pkg:cargo/numkeys-types@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0688&source=osv
+pkg:cargo/numkeys@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0689&source=osv
 pkg:cargo/obfstr@>=0 <0.4.4?severity=low&ghsa=GHSA-v2p5-q653-9j99&cve=CVE-2024-58253&source=osv
 pkg:cargo/object_store@>=0.5.0 <0.10.2?severity=low&ghsa=GHSA-c2hf-vcmr-qjrf&cve=CVE-2024-41178&id=RUSTSEC-2024-0358&source=osv
 pkg:cargo/object_store@>=0.5.0 <0.10.2?severity=moderate&ghsa=GHSA-c2hf-vcmr-qjrf&cve=CVE-2024-41178&source=osv

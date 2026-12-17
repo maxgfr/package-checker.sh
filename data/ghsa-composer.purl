@@ -1,4 +1,4 @@
-# generated: 2026-12-17T04:34:41Z
+# generated: 2026-12-17T17:37:23Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=ghsa
@@ -1685,6 +1685,7 @@ pkg:composer/drupal/core@6.20?severity=critical&ghsa=GHSA-hcq9-hmgf-6qr9&cve=CVE
 pkg:composer/drupal/core@6.20?severity=moderate&ghsa=GHSA-qp8q-gwf5-hqh2&cve=CVE-2011-2714&source=ghsa
 pkg:composer/drupal/core@9.3.6?severity=moderate&ghsa=GHSA-62cf-jvpp-48q6&cve=CVE-2024-22362&source=ghsa
 pkg:composer/drupal/core@>=0 <10.6.22?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
+pkg:composer/drupal/core@>=0 <10.6.23?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.0.11?severity=critical&ghsa=GHSA-rjqg-3h9m-fx5x&cve=CVE-2023-5256&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.0.8?severity=critical&ghsa=GHSA-8849-cv9f-vccm&cve=CVE-2023-31250&source=ghsa
 pkg:composer/drupal/core@>=10.0.0 <10.2.10?severity=moderate&ghsa=GHSA-52jr-x6h6-xj6g&cve=CVE-2024-11942&source=ghsa
@@ -1727,6 +1728,7 @@ pkg:composer/drupal/core@>=11.0.0 <11.1.9?severity=moderate&ghsa=GHSA-m6vv-vcj8-
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&source=ghsa
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=ghsa
 pkg:composer/drupal/core@>=11.0.0 <11.3.22?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
+pkg:composer/drupal/core@>=11.0.0-alpha1 <11.3.23?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-2qph-q8xw-gv7q&cve=CVE-2025-31674&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-39g6-x4x8-5jcm&cve=CVE-2025-3057&source=ghsa
 pkg:composer/drupal/core@>=11.1.0 <11.1.3?severity=moderate&ghsa=GHSA-wpp8-fjgf-pwc7&cve=CVE-2025-31673&source=ghsa
@@ -1741,6 +1743,9 @@ pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-f3cj-mjqm-
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-pw6f-3999-xp7g&cve=CVE-2026-6367&source=ghsa
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=ghsa
 pkg:composer/drupal/core@>=11.4.0 <11.4.13?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=ghsa
+pkg:composer/drupal/core@>=11.4.0-beta1 <11.4.14?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=ghsa
+pkg:composer/drupal/core@>=11.5.0-beta1 <11.5.0-rc1?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=ghsa
+pkg:composer/drupal/core@>=12.0.0-alpha1 <12.0.0-rc1?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-4gh5-3hqj-x3pj&cve=CVE-2016-3165&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-69g8-g9jq-74v7&cve=CVE-2016-3171&source=ghsa
 pkg:composer/drupal/core@>=6.0 <6.38?severity=high&ghsa=GHSA-836p-6p4j-35cg&cve=CVE-2016-3164&source=ghsa
@@ -4010,6 +4015,7 @@ pkg:composer/magento/community-edition@2.4.5?severity=moderate&ghsa=GHSA-x6f9-hv
 pkg:composer/magento/community-edition@2.4.5?severity=moderate&ghsa=GHSA-xc5p-773w-m3pm&cve=CVE-2024-45131&source=ghsa
 pkg:composer/magento/community-edition@2.4.5?severity=moderate&ghsa=GHSA-xg36-8c2v-jpxh&cve=CVE-2024-45125&source=ghsa
 pkg:composer/magento/community-edition@2.4.6?severity=critical&ghsa=GHSA-f7q4-9gwv-6774&cve=CVE-2024-34103&source=ghsa
+pkg:composer/magento/community-edition@2.4.6?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@2.4.6?severity=critical&ghsa=GHSA-j934-vjh5-vf9r&cve=CVE-2025-47110&source=ghsa
 pkg:composer/magento/community-edition@2.4.6?severity=critical&ghsa=GHSA-m8cj-3v68-3cxj&cve=CVE-2024-34102&source=ghsa
 pkg:composer/magento/community-edition@2.4.6?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
@@ -4133,6 +4139,7 @@ pkg:composer/magento/community-edition@2.4.6?severity=moderate&ghsa=GHSA-x6f9-hv
 pkg:composer/magento/community-edition@2.4.6?severity=moderate&ghsa=GHSA-xc5p-773w-m3pm&cve=CVE-2024-45131&source=ghsa
 pkg:composer/magento/community-edition@2.4.6?severity=moderate&ghsa=GHSA-xg36-8c2v-jpxh&cve=CVE-2024-45125&source=ghsa
 pkg:composer/magento/community-edition@2.4.7?severity=critical&ghsa=GHSA-f7q4-9gwv-6774&cve=CVE-2024-34103&source=ghsa
+pkg:composer/magento/community-edition@2.4.7?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@2.4.7?severity=critical&ghsa=GHSA-j934-vjh5-vf9r&cve=CVE-2025-47110&source=ghsa
 pkg:composer/magento/community-edition@2.4.7?severity=critical&ghsa=GHSA-m8cj-3v68-3cxj&cve=CVE-2024-34102&source=ghsa
 pkg:composer/magento/community-edition@2.4.7?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
@@ -4253,6 +4260,7 @@ pkg:composer/magento/community-edition@2.4.8-beta1?severity=moderate&ghsa=GHSA-g
 pkg:composer/magento/community-edition@2.4.8-beta1?severity=moderate&ghsa=GHSA-mm87-rrqx-94cr&cve=CVE-2025-24428&source=ghsa
 pkg:composer/magento/community-edition@2.4.8-beta1?severity=moderate&ghsa=GHSA-v3hq-g424-5mgg&cve=CVE-2025-24427&source=ghsa
 pkg:composer/magento/community-edition@2.4.8-beta1?severity=moderate&ghsa=GHSA-v6r2-425c-hfrr&cve=CVE-2025-24421&source=ghsa
+pkg:composer/magento/community-edition@2.4.8?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@2.4.8?severity=critical&ghsa=GHSA-j934-vjh5-vf9r&cve=CVE-2025-47110&source=ghsa
 pkg:composer/magento/community-edition@2.4.8?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
 pkg:composer/magento/community-edition@2.4.8?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
@@ -4271,8 +4279,8 @@ pkg:composer/magento/community-edition@2.4.8?severity=moderate&ghsa=GHSA-pcrx-r4
 pkg:composer/magento/community-edition@2.4.8?severity=moderate&ghsa=GHSA-qvwr-p3hj-j6jf&cve=CVE-2025-54267&source=ghsa
 pkg:composer/magento/community-edition@2.4.8?severity=moderate&ghsa=GHSA-r355-75hw-r8jf&cve=CVE-2025-54265&source=ghsa
 pkg:composer/magento/community-edition@2.4.8?severity=moderate&ghsa=GHSA-wcmw-8xpp-rwfj&cve=CVE-2025-49558&source=ghsa
+pkg:composer/magento/community-edition@2.4.9?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@2.4.9?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
-pkg:composer/magento/community-edition@2.4.9?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
 pkg:composer/magento/community-edition@>=0 <1.9.3.9?severity=critical&ghsa=GHSA-prpf-cj87-hwvr&source=ghsa
 pkg:composer/magento/community-edition@>=0 <1.9.4.3?severity=high&ghsa=GHSA-crv7-r357-gw3w&cve=CVE-2019-8114&source=ghsa
 pkg:composer/magento/community-edition@>=0 <2.0.10?severity=moderate&ghsa=GHSA-w3mq-67mw-3p9f&cve=CVE-2018-5301&source=ghsa
@@ -4442,6 +4450,7 @@ pkg:composer/magento/community-edition@>=0 <=2.2.11?severity=high&ghsa=GHSA-8wm7
 pkg:composer/magento/community-edition@>=0 <=2.2.11?severity=high&ghsa=GHSA-w7rh-9w5v-rwqj&cve=CVE-2020-9591&source=ghsa
 pkg:composer/magento/community-edition@>=0 <=2.2.11?severity=moderate&ghsa=GHSA-2w2x-7qgj-4x78&cve=CVE-2020-9581&source=ghsa
 pkg:composer/magento/community-edition@>=0 <=2.4.5-p14?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
+pkg:composer/magento/community-edition@>=0 <=2.4.6-p15?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@>=0 <=2.4.6-p15?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
 pkg:composer/magento/community-edition@>=1.5.0.0 <1.9.4.0?severity=critical&ghsa=GHSA-6wm4-3rjj-c8xx&source=ghsa
 pkg:composer/magento/community-edition@>=1.9.0.0 <1.14.3.2?severity=critical&ghsa=GHSA-26hq-7286-mg8f&source=ghsa
@@ -5244,6 +5253,7 @@ pkg:composer/magento/community-edition@>=2.4.7-beta1 <2.4.7-p8?severity=moderate
 pkg:composer/magento/community-edition@>=2.4.7-beta1 <2.4.7-p8?severity=moderate&ghsa=GHSA-r355-75hw-r8jf&cve=CVE-2025-54265&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.7-beta1 <2.4.7?severity=high&ghsa=GHSA-wh4m-6rh3-p4rq&cve=CVE-2024-20758&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.7-beta1 <2.4.7?severity=moderate&ghsa=GHSA-59vf-hjxc-f9c5&cve=CVE-2024-20759&source=ghsa
+pkg:composer/magento/community-edition@>=2.4.7-beta1 <=2.4.7-p10?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.7-beta1 <=2.4.7-p10?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.7-beta1 <=2.4.7-p7?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.7-p1 <2.4.7-p2?severity=moderate&ghsa=GHSA-4323-f82v-f6jr&cve=CVE-2024-39410&source=ghsa
@@ -5270,6 +5280,7 @@ pkg:composer/magento/community-edition@>=2.4.8-beta1 <2.4.8-p3?severity=moderate
 pkg:composer/magento/community-edition@>=2.4.8-beta1 <2.4.8-p3?severity=moderate&ghsa=GHSA-r355-75hw-r8jf&cve=CVE-2025-54265&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.8-beta1 <2.4.8?severity=moderate&ghsa=GHSA-rr2g-rrjj-xw86&cve=CVE-2025-27188&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.8-beta1 <=2.4.8-p2?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
+pkg:composer/magento/community-edition@>=2.4.8-beta1 <=2.4.8-p5?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.8-beta1 <=2.4.8-p5?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <2.4.9-alpha2?severity=high&ghsa=GHSA-5777-jj7p-mpqw&cve=CVE-2025-49555&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <2.4.9-alpha2?severity=high&ghsa=GHSA-7hrj-3c9x-xv5h&cve=CVE-2025-49556&source=ghsa
@@ -5282,6 +5293,7 @@ pkg:composer/magento/community-edition@>=2.4.9-alpha1 <2.4.9-alpha3?severity=mod
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <2.4.9-alpha3?severity=moderate&ghsa=GHSA-qvwr-p3hj-j6jf&cve=CVE-2025-54267&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <2.4.9-alpha3?severity=moderate&ghsa=GHSA-r355-75hw-r8jf&cve=CVE-2025-54265&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <=2.4.9-alpha2?severity=critical&ghsa=GHSA-wh92-6q6g-px7j&cve=CVE-2025-54236&source=ghsa
+pkg:composer/magento/community-edition@>=2.4.9-alpha1 <=2.4.9-beta1?severity=critical&ghsa=GHSA-fj37-xm58-mf28&cve=CVE-2026-75650&source=ghsa
 pkg:composer/magento/community-edition@>=2.4.9-alpha1 <=2.4.9-beta1?severity=critical&ghsa=GHSA-p3ch-8535-fp8j&cve=CVE-2026-48356&source=ghsa
 pkg:composer/magento/core@>=0 <1.9.2.1?severity=high&ghsa=GHSA-j4fq-3fm7-wh5v&cve=CVE-2015-6497&source=ghsa
 pkg:composer/magento/core@>=0 <1.9.4.3?severity=high&ghsa=GHSA-qp43-2vhf-cj8g&cve=CVE-2019-8230&source=ghsa

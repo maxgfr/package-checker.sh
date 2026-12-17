@@ -1,4 +1,4 @@
-# generated: 2026-12-17T04:34:41Z
+# generated: 2026-12-17T17:37:23Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=ghsa
@@ -1974,6 +1974,7 @@ pkg:maven/com.upokecenter/cbor@>=0 <4.0.0?severity=high&ghsa=GHSA-mm44-wc5p-wqhq
 pkg:maven/com.upokecenter/cbor@>=4.0.0 <4.5.1?severity=high&ghsa=GHSA-fj2w-wfgv-mwq6&cve=CVE-2024-23684&source=ghsa
 pkg:maven/com.urbancode.ds.jenkins.plugins/sra-deploy@>=0 <=1.4.2.4?severity=low&ghsa=GHSA-rwrx-hrf2-v577&cve=CVE-2019-10296&source=ghsa
 pkg:maven/com.usthe.sureness/sureness-core@>=0 <1.0.8?severity=critical&ghsa=GHSA-3j2f-58rq-g6p7&cve=CVE-2023-31581&source=ghsa
+pkg:maven/com.vaadin/flow-build-tools@>=25.0.0 <25.0.4?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-client@>=5.0.0 <6.0.5?severity=moderate&ghsa=GHSA-6hgr-2g6q-3rmc&source=ghsa
 pkg:maven/com.vaadin/flow-gradle-plugin@>=23.0.0 <23.6.11?severity=low&ghsa=GHSA-j8mx-j73w-9mxw&cve=CVE-2026-7860&source=ghsa
 pkg:maven/com.vaadin/flow-gradle-plugin@>=24.0.0 <24.9.18?severity=low&ghsa=GHSA-j8mx-j73w-9mxw&cve=CVE-2026-7860&source=ghsa
@@ -1990,10 +1991,6 @@ pkg:maven/com.vaadin/flow-plugin-base@>=24.0.0 <24.9.18?severity=low&ghsa=GHSA-j
 pkg:maven/com.vaadin/flow-plugin-base@>=24.10.0 <24.10.4?severity=low&ghsa=GHSA-j8mx-j73w-9mxw&cve=CVE-2026-7860&source=ghsa
 pkg:maven/com.vaadin/flow-plugin-base@>=25.0.0 <25.0.12?severity=low&ghsa=GHSA-j8mx-j73w-9mxw&cve=CVE-2026-7860&source=ghsa
 pkg:maven/com.vaadin/flow-plugin-base@>=25.1.0 <25.1.5?severity=low&ghsa=GHSA-j8mx-j73w-9mxw&cve=CVE-2026-7860&source=ghsa
-pkg:maven/com.vaadin/flow-project@>=14.2.0 <14.14.1?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
-pkg:maven/com.vaadin/flow-project@>=23.0.0 <23.6.7?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
-pkg:maven/com.vaadin/flow-project@>=24.0.0 <24.9.9?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
-pkg:maven/com.vaadin/flow-project@>=25.0.0 <25.0.3?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=0 <2.13.1?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=1.0.0 <1.0.11?severity=moderate&ghsa=GHSA-rp4x-wxqv-cf9m&cve=CVE-2019-25027&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=1.0.0 <1.0.14?severity=moderate&ghsa=GHSA-xwg3-qrcg-w9x6&cve=CVE-2021-31404&source=ghsa
@@ -2010,17 +2007,22 @@ pkg:maven/com.vaadin/flow-server@>=1.2.0 <2.4.8?severity=high&ghsa=GHSA-25xc-jwf
 pkg:maven/com.vaadin/flow-server@>=2.0.0 <2.4.2?severity=moderate&ghsa=GHSA-49r2-73m6-pp8f&cve=CVE-2020-36321&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=2.0.0 <2.6.2?severity=low&ghsa=GHSA-8vfw-v2jv-9hwc&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=2.0.9 <2.5.3?severity=moderate&ghsa=GHSA-c57f-4vp2-jqhm&source=ghsa
+pkg:maven/com.vaadin/flow-server@>=2.2.0 <2.13.1?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=2.9.0 <2.9.1?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=23.0.0 <23.3.11?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=23.0.0 <23.3.13?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.0.0 <24.0.8?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.0.0 <24.0.9?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.0.0 <24.4.18?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/flow-server@>=24.0.0 <24.4.22?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.1.0.alpha1 <24.1.0?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.1.0.alpha1 <24.1.0?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.5.0 <24.7.15?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/flow-server@>=24.5.0 <24.7.19?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
+pkg:maven/com.vaadin/flow-server@>=24.8.0 <24.9.10?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=24.8.0 <24.9.8?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=25.0.0 <25.0.1?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/flow-server@>=3.0.0 <23.6.8?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=3.0.0 <23.6.8?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=3.0.0 <3.0.6?severity=low&ghsa=GHSA-rjww-2x8v-m9v9&cve=CVE-2020-36319&source=ghsa
 pkg:maven/com.vaadin/flow-server@>=3.0.0 <5.0.0?severity=moderate&ghsa=GHSA-49r2-73m6-pp8f&cve=CVE-2020-36321&source=ghsa
@@ -2098,9 +2100,11 @@ pkg:maven/com.vaadin/vaadin@>=10.0.0 <14.14.1?severity=moderate&ghsa=GHSA-rjgh-w
 pkg:maven/com.vaadin/vaadin@>=11.0.0 <14.10.1?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=11.0.0 <14.10.2?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=14.0.0 <14.13.1?severity=moderate&ghsa=GHSA-c7v7-rqfm-f44j&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=14.2.0 <14.14.1?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=14.8.5 <14.8.10?severity=moderate&ghsa=GHSA-qfr3-323w-qv27&cve=CVE-2022-29567&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=15.0.0 <22.1.0?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=15.0.0 <22.1.0?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=15.0.0 <23.6.7?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=15.0.0 <23.6.7?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=22.0.6 <22.0.15?severity=moderate&ghsa=GHSA-qfr3-323w-qv27&cve=CVE-2022-29567&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=23.0.0 <23.3.13?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
@@ -2112,14 +2116,18 @@ pkg:maven/com.vaadin/vaadin@>=23.1.0.alpha1 <23.1.0.beta1?severity=moderate&ghsa
 pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.0.6?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.0.7?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.4.24?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.4.28?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.7.7?severity=moderate&ghsa=GHSA-c7v7-rqfm-f44j&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.0.0 <24.8.14?severity=moderate&ghsa=GHSA-7wwv-79xw-rvvg&cve=CVE-2025-15022&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.1.0.alpha1 <24.1.0?severity=low&ghsa=GHSA-ch48-9r3q-pv7x&cve=CVE-2023-25500&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.1.0.alpha1 <24.1.0?severity=moderate&ghsa=GHSA-5f9v-mv5g-jh5q&cve=CVE-2023-25499&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.5.0 <24.7.16?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=24.5.0 <24.7.19?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.8.0 <24.9.8?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=24.8.0 <24.9.9?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=24.9.0 <24.9.7?severity=moderate&ghsa=GHSA-7wwv-79xw-rvvg&cve=CVE-2025-15022&source=ghsa
 pkg:maven/com.vaadin/vaadin@>=25.0.0 <25.0.2?severity=moderate&ghsa=GHSA-rjgh-wgc7-m37j&cve=CVE-2026-2742&source=ghsa
+pkg:maven/com.vaadin/vaadin@>=25.0.0 <25.0.3?severity=low&ghsa=GHSA-8jrh-7jg8-fvmv&cve=CVE-2026-2741&source=ghsa
 pkg:maven/com.veracode.jenkins/veracode-scan@>=0 <23.3.19.0?severity=moderate&ghsa=GHSA-c4jr-vjm4-27hq&cve=CVE-2023-25721&source=ghsa
 pkg:maven/com.veracode.jenkins/veracode-scan@>=0 <23.3.19.0?severity=moderate&ghsa=GHSA-fjrv-vx9m-4jpj&cve=CVE-2023-25722&source=ghsa
 pkg:maven/com.villagechief.codescan.jenkins/codescan@>=0 <=1.0?severity=low&ghsa=GHSA-jp8r-jh5j-cgwf&cve=CVE-2019-10423&source=ghsa
