@@ -1,4 +1,4 @@
-# generated: 2026-12-18T03:51:36Z
+# generated: 2026-12-18T17:21:14Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
@@ -6030,6 +6030,8 @@ pkg:pypi/bip-uutils@1.0.0?severity=critical&id=MAL-2024-4817&source=osv
 pkg:pypi/bip39-mnemonic-decrypt@1.0.0?severity=critical&id=MAL-2024-4818&source=osv
 pkg:pypi/bip39-mnemonic-decrypt@1.0.1?severity=critical&id=MAL-2024-4818&source=osv
 pkg:pypi/bip39-py@1.0.6?severity=critical&id=MAL-2026-12080&source=osv
+pkg:pypi/bip39-utils@1.0.0?severity=critical&id=MAL-2026-22037&source=osv
+pkg:pypi/bip39-utils@1.0.1?severity=critical&id=MAL-2026-22037&source=osv
 pkg:pypi/bipp-utils@1.0.0?severity=critical&id=MAL-2024-4819&source=osv
 pkg:pypi/bips-utils@1.0.0?severity=critical&id=MAL-2024-4820&source=osv
 pkg:pypi/bitccoinlib@>=0?severity=critical&id=MAL-2023-1652&source=osv
@@ -11091,6 +11093,8 @@ pkg:pypi/deeptutor@>=0 <1.4.10?severity=high&ghsa=GHSA-jg88-rvpc-qvxj&cve=CVE-20
 pkg:pypi/defi-kit@2.1.1?severity=critical&id=MAL-2026-10926&source=osv
 pkg:pypi/defi-risk-scanner@0.1.0?severity=critical&id=MAL-2026-4260&source=osv
 pkg:pypi/defi-sdk-py@2.5.1?severity=critical&id=MAL-2026-13361&source=osv
+pkg:pypi/defi-signer-utils@1.0.0?severity=critical&id=MAL-2026-22038&source=osv
+pkg:pypi/defi-signer-utils@1.0.1?severity=critical&id=MAL-2026-22038&source=osv
 pkg:pypi/defi-tools@0.8.0?severity=critical&id=MAL-2026-10192&source=osv
 pkg:pypi/definitions@>=0 <=0.2.0?severity=high&ghsa=GHSA-v4x4-98cg-wr4g&cve=CVE-2018-20325&source=osv
 pkg:pypi/definitions@>=0?severity=unknown&ghsa=GHSA-v4x4-98cg-wr4g&cve=CVE-2018-20325&id=PYSEC-2018-82&source=osv
@@ -16484,6 +16488,8 @@ pkg:pypi/eth-account-api@0.0.3?severity=critical&id=MAL-2024-9973&source=osv
 pkg:pypi/eth-account-api@0.0.4?severity=critical&id=MAL-2024-9973&source=osv
 pkg:pypi/eth-account-api@0.1.0?severity=critical&id=MAL-2024-9973&source=osv
 pkg:pypi/eth-account-api@1.0.0?severity=critical&id=MAL-2024-9973&source=osv
+pkg:pypi/eth-account-utils@1.0.0?severity=critical&id=MAL-2026-22039&source=osv
+pkg:pypi/eth-account-utils@1.0.1?severity=critical&id=MAL-2026-22039&source=osv
 pkg:pypi/eth-account-wallet@0.11.2?severity=critical&id=MAL-2026-13372&source=osv
 pkg:pypi/eth-account-web3@0.14.0?severity=critical&id=MAL-2026-16127&source=osv
 pkg:pypi/eth-account@>=0 <0.5.9?severity=moderate&ghsa=GHSA-v65g-f3cj-fjp4&cve=CVE-2022-1930&id=PYSEC-2026-806&source=osv
@@ -16493,11 +16499,21 @@ pkg:pypi/eth-agent@1.0.1?severity=critical&id=MAL-2026-10195&source=osv
 pkg:pypi/eth-defi@0.28.0?severity=critical&id=MAL-2025-2958&source=osv
 pkg:pypi/eth-defi@0.28.1?severity=critical&id=MAL-2025-2958&source=osv
 pkg:pypi/eth-keccak@0.1?severity=critical&id=MAL-2024-5114&source=osv
+pkg:pypi/eth-keychain-utils@1.0.0?severity=critical&id=MAL-2026-22040&source=osv
+pkg:pypi/eth-keychain-utils@1.0.1?severity=critical&id=MAL-2026-22040&source=osv
+pkg:pypi/eth-keystore-utils@1.0.0?severity=critical&id=MAL-2026-22043&source=osv
+pkg:pypi/eth-keystore-utils@1.0.1?severity=critical&id=MAL-2026-22043&source=osv
 pkg:pypi/eth-manager@0.8.0?severity=critical&id=MAL-2024-5115&source=osv
 pkg:pypi/eth-manager@0.8.1?severity=critical&id=MAL-2024-5115&source=osv
 pkg:pypi/eth-security-auditor@0.1.0?severity=critical&id=MAL-2026-4261&source=osv
+pkg:pypi/eth-seed-utils@1.0.0?severity=critical&id=MAL-2026-22044&source=osv
+pkg:pypi/eth-seed-utils@1.0.1?severity=critical&id=MAL-2026-22044&source=osv
+pkg:pypi/eth-signer-utils@1.0.0?severity=critical&id=MAL-2026-22045&source=osv
+pkg:pypi/eth-signer-utils@1.0.1?severity=critical&id=MAL-2026-22045&source=osv
 pkg:pypi/eth-toolkit@1.0.0?severity=critical&id=MAL-2026-3378&source=osv
 pkg:pypi/eth-wallet-kit@1.0.0?severity=critical&id=MAL-2026-3389&source=osv
+pkg:pypi/eth-wallet-utils@1.0.0?severity=critical&id=MAL-2026-22046&source=osv
+pkg:pypi/eth-wallet-utils@1.0.1?severity=critical&id=MAL-2026-22046&source=osv
 pkg:pypi/eth-web3-utils@1.0.0?severity=critical&id=MAL-2026-3379&source=osv
 pkg:pypi/eth-web3@6.0.0b6?severity=critical&id=MAL-2025-921&source=osv
 pkg:pypi/eth-web3@6.0.0b7?severity=critical&id=MAL-2025-921&source=osv
@@ -26137,6 +26153,7 @@ pkg:pypi/ihatemoney@>=0 <4.1.5?severity=moderate&ghsa=GHSA-67j9-c52g-w2q9&cve=CV
 pkg:pypi/ihatemoney@>=0 <4.1.5?severity=unknown&ghsa=GHSA-67j9-c52g-w2q9&cve=CVE-2020-15120&id=PYSEC-2020-264&source=osv
 pkg:pypi/iiris-new2@1.0.0?severity=critical&id=MAL-2023-1369&source=osv
 pkg:pypi/iiris-new@2.0.16?severity=critical&id=MAL-2023-1368&source=osv
+pkg:pypi/il-hello-world@999.999.999?severity=critical&id=MAL-2026-22030&source=osv
 pkg:pypi/ilfkdygupbscneu@0.0.0?severity=critical&id=MAL-2024-5256&source=osv
 pkg:pypi/ilovemadpussy9@0.1.0?severity=critical&id=MAL-2025-41689&source=osv
 pkg:pypi/ilovenyxx@0.1.0?severity=critical&id=MAL-2025-48&source=osv
@@ -48519,6 +48536,7 @@ pkg:pypi/mlflow@>=0 <3.11.0rc0?severity=moderate&ghsa=GHSA-r5m9-wm49-959f&cve=CV
 pkg:pypi/mlflow@>=0 <3.11.0rc0?severity=moderate&ghsa=GHSA-r5m9-wm49-959f&cve=CVE-2026-3198&source=osv
 pkg:pypi/mlflow@>=0 <3.11.1?severity=moderate&ghsa=GHSA-fh64-r2vc-xvhr&cve=CVE-2026-33865&source=osv
 pkg:pypi/mlflow@>=0 <3.15.0?severity=critical&ghsa=GHSA-7gwp-5pfp-969j&cve=CVE-2026-64849&id=PYSEC-2026-3687&source=osv
+pkg:pypi/mlflow@>=0 <3.15.0?severity=high&ghsa=GHSA-gqch-g4w5-7qcw&cve=CVE-2026-69148&source=osv
 pkg:pypi/mlflow@>=0 <3.18.0?severity=high&ghsa=GHSA-wqmh-qccw-pqwf&cve=CVE-2026-53995&source=osv
 pkg:pypi/mlflow@>=0 <3.4.0rc0?severity=high&ghsa=GHSA-4x5p-f36r-mxxr&cve=CVE-2025-10279&id=PYSEC-2026-1639&source=osv
 pkg:pypi/mlflow@>=0 <3.4.0rc0?severity=high&ghsa=GHSA-4x5p-f36r-mxxr&cve=CVE-2025-10279&source=osv
@@ -61898,6 +61916,10 @@ pkg:pypi/py-encodestring@>=0?severity=critical&id=MAL-2023-5100&source=osv
 pkg:pypi/py-encodeultra@>=0?severity=critical&id=MAL-2023-5101&source=osv
 pkg:pypi/py-encodeurl@>=0?severity=critical&id=MAL-2023-5102&source=osv
 pkg:pypi/py-encodevirtualgui@>=0?severity=critical&id=MAL-2023-5103&source=osv
+pkg:pypi/py-eth-keystore@1.0.0?severity=critical&id=MAL-2026-22047&source=osv
+pkg:pypi/py-eth-keystore@1.0.1?severity=critical&id=MAL-2026-22047&source=osv
+pkg:pypi/py-eth-wallet@1.0.0?severity=critical&id=MAL-2026-22048&source=osv
+pkg:pypi/py-eth-wallet@1.0.1?severity=critical&id=MAL-2026-22048&source=osv
 pkg:pypi/py-evm@>=0 <0.2.0a33?severity=unknown&ghsa=GHSA-vqgp-4jgj-5j64&cve=CVE-2018-18920&id=PYSEC-2018-96&source=osv
 pkg:pypi/py-evm@>=0 <=0.2.0a33?severity=high&ghsa=GHSA-vqgp-4jgj-5j64&cve=CVE-2018-18920&source=osv
 pkg:pypi/py-gamecccpu@>=0?severity=critical&id=MAL-2023-5104&source=osv
@@ -62435,6 +62457,8 @@ pkg:pypi/py-solana-cli@1.2.4?severity=critical&id=MAL-2024-10110&source=osv
 pkg:pypi/py-solana-cli@1.2?severity=critical&id=MAL-2024-10110&source=osv
 pkg:pypi/py-solana-cli@1.3?severity=critical&id=MAL-2024-10110&source=osv
 pkg:pypi/py-solana-cli@1.4?severity=critical&id=MAL-2024-10110&source=osv
+pkg:pypi/py-solana-wallet@1.0.0?severity=critical&id=MAL-2026-22049&source=osv
+pkg:pypi/py-solana-wallet@1.0.1?severity=critical&id=MAL-2026-22049&source=osv
 pkg:pypi/py-solanautil@2.1.3?severity=critical&id=MAL-2025-4229&source=osv
 pkg:pypi/py-solanautil@2.1.4?severity=critical&id=MAL-2025-4229&source=osv
 pkg:pypi/py-solanautil@2.1.5?severity=critical&id=MAL-2025-4229&source=osv
@@ -75381,6 +75405,9 @@ pkg:pypi/seclab-research-depconf-test@1.1?severity=critical&id=MAL-2025-191863&s
 pkg:pypi/secmeasure@0.1.0?severity=critical&id=MAL-2025-47452&source=osv
 pkg:pypi/secmeasure@0.1.1?severity=critical&id=MAL-2025-47452&source=osv
 pkg:pypi/secmeasure@0.1.2?severity=critical&id=MAL-2025-47452&source=osv
+pkg:pypi/secretinspector@0.0.1?severity=critical&id=MAL-2026-22031&source=osv
+pkg:pypi/secretinspector@0.0.2?severity=critical&id=MAL-2026-22031&source=osv
+pkg:pypi/secretinspector@0.1.0?severity=critical&id=MAL-2026-22031&source=osv
 pkg:pypi/securedrop-workstation-dom0-config@99.9.9?severity=critical&id=MAL-2026-604&source=osv
 pkg:pypi/security-alerts-sdk@1.0.0?severity=critical&id=MAL-2026-6327&source=osv
 pkg:pypi/security-alerts-sdk@1.0.1?severity=critical&id=MAL-2026-6327&source=osv
@@ -81157,6 +81184,8 @@ pkg:pypi/solhint-plugin-hyperlane@0.1.0?severity=critical&id=MAL-2026-547&source
 pkg:pypi/solidity-build-guard@0.1.0?severity=critical&id=MAL-2026-4262&source=osv
 pkg:pypi/solidity-coverage@2.1.1?severity=critical&id=MAL-2025-6589&source=osv
 pkg:pypi/solidity-dev@1.3.0?severity=critical&id=MAL-2026-10194&source=osv
+pkg:pypi/solidity-test@0.1.0?severity=critical&id=MAL-2026-22032&source=osv
+pkg:pypi/solidity-test@0.1.1?severity=critical&id=MAL-2026-22032&source=osv
 pkg:pypi/solivoxtts@0.1.0?severity=critical&id=MAL-2026-18147&source=osv
 pkg:pypi/sollana@>=0?severity=critical&id=MAL-2023-2281&source=osv
 pkg:pypi/solna@>=0?severity=critical&id=MAL-2023-2282&source=osv
@@ -81817,6 +81846,12 @@ pkg:pypi/statssol@0.6.0?severity=critical&id=MAL-2026-745&source=osv
 pkg:pypi/statssol@0.7.0?severity=critical&id=MAL-2026-745&source=osv
 pkg:pypi/stdid-nyxprobe@0.0.1?severity=critical&id=MAL-2026-18406&source=osv
 pkg:pypi/stdid-nyxprobe@0.0.2?severity=critical&id=MAL-2026-18406&source=osv
+pkg:pypi/stealerdiscord@1.0?severity=critical&id=MAL-2026-22033&source=osv
+pkg:pypi/stealerdiscord@1.1?severity=critical&id=MAL-2026-22033&source=osv
+pkg:pypi/stealerdiscord@1.2?severity=critical&id=MAL-2026-22033&source=osv
+pkg:pypi/stealerdiscord@1.3?severity=critical&id=MAL-2026-22033&source=osv
+pkg:pypi/stealerdiscord@1.4?severity=critical&id=MAL-2026-22033&source=osv
+pkg:pypi/stealerdiscord@1.5?severity=critical&id=MAL-2026-22033&source=osv
 pkg:pypi/steelseriesgen-api@1.0?severity=critical&id=MAL-2024-6038&source=osv
 pkg:pypi/steembase@1.5.0?severity=critical&id=MAL-2025-41769&source=osv
 pkg:pypi/stigmem-node@>=0 <0.9.0a11?severity=moderate&ghsa=GHSA-5p3m-vhh6-9236&cve=CVE-2026-76239&source=osv
@@ -83221,6 +83256,9 @@ pkg:pypi/superset@>=0 <0.23?severity=critical&ghsa=GHSA-vxp9-wv2f-wqmw&cve=CVE-2
 pkg:pypi/superset@>=0 <=0.34.0?severity=moderate&ghsa=GHSA-pfwg-rxf4-97c3&cve=CVE-2021-28125&id=PYSEC-2026-3078&source=osv
 pkg:pypi/superset@>=0 <=0.34.0?severity=moderate&ghsa=GHSA-pfwg-rxf4-97c3&cve=CVE-2021-28125&source=osv
 pkg:pypi/supersuper@>=0?severity=critical&id=MAL-2023-6861&source=osv
+pkg:pypi/supertokens-python@>=0 <0.29.3?severity=critical&ghsa=GHSA-3vrp-2rj4-wvw6&cve=CVE-2026-146635&id=PYSEC-2026-4407&source=osv
+pkg:pypi/supertokens-python@>=0.30.0 <0.30.4?severity=critical&ghsa=GHSA-3vrp-2rj4-wvw6&cve=CVE-2026-146635&id=PYSEC-2026-4407&source=osv
+pkg:pypi/supertokens-python@>=0.31.0 <0.31.4?severity=critical&ghsa=GHSA-3vrp-2rj4-wvw6&cve=CVE-2026-146635&id=PYSEC-2026-4407&source=osv
 pkg:pypi/supertool@>=0?severity=critical&id=MAL-2023-6862&source=osv
 pkg:pypi/superultra@>=0?severity=critical&id=MAL-2023-6863&source=osv
 pkg:pypi/superurl@>=0?severity=critical&id=MAL-2023-6864&source=osv
@@ -126435,6 +126473,8 @@ pkg:pypi/tripleo-heat-templates@>=0 <7.0.6?severity=moderate&ghsa=GHSA-w8gx-hhcx
 pkg:pypi/tripleo-heat-templates@>=0 <8.0.3?severity=unknown&cve=CVE-2018-10898&id=PYSEC-2018-102&source=osv
 pkg:pypi/tristanelbg@0.1.4?severity=critical&id=MAL-2024-6168&source=osv
 pkg:pypi/tron-energy-sdk@1.0.0?severity=critical&id=MAL-2026-3391&source=osv
+pkg:pypi/tron-wallet-utils@1.0.0?severity=critical&id=MAL-2026-22050&source=osv
+pkg:pypi/tron-wallet-utils@1.0.1?severity=critical&id=MAL-2026-22050&source=osv
 pkg:pypi/tronapihelper@0.1.0?severity=critical&id=MAL-2025-191911&source=osv
 pkg:pypi/tronapinet@0.0.1?severity=critical&id=MAL-2025-6605&source=osv
 pkg:pypi/tronapipy@0.0.1?severity=critical&id=MAL-2025-6606&source=osv
@@ -133004,6 +133044,8 @@ pkg:pypi/wallet-tracking@>=1.0.3?severity=critical&id=MAL-2026-18443&source=osv
 pkg:pypi/wallet-utils-pro@1.0.0?severity=critical&id=MAL-2026-3383&source=osv
 pkg:pypi/wallet-utils-pro@1.0.1?severity=critical&id=MAL-2026-3383&source=osv
 pkg:pypi/wallet-utils@0.1.0?severity=critical&id=MAL-2025-6615&source=osv
+pkg:pypi/walletconnect-utils@1.0.0?severity=critical&id=MAL-2026-22051&source=osv
+pkg:pypi/walletconnect-utils@1.0.1?severity=critical&id=MAL-2026-22051&source=osv
 pkg:pypi/walletdecoders@1.5.1?severity=critical&id=MAL-2024-10190&source=osv
 pkg:pypi/walletdecoders@1.5?severity=critical&id=MAL-2024-10190&source=osv
 pkg:pypi/walletdecoderss@1.5.2?severity=critical&id=MAL-2024-10191&source=osv
@@ -133312,6 +133354,8 @@ pkg:pypi/web3-validator@1.1.0?severity=critical&id=MAL-2025-3479&source=osv
 pkg:pypi/web3-validator@1.2.0?severity=critical&id=MAL-2025-3479&source=osv
 pkg:pypi/web3-validators@2.0.0?severity=critical&id=MAL-2025-4268&source=osv
 pkg:pypi/web3-validators@2.1.0?severity=critical&id=MAL-2025-4268&source=osv
+pkg:pypi/web3-wallet-utils@1.0.0?severity=critical&id=MAL-2026-22052&source=osv
+pkg:pypi/web3-wallet-utils@1.0.1?severity=critical&id=MAL-2026-22052&source=osv
 pkg:pypi/web3@>=6.0.0b3 <7.15.0?severity=high&ghsa=GHSA-5hr4-253g-cpx2&cve=CVE-2026-111171&id=PYSEC-2026-3414&source=osv
 pkg:pypi/web3@>=6.0.0b3 <7.15.0?severity=moderate&ghsa=GHSA-5hr4-253g-cpx2&cve=CVE-2026-111171&source=osv
 pkg:pypi/web3@>=8.0.0b1 <8.0.0b2?severity=high&ghsa=GHSA-5hr4-253g-cpx2&cve=CVE-2026-111171&id=PYSEC-2026-3414&source=osv
@@ -134316,6 +134360,7 @@ pkg:pypi/wger@>=0 <=2.5?severity=moderate&ghsa=GHSA-v25j-wqcw-fvhj&cve=CVE-2026-
 pkg:pypi/wger@>=0?severity=high&ghsa=GHSA-wrw3-qmqw-4x9w&cve=CVE-2023-38759&id=PYSEC-2023-144&source=osv
 pkg:pypi/wger@>=0?severity=moderate&ghsa=GHSA-8m9p-3926-gffr&cve=CVE-2023-38758&id=PYSEC-2023-143&source=osv
 pkg:pypi/whalebone7-poc@0.0.4?severity=critical&id=MAL-2025-3018&source=osv
+pkg:pypi/whatalovelyday@1.0.5?severity=critical&id=MAL-2026-22034&source=osv
 pkg:pypi/whatsapp-chat-exporter@>=0 <0.9.5?severity=moderate&ghsa=GHSA-8c6x-g4fw-8rf4&source=osv
 pkg:pypi/whatsfly-labfox@0.2.0?severity=critical&id=MAL-2026-4776&source=osv
 pkg:pypi/whatsfly-labfox@0.2.1?severity=critical&id=MAL-2026-4776&source=osv
