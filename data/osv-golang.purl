@@ -1,4 +1,4 @@
-# generated: 2026-12-18T17:21:14Z
+# generated: 2026-12-19T03:46:52Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=osv
@@ -5580,6 +5580,7 @@ pkg:golang/github.com/getkin/kin-openapi@>=0.144.0 <0.147.0?severity=unknown&ghs
 pkg:golang/github.com/getkin/kin-openapi@>=0.144.0 <0.148.0?severity=unknown&ghsa=GHSA-rj39-cv6w-8wv7&cve=CVE-2026-100352&id=GO-2026-6795&source=osv
 pkg:golang/github.com/getkin/kin-openapi@>=0.145.0 <0.146.0?severity=moderate&ghsa=GHSA-h4r5-mxv5-8mjc&cve=CVE-2026-100350&source=osv
 pkg:golang/github.com/getkin/kin-openapi@>=0.145.0 <0.146.0?severity=unknown&ghsa=GHSA-h4r5-mxv5-8mjc&cve=CVE-2026-100350&id=GO-2026-6787&source=osv
+pkg:golang/github.com/getplumber/plumber@>=0 <0.3.87?severity=high&ghsa=GHSA-w2xj-4v44-6rqr&source=osv
 pkg:golang/github.com/gin-contrib/cors@>=0 <1.6.0?severity=critical&ghsa=GHSA-869c-j7wc-8jqv&cve=CVE-2019-25211&source=osv
 pkg:golang/github.com/gin-contrib/cors@>=0 <1.6.0?severity=unknown&ghsa=GHSA-869c-j7wc-8jqv&cve=CVE-2019-25211&id=GO-2024-2955&source=osv
 pkg:golang/github.com/gin-gonic/gin@>=0 <1.6.0?severity=critical&ghsa=GHSA-869c-j7wc-8jqv&cve=CVE-2019-25211&source=osv
@@ -11622,6 +11623,7 @@ pkg:golang/github.com/ollama/ollama@>=0 <=0.3.14?severity=high&ghsa=GHSA-v464-r2
 pkg:golang/github.com/ollama/ollama@>=0 <=0.3.3?severity=high&ghsa=GHSA-2xf2-gjm6-g2c6&cve=CVE-2024-8063&source=osv
 pkg:golang/github.com/ollama/ollama@>=0 <=0.5.11?severity=high&ghsa=GHSA-wrh5-cmwx-q2qr&cve=CVE-2025-1975&source=osv
 pkg:golang/github.com/ollama/ollama@>=0 <=0.9.6?severity=moderate&ghsa=GHSA-x9hg-5q6g-q3jr&cve=CVE-2025-51471&source=osv
+pkg:golang/github.com/ollama/ollama@>=0.18.0 <=0.18.1?severity=moderate&ghsa=GHSA-r4wp-gg33-whwg&cve=CVE-2026-5530&source=osv
 pkg:golang/github.com/ollama/ollama@>=0?severity=unknown&ghsa=GHSA-2xf2-gjm6-g2c6&cve=CVE-2024-8063&id=GO-2025-3689&source=osv
 pkg:golang/github.com/ollama/ollama@>=0?severity=unknown&ghsa=GHSA-89qx-m49c-8crf&cve=CVE-2024-12055&id=GO-2025-3558&source=osv
 pkg:golang/github.com/ollama/ollama@>=0?severity=unknown&ghsa=GHSA-9gcr-28rp-cc24&cve=CVE-2025-0317&id=GO-2025-3559&source=osv
