@@ -1,4 +1,4 @@
-# generated: 2026-12-20T16:46:51Z
+# generated: 2026-12-21T03:52:34Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -1782,6 +1782,7 @@ pkg:cargo/inventory@>=0.0.0-0 <0.2.0?severity=unknown&ghsa=GHSA-36xm-35qq-795w&i
 pkg:cargo/inventory@>=0.0.0-0 <0.2.0?severity=unknown&ghsa=GHSA-ghc8-5cgm-5rpf&id=RUSTSEC-2023-0057&source=osv
 pkg:cargo/ismp-grandpa@>=0 <15.0.1?severity=critical&ghsa=GHSA-wwx5-gpgr-vxr7&cve=CVE-2025-24800&source=osv
 pkg:cargo/issuer-node@1.1.0?severity=critical&id=MAL-2026-22106&source=osv
+pkg:cargo/issuer-node@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0695&source=osv
 pkg:cargo/jfrog_quotes@>=0.0.0-0?severity=unknown&id=RUSTSEC-2025-0158&source=osv
 pkg:cargo/jj-cli@>=0 <0.28.1?severity=moderate&ghsa=GHSA-794x-2rpg-rfgr&source=osv
 pkg:cargo/jj-lib@>=0 <0.23.0?severity=critical&ghsa=GHSA-88h5-6w7m-5w56&cve=CVE-2024-51990&source=osv
@@ -2268,10 +2269,12 @@ pkg:cargo/ntru@>=0.0.0-0?severity=unknown&ghsa=GHSA-fq33-vmhv-48xh&id=RUSTSEC-20
 pkg:cargo/ntru@>=0.4.3 <=0.5.6?severity=moderate&ghsa=GHSA-fq33-vmhv-48xh&source=osv
 pkg:cargo/num-bigint@>=0.4.1 <0.4.3?severity=moderate&ghsa=GHSA-v935-pqmr-g8v9&source=osv
 pkg:cargo/numkeys-cli@1.1.0?severity=critical&id=MAL-2026-22107&source=osv
+pkg:cargo/numkeys-cli@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0697&source=osv
 pkg:cargo/numkeys-client@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0686&source=osv
 pkg:cargo/numkeys-core@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0690&source=osv
 pkg:cargo/numkeys-crypto@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0687&source=osv
 pkg:cargo/numkeys-node@1.1.0?severity=critical&id=MAL-2026-22108&source=osv
+pkg:cargo/numkeys-node@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0696&source=osv
 pkg:cargo/numkeys-types@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0688&source=osv
 pkg:cargo/numkeys@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0689&source=osv
 pkg:cargo/obfstr@>=0 <0.4.4?severity=low&ghsa=GHSA-v2p5-q653-9j99&cve=CVE-2024-58253&source=osv
@@ -3360,6 +3363,7 @@ pkg:cargo/tendermint-light-client-js@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqq
 pkg:cargo/tendermint-light-client-verifier@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqqc-c5gw-c5r5&cve=CVE-2022-23507&source=osv
 pkg:cargo/tendermint-light-client-verifier@>=0 <0.40.3?severity=high&ghsa=GHSA-6jrf-4jv4-r9mw&source=osv
 pkg:cargo/tendermint-light-client@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqqc-c5gw-c5r5&cve=CVE-2022-23507&source=osv
+pkg:cargo/tessera-tool@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0698&source=osv
 pkg:cargo/theshit@>=0 <0.1.1?severity=high&ghsa=GHSA-95qg-89c2-w5hj&cve=CVE-2025-69257&source=osv
 pkg:cargo/theshit@>=0 <0.2.0?severity=high&ghsa=GHSA-2j3p-gqw5-g59j&cve=CVE-2026-21882&source=osv
 pkg:cargo/theshit@>=0.0.0-0 <0.1.1?severity=high&ghsa=GHSA-95qg-89c2-w5hj&cve=CVE-2025-69257&id=RUSTSEC-2025-0139&source=osv
