@@ -1,4 +1,4 @@
-# generated: 2026-12-21T03:52:34Z
+# generated: 2026-12-21T20:45:34Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:runtime/node@>=0 <10.21.0?severity=high&cve=CVE-2020-8174&id=BIT-node-2020-8174&source=osv
@@ -68,6 +68,20 @@ pkg:runtime/node@>=0 <22.23.5?severity=medium&cve=CVE-2026-123867&id=BIT-node-20
 pkg:runtime/node@>=0 <22.23.5?severity=medium&cve=CVE-2026-123871&id=BIT-node-2026-123871&source=osv
 pkg:runtime/node@>=0 <22.23.5?severity=medium&cve=CVE-2026-123875&id=BIT-node-2026-123875&source=osv
 pkg:runtime/node@>=0 <22.23.5?severity=medium&cve=CVE-2026-123877&id=BIT-node-2026-123877&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=high&cve=CVE-2026-143941&id=BIT-node-2026-143941&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=high&cve=CVE-2026-143942&id=BIT-node-2026-143942&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=high&cve=CVE-2026-143943&id=BIT-node-2026-143943&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=high&cve=CVE-2026-143948&id=BIT-node-2026-143948&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=low&cve=CVE-2026-123873&id=BIT-node-2026-123873&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-143884&id=BIT-node-2026-143884&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-143937&id=BIT-node-2026-143937&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-143938&id=BIT-node-2026-143938&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-143940&id=BIT-node-2026-143940&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-143947&id=BIT-node-2026-143947&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-144275&id=BIT-node-2026-144275&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-144276&id=BIT-node-2026-144276&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-144277&id=BIT-node-2026-144277&source=osv
+pkg:runtime/node@>=0 <22.24.0?severity=medium&cve=CVE-2026-144283&id=BIT-node-2026-144283&source=osv
 pkg:runtime/node@>=0 <=0.12.18?severity=unknown&cve=CVE-2025-23087&id=BIT-node-2025-23087&source=osv
 pkg:runtime/node@>=1.0.0 <=1.8.4?severity=unknown&cve=CVE-2025-23087&id=BIT-node-2025-23087&source=osv
 pkg:runtime/node@>=1.77.2 <18.19.0?severity=critical&cve=CVE-2024-3566&id=BIT-node-2024-3566&source=osv
@@ -397,6 +411,20 @@ pkg:runtime/node@>=23.0.0 <24.22.3?severity=medium&cve=CVE-2026-123867&id=BIT-no
 pkg:runtime/node@>=23.0.0 <24.22.3?severity=medium&cve=CVE-2026-123871&id=BIT-node-2026-123871&source=osv
 pkg:runtime/node@>=23.0.0 <24.22.3?severity=medium&cve=CVE-2026-123875&id=BIT-node-2026-123875&source=osv
 pkg:runtime/node@>=23.0.0 <24.22.3?severity=medium&cve=CVE-2026-123877&id=BIT-node-2026-123877&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=high&cve=CVE-2026-143941&id=BIT-node-2026-143941&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=high&cve=CVE-2026-143942&id=BIT-node-2026-143942&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=high&cve=CVE-2026-143943&id=BIT-node-2026-143943&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=high&cve=CVE-2026-143948&id=BIT-node-2026-143948&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=low&cve=CVE-2026-123873&id=BIT-node-2026-123873&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-143884&id=BIT-node-2026-143884&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-143937&id=BIT-node-2026-143937&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-143938&id=BIT-node-2026-143938&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-143940&id=BIT-node-2026-143940&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-143947&id=BIT-node-2026-143947&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-144275&id=BIT-node-2026-144275&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-144276&id=BIT-node-2026-144276&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-144277&id=BIT-node-2026-144277&source=osv
+pkg:runtime/node@>=23.0.0 <24.24.0?severity=medium&cve=CVE-2026-144283&id=BIT-node-2026-144283&source=osv
 pkg:runtime/node@>=24.0.0 <24.12.0?severity=high&cve=CVE-2025-59464&id=BIT-node-2025-59464&source=osv
 pkg:runtime/node@>=24.0.0 <24.14.1?severity=medium&cve=CVE-2026-21712&id=BIT-node-2026-21712&source=osv
 pkg:runtime/node@>=24.0.0 <24.22.3?severity=high&cve=CVE-2026-123863&id=BIT-node-2026-123863&source=osv
@@ -404,6 +432,8 @@ pkg:runtime/node@>=24.0.0 <24.22.3?severity=high&cve=CVE-2026-123874&id=BIT-node
 pkg:runtime/node@>=24.0.0 <24.22.3?severity=high&cve=CVE-2026-126051&id=BIT-node-2026-126051&source=osv
 pkg:runtime/node@>=24.0.0 <24.22.3?severity=medium&cve=CVE-2026-123828&id=BIT-node-2026-123828&source=osv
 pkg:runtime/node@>=24.0.0 <24.22.3?severity=medium&cve=CVE-2026-123868&id=BIT-node-2026-123868&source=osv
+pkg:runtime/node@>=24.0.0 <24.24.0?severity=medium&cve=CVE-2026-143936&id=BIT-node-2026-143936&source=osv
+pkg:runtime/node@>=24.0.0 <24.24.0?severity=medium&cve=CVE-2026-143949&id=BIT-node-2026-143949&source=osv
 pkg:runtime/node@>=24.0.0 <24.4.1?severity=high&cve=CVE-2025-27209&id=BIT-node-2025-27209&source=osv
 pkg:runtime/node@>=24.0.0 <24.4.1?severity=high&cve=CVE-2025-27210&id=BIT-node-2025-27210&source=osv
 pkg:runtime/node@>=24.16.0 <24.17.0?severity=critical&cve=CVE-2026-48930&id=BIT-node-2026-48930&source=osv
@@ -453,6 +483,22 @@ pkg:runtime/node@>=25.0.0 <26.13.1?severity=medium&cve=CVE-2026-123868&id=BIT-no
 pkg:runtime/node@>=25.0.0 <26.13.1?severity=medium&cve=CVE-2026-123871&id=BIT-node-2026-123871&source=osv
 pkg:runtime/node@>=25.0.0 <26.13.1?severity=medium&cve=CVE-2026-123875&id=BIT-node-2026-123875&source=osv
 pkg:runtime/node@>=25.0.0 <26.13.1?severity=medium&cve=CVE-2026-123877&id=BIT-node-2026-123877&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=high&cve=CVE-2026-143941&id=BIT-node-2026-143941&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=high&cve=CVE-2026-143942&id=BIT-node-2026-143942&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=high&cve=CVE-2026-143943&id=BIT-node-2026-143943&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=high&cve=CVE-2026-143948&id=BIT-node-2026-143948&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=low&cve=CVE-2026-123873&id=BIT-node-2026-123873&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143884&id=BIT-node-2026-143884&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143936&id=BIT-node-2026-143936&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143937&id=BIT-node-2026-143937&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143938&id=BIT-node-2026-143938&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143940&id=BIT-node-2026-143940&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143947&id=BIT-node-2026-143947&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-143949&id=BIT-node-2026-143949&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-144275&id=BIT-node-2026-144275&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-144276&id=BIT-node-2026-144276&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-144277&id=BIT-node-2026-144277&source=osv
+pkg:runtime/node@>=25.0.0 <26.15.0?severity=medium&cve=CVE-2026-144283&id=BIT-node-2026-144283&source=osv
 pkg:runtime/node@>=25.0.0 <26.3.1?severity=high&cve=CVE-2026-48617&id=BIT-node-2026-48617&source=osv
 pkg:runtime/node@>=25.0.0 <26.3.1?severity=low&cve=CVE-2026-48931&id=BIT-node-2026-48931&source=osv
 pkg:runtime/node@>=25.0.0 <26.3.1?severity=low&cve=CVE-2026-48932&id=BIT-node-2026-48932&source=osv
@@ -467,6 +513,7 @@ pkg:runtime/node@>=25.0.0 <26.5.1?severity=medium&cve=CVE-2026-58041&id=BIT-node
 pkg:runtime/node@>=25.0.0 <26.5.1?severity=medium&cve=CVE-2026-58042&id=BIT-node-2026-58042&source=osv
 pkg:runtime/node@>=25.0.0 <26.5.1?severity=medium&cve=CVE-2026-58045&id=BIT-node-2026-58045&source=osv
 pkg:runtime/node@>=26.0.0 <26.12.1?severity=critical&ghsa=GHSA-9v8h-qqgm-4m35&cve=CVE-2026-111497&id=BIT-node-2026-111497&source=osv
+pkg:runtime/node@>=26.0.0 <26.15.0?severity=medium&cve=CVE-2026-143946&id=BIT-node-2026-143946&source=osv
 pkg:runtime/node@>=26.3.0 <26.3.1?severity=critical&cve=CVE-2026-48930&id=BIT-node-2026-48930&source=osv
 pkg:runtime/node@>=26.3.0 <26.3.1?severity=high&cve=CVE-2026-48615&id=BIT-node-2026-48615&source=osv
 pkg:runtime/node@>=26.3.0 <26.3.1?severity=high&cve=CVE-2026-48618&id=BIT-node-2026-48618&source=osv

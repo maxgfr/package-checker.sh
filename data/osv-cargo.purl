@@ -1,4 +1,4 @@
-# generated: 2026-12-21T03:52:34Z
+# generated: 2026-12-21T20:45:34Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -1531,7 +1531,7 @@ pkg:cargo/gix@>=0 <0.83.0?severity=high&ghsa=GHSA-fr8x-3vfx-f45h&cve=CVE-2026-82
 pkg:cargo/gix@>=0 <0.83.0?severity=high&ghsa=GHSA-p3hw-mv63-rf9w&cve=CVE-2026-82253&source=osv
 pkg:cargo/gix@>=0 <0.83.0?severity=high&ghsa=GHSA-pg4w-g64p-qwhj&cve=CVE-2026-82252&source=osv
 pkg:cargo/gix@>=0.31.0 <0.83.0?severity=high&ghsa=GHSA-f26g-jm89-4g65&cve=CVE-2026-40034&source=osv
-pkg:cargo/gix@>=0.88.0 <0.90.0?severity=high&ghsa=GHSA-q54r-jf2p-rfr2&source=osv
+pkg:cargo/gix@>=0.63.0 <0.90.0?severity=high&ghsa=GHSA-q54r-jf2p-rfr2&source=osv
 pkg:cargo/glib@>=0.15.0 <0.20.0?severity=moderate&ghsa=GHSA-wrw7-89jp-8q8g&source=osv
 pkg:cargo/glib@>=0.15.0 <0.20.0?severity=unknown&ghsa=GHSA-wrw7-89jp-8q8g&id=RUSTSEC-2024-0429&source=osv
 pkg:cargo/glsl-layout@>=0 <0.4.0?severity=high&ghsa=GHSA-cx4j-fxr7-jxg8&cve=CVE-2021-25902&source=osv
@@ -2063,6 +2063,10 @@ pkg:cargo/matrix-sdk-crypto@>=0 <0.6.0?severity=moderate&ghsa=GHSA-vp68-2wrm-69q
 pkg:cargo/matrix-sdk-crypto@>=0 <0.7.2?severity=moderate&ghsa=GHSA-4qg4-cvh2-crgg&cve=CVE-2024-40648&source=osv
 pkg:cargo/matrix-sdk-crypto@>=0 <0.8.0?severity=moderate&ghsa=GHSA-r5vf-wf4h-82gg&cve=CVE-2024-52813&source=osv
 pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.19.0?severity=unknown&ghsa=GHSA-45pr-7vv7-f64m&id=RUSTSEC-2026-0318&source=osv
+pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.20.1?severity=unknown&ghsa=GHSA-45gv-27rj-p9hg&id=RUSTSEC-2026-0700&source=osv
+pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.20.1?severity=unknown&ghsa=GHSA-847h-2gmw-xp5h&id=RUSTSEC-2026-0701&source=osv
+pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.20.1?severity=unknown&ghsa=GHSA-88h7-52fr-r3r8&id=RUSTSEC-2026-0699&source=osv
+pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.20.1?severity=unknown&ghsa=GHSA-f7mj-mq4w-h54w&id=RUSTSEC-2026-0702&source=osv
 pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.6.0?severity=high&ghsa=GHSA-vp68-2wrm-69qm&cve=CVE-2022-39252&id=RUSTSEC-2022-0085&source=osv
 pkg:cargo/matrix-sdk-crypto@>=0.0.0-0 <0.7.2?severity=unknown&ghsa=GHSA-4qg4-cvh2-crgg&cve=CVE-2024-40648&id=RUSTSEC-2024-0356&source=osv
 pkg:cargo/matrix-sdk-crypto@>=0.12.0 <0.16.1?severity=moderate&ghsa=GHSA-wfq4-36m3-9g42&cve=CVE-2026-45056&source=osv
@@ -2074,7 +2078,9 @@ pkg:cargo/matrix-sdk-sqlite@>=0.11.0 <0.13.0?severity=moderate&ghsa=GHSA-275g-g8
 pkg:cargo/matrix-sdk-sqlite@>=0.11.0 <0.13.0?severity=unknown&ghsa=GHSA-275g-g844-73jh&cve=CVE-2025-53549&id=RUSTSEC-2025-0043&source=osv
 pkg:cargo/matrix-sdk-ui@>=0 <0.16.1?severity=moderate&ghsa=GHSA-h97m-27fx-42rx&cve=CVE-2026-45057&source=osv
 pkg:cargo/matrix-sdk-ui@>=0.0.0-0 <0.16.1?severity=moderate&ghsa=GHSA-h97m-27fx-42rx&cve=CVE-2026-45057&id=RUSTSEC-2026-0158&source=osv
+pkg:cargo/matrix-sdk@>=0.0.0-0 <0.20.1?severity=unknown&ghsa=GHSA-pmx6-3xfv-mh87&id=RUSTSEC-2026-0704&source=osv
 pkg:cargo/matrix-sdk@>=0.11.0 <0.13.0?severity=moderate&ghsa=GHSA-275g-g844-73jh&cve=CVE-2025-53549&source=osv
+pkg:cargo/matrix-sdk@>=0.12.0 <0.20.1?severity=unknown&ghsa=GHSA-5wm5-prvm-whmh&id=RUSTSEC-2026-0703&source=osv
 pkg:cargo/matrix-sdk@>=0.6.0 <0.6.2?severity=moderate&ghsa=GHSA-fc4h-xcf3-qj5f&source=osv
 pkg:cargo/matrix-sdk@>=0.6.0 <0.6.2?severity=unknown&ghsa=GHSA-fc4h-xcf3-qj5f&id=RUSTSEC-2022-0062&source=osv
 pkg:cargo/max7301@>=0 <0.2.0?severity=moderate&ghsa=GHSA-rmff-f8w9-c9rm&cve=CVE-2020-36472&source=osv
@@ -3363,6 +3369,7 @@ pkg:cargo/tendermint-light-client-js@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqq
 pkg:cargo/tendermint-light-client-verifier@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqqc-c5gw-c5r5&cve=CVE-2022-23507&source=osv
 pkg:cargo/tendermint-light-client-verifier@>=0 <0.40.3?severity=high&ghsa=GHSA-6jrf-4jv4-r9mw&source=osv
 pkg:cargo/tendermint-light-client@>=0 <0.28.0?severity=moderate&ghsa=GHSA-xqqc-c5gw-c5r5&cve=CVE-2022-23507&source=osv
+pkg:cargo/tessera-tool@0.1.0?severity=critical&id=MAL-2026-22197&source=osv
 pkg:cargo/tessera-tool@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0698&source=osv
 pkg:cargo/theshit@>=0 <0.1.1?severity=high&ghsa=GHSA-95qg-89c2-w5hj&cve=CVE-2025-69257&source=osv
 pkg:cargo/theshit@>=0 <0.2.0?severity=high&ghsa=GHSA-2j3p-gqw5-g59j&cve=CVE-2026-21882&source=osv
