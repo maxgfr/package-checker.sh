@@ -1,3 +1,9 @@
+## [1.18.25](https://github.com/maxgfr/package-checker.sh/compare/v1.18.24...v1.18.25) (2026-12-22)
+
+### Bug Fixes
+
+* read Yarn 6 lockfiles and never report an unrecognized lockfile as clean ([1e8f1ff](https://github.com/maxgfr/package-checker.sh/commit/1e8f1ff760ad3ef8faecbb1069f3a7acea4f1d7b))
+
 ## [1.18.24](https://github.com/maxgfr/package-checker.sh/compare/v1.18.23...v1.18.24) (2026-12-22)
 
 ### Bug Fixes
