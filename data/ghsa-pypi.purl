@@ -1,4 +1,4 @@
-# generated: 2026-12-22T05:27:53Z
+# generated: 2026-12-22T18:43:10Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:pypi/abstractintegratedmodule@>=0.1.0 <0.8.2?severity=moderate&ghsa=GHSA-fph3-ppxq-vg3g&cve=CVE-2026-97383&source=ghsa
@@ -674,7 +674,7 @@ pkg:pypi/aries-cloudagent@>=0.7.0 <0.10.5?severity=critical&ghsa=GHSA-97x9-59rv-
 pkg:pypi/arize-phoenix@>=13.0.0 <15.7.0?severity=critical&ghsa=GHSA-gfv3-m769-5xm3&cve=CVE-2026-53998&source=ghsa
 pkg:pypi/arrayfire@>=0 <3.6.0?severity=critical&ghsa=GHSA-69fv-gw6g-8ccg&cve=CVE-2018-20998&source=ghsa
 pkg:pypi/askbot@>=0 <0.12.3?severity=moderate&ghsa=GHSA-r2jv-fwfr-4j8c&cve=CVE-2026-1213&source=ghsa
-pkg:pypi/assemblyline-service-client@>=0 <4.6.0.stable11?severity=moderate&ghsa=GHSA-75jv-vfxf-3865&cve=CVE-2025-55013&source=ghsa
+pkg:pypi/assemblyline-service-client@>=0 <4.6.0.11?severity=moderate&ghsa=GHSA-75jv-vfxf-3865&cve=CVE-2025-55013&source=ghsa
 pkg:pypi/assemblyline-service-client@>=4.6.1.dev0 <4.6.1.dev138?severity=moderate&ghsa=GHSA-75jv-vfxf-3865&cve=CVE-2025-55013&source=ghsa
 pkg:pypi/asterix-decoder@>=0 <0.7.2?severity=high&ghsa=GHSA-6mmf-v5q7-vw2w&cve=CVE-2021-44144&source=ghsa
 pkg:pypi/asteval@>=0 <1.0.6?severity=high&ghsa=GHSA-3wwr-3g9f-9gc7&cve=CVE-2025-24359&source=ghsa
@@ -1327,8 +1327,8 @@ pkg:pypi/deluge@>=0 <2.1.0?severity=moderate&ghsa=GHSA-5c8p-qhch-qhx6&cve=CVE-20
 pkg:pypi/designate@2015.1.0b2?severity=high&ghsa=GHSA-m6h2-634h-jcpj&cve=CVE-2015-5695&source=ghsa
 pkg:pypi/designate@2015.1.0b2?severity=moderate&ghsa=GHSA-c33m-22cr-j9x4&cve=CVE-2015-5694&source=ghsa
 pkg:pypi/devpi-server@>=0 <6.20.2?severity=moderate&ghsa=GHSA-m5pq-69xg-vcq3&cve=CVE-2026-54723&source=ghsa
+pkg:pypi/dfir-unfurl@>=0 <20260405?severity=critical&ghsa=GHSA-vg9h-jx4v-cwx2&source=ghsa
 pkg:pypi/dfir-unfurl@>=0 <20260405?severity=high&ghsa=GHSA-h5qv-qjv4-pc5m&cve=CVE-2026-40036&source=ghsa
-pkg:pypi/dfir-unfurl@>=0 <=20250810?severity=critical&ghsa=GHSA-vg9h-jx4v-cwx2&source=ghsa
 pkg:pypi/dgl@>=0 <=2.4.0?severity=high&ghsa=GHSA-3x5x-fw77-g54c&source=ghsa
 pkg:pypi/diffoscope@>=0 <256?severity=moderate&ghsa=GHSA-33w6-hvmq-gh4x&cve=CVE-2024-25711&source=ghsa
 pkg:pypi/diffoscope@>=0 <76?severity=critical&ghsa=GHSA-8p5c-f328-9fvv&cve=CVE-2017-0359&source=ghsa
@@ -6923,7 +6923,7 @@ pkg:pypi/scrapy@>=0 <2.11.2?severity=moderate&ghsa=GHSA-4qqq-9vqf-3h3f&cve=CVE-2
 pkg:pypi/scrapy@>=0 <2.11.2?severity=moderate&ghsa=GHSA-jm3v-qxmh-hxwv&source=ghsa
 pkg:pypi/scrapy@>=0 <2.13.4?severity=high&ghsa=GHSA-2qfp-q593-8484&cve=CVE-2025-6176&source=ghsa
 pkg:pypi/scrapy@>=0 <2.17?severity=high&ghsa=GHSA-76g3-c3x4-crvx&cve=CVE-2026-84366&source=ghsa
-pkg:pypi/scrapy@>=0.7 <=2.15.2?severity=high&ghsa=GHSA-h7wm-ph43-c39p&cve=CVE-2017-14158&source=ghsa
+pkg:pypi/scrapy@>=0.7 <2.20.0?severity=high&ghsa=GHSA-h7wm-ph43-c39p&cve=CVE-2017-14158&source=ghsa
 pkg:pypi/scrapy@>=1.4.0 <2.14.2?severity=high&ghsa=GHSA-cwxj-rr6w-m6w7&cve=CVE-2026-105782&source=ghsa
 pkg:pypi/scrapy@>=2 <2.11.1?severity=high&ghsa=GHSA-cc65-xxvf-f7r9&cve=CVE-2024-1892&source=ghsa
 pkg:pypi/scrapy@>=2 <2.11.1?severity=high&ghsa=GHSA-cw9j-q3vf-hrrv&cve=CVE-2024-3574&source=ghsa
@@ -7093,6 +7093,7 @@ pkg:pypi/sqlparse@>=0 <0.6.0?severity=high&ghsa=GHSA-prg7-hcfm-mfcr&cve=CVE-2026
 pkg:pypi/sqlparse@>=0 <0.6.0?severity=high&ghsa=GHSA-pwgv-4x5q-6m9f&cve=CVE-2026-54284&source=ghsa
 pkg:pypi/sqlparse@>=0 <0.6.0?severity=moderate&ghsa=GHSA-3496-9g83-7v6x&cve=CVE-2026-59894&source=ghsa
 pkg:pypi/sqlparse@>=0 <0.6.0?severity=moderate&ghsa=GHSA-cfqr-cjx5-5jcm&cve=CVE-2026-84305&source=ghsa
+pkg:pypi/sqlparse@>=0 <0.6.1?severity=moderate&ghsa=GHSA-xmww-55xg-h3vc&cve=CVE-2026-112307&source=ghsa
 pkg:pypi/sqlparse@>=0.1.15 <0.4.4?severity=moderate&ghsa=GHSA-rrm6-wvj7-cwh2&cve=CVE-2023-30608&source=ghsa
 pkg:pypi/sqlparse@>=0.4.0 <0.4.2?severity=high&ghsa=GHSA-p5w8-wqhj-9hhf&cve=CVE-2021-32839&source=ghsa
 pkg:pypi/srp@>=0 <1.0.17?severity=high&ghsa=GHSA-xmc3-9m9j-w9x4&cve=CVE-2021-4286&source=ghsa
@@ -7166,6 +7167,7 @@ pkg:pypi/suricata-update@>=0 <1.0.0b1?severity=high&ghsa=GHSA-7c4h-w765-6pwg&cve
 pkg:pypi/sushy-tools@>=0 <0.21.1?severity=moderate&ghsa=GHSA-5pj3-6fqm-8m7m&cve=CVE-2022-44020&source=ghsa
 pkg:pypi/svglib@>=0 <0.9.4?severity=critical&ghsa=GHSA-3vcg-8p79-jpcv&cve=CVE-2020-10799&source=ghsa
 pkg:pypi/svglib@>=0 <2.3.1?severity=high&ghsa=GHSA-555j-qj3j-c8jv&cve=CVE-2026-132275&source=ghsa
+pkg:pypi/svglib@>=0 <2.5.0?severity=high&ghsa=GHSA-cmj4-5g24-pp37&cve=CVE-2026-137952&source=ghsa
 pkg:pypi/swauth@>=0 <1.3.0?severity=critical&ghsa=GHSA-qhq8-xwqv-pvv9&cve=CVE-2017-16613&source=ghsa
 pkg:pypi/swift@>=0 <1.7.0?severity=critical&ghsa=GHSA-v7mh-3jgf-r26c&cve=CVE-2012-4406&source=ghsa
 pkg:pypi/swift@>=0 <1.9.0?severity=high&ghsa=GHSA-9xgv-6v35-mmcj&cve=CVE-2013-2161&source=ghsa

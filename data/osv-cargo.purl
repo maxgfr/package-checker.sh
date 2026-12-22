@@ -1,4 +1,4 @@
-# generated: 2026-12-22T05:27:53Z
+# generated: 2026-12-22T18:43:10Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -927,6 +927,7 @@ pkg:cargo/cbox@>=0 <=0.3.0?severity=critical&ghsa=GHSA-3vjm-36rr-7qrq&cve=CVE-20
 pkg:cargo/cbox@>=0.0.0-0?severity=critical&ghsa=GHSA-3vjm-36rr-7qrq&cve=CVE-2020-35860&id=RUSTSEC-2020-0005&source=osv
 pkg:cargo/cdr@>=0 <0.2.4?severity=critical&ghsa=GHSA-37jj-wp7g-7wj4&cve=CVE-2021-26305&source=osv
 pkg:cargo/cdr@>=0.0.0-0 <0.2.4?severity=critical&ghsa=GHSA-37jj-wp7g-7wj4&cve=CVE-2021-26305&id=RUSTSEC-2021-0012&source=osv
+pkg:cargo/cdshealpix@>=0.9.0 <0.10.3?severity=unknown&id=RUSTSEC-2026-0711&source=osv
 pkg:cargo/cedar-policy@>=3.0.0 <3.4.3?severity=low&ghsa=GHSA-c33x-vcv4-vg3g&source=osv
 pkg:cargo/cedar-policy@>=4.0.0 <4.11.1?severity=low&ghsa=GHSA-c33x-vcv4-vg3g&source=osv
 pkg:cargo/cel@>=0.10.0 <0.11.4?severity=high&ghsa=GHSA-wxwx-9fh7-5mrw&cve=CVE-2025-62162&source=osv
@@ -1379,6 +1380,7 @@ pkg:cargo/finch-rust@>=0?severity=critical&ghsa=GHSA-f8h5-x737-x4xr&source=osv
 pkg:cargo/finch_cli_rust@>=0.0.0-0?severity=unknown&ghsa=GHSA-6v2j-vr4h-f632&id=RUSTSEC-2025-0152&source=osv
 pkg:cargo/finch_cli_rust@>=0?severity=critical&ghsa=GHSA-6v2j-vr4h-f632&source=osv
 pkg:cargo/fips204@>=0.0.0-0 <0.5.1?severity=moderate&ghsa=GHSA-qm6h-6xvj-x26r&id=RUSTSEC-2026-0682&source=osv
+pkg:cargo/fips204@>=0.0.0-0 <0.5.2?severity=low&ghsa=GHSA-p9j3-gfcv-m6fg&id=RUSTSEC-2026-0707&source=osv
 pkg:cargo/fixurjavainstall@>=0 <0.8.1?severity=low&ghsa=GHSA-fq3w-p4fg-mw73&source=osv
 pkg:cargo/flatbuffers@>=0 <22.9.29?severity=critical&ghsa=GHSA-3jch-9qgp-4844&source=osv
 pkg:cargo/flatbuffers@>=0.0.0-0 <22.9.29?severity=critical&ghsa=GHSA-3jch-9qgp-4844&id=RUSTSEC-2021-0122&source=osv
@@ -1450,6 +1452,7 @@ pkg:cargo/git2@>=0 <0.20.4?severity=low&ghsa=GHSA-j39j-6gw9-jw6h&source=osv
 pkg:cargo/git2@>=0.0.0-0 <0.20.4?severity=unknown&ghsa=GHSA-j39j-6gw9-jw6h&id=RUSTSEC-2026-0008&source=osv
 pkg:cargo/git2@>=0.0.0-0 <0.21.0?severity=unknown&id=RUSTSEC-2026-0183&source=osv
 pkg:cargo/git2@>=0.0.0-0 <0.21.0?severity=unknown&id=RUSTSEC-2026-0184&source=osv
+pkg:cargo/git2@>=0.0.0-0 <0.22.0?severity=unknown&id=RUSTSEC-2026-0706&source=osv
 pkg:cargo/gitoxide-core@>=0 <0.38.0?severity=high&ghsa=GHSA-7w47-3wg8-547c&cve=CVE-2024-35186&source=osv
 pkg:cargo/gitoxide-core@>=0 <0.38.0?severity=moderate&ghsa=GHSA-49jc-r788-3fc9&cve=CVE-2024-35197&source=osv
 pkg:cargo/gitoxide-core@>=0 <0.46.0?severity=moderate&ghsa=GHSA-2frx-2596-x5r6&cve=CVE-2025-31130&source=osv
@@ -2085,6 +2088,7 @@ pkg:cargo/matrix-sdk@>=0.6.0 <0.6.2?severity=moderate&ghsa=GHSA-fc4h-xcf3-qj5f&s
 pkg:cargo/matrix-sdk@>=0.6.0 <0.6.2?severity=unknown&ghsa=GHSA-fc4h-xcf3-qj5f&id=RUSTSEC-2022-0062&source=osv
 pkg:cargo/max7301@>=0 <0.2.0?severity=moderate&ghsa=GHSA-rmff-f8w9-c9rm&cve=CVE-2020-36472&source=osv
 pkg:cargo/max7301@>=0.0.0-0 <0.2.0?severity=moderate&ghsa=GHSA-rmff-f8w9-c9rm&cve=CVE-2020-36472&id=RUSTSEC-2020-0152&source=osv
+pkg:cargo/maxminddb@>=0.0.0-0 <0.31.0?severity=unknown&ghsa=GHSA-hj94-g986-h9r7&id=RUSTSEC-2026-0712&source=osv
 pkg:cargo/maxminddb@>=0.11.0 <0.27.0?severity=low&ghsa=GHSA-mj73-j457-8x9q&source=osv
 pkg:cargo/maxminddb@>=0.11.0 <0.27.0?severity=unknown&ghsa=GHSA-mj73-j457-8x9q&id=RUSTSEC-2025-0132&source=osv
 pkg:cargo/may_queue@>=0 <=0.1.8?severity=moderate&ghsa=GHSA-pphf-f93w-gc84&cve=CVE-2020-36217&source=osv
@@ -2431,6 +2435,8 @@ pkg:cargo/orion@>=0 <0.11.2?severity=high&ghsa=GHSA-gffv-5hr2-f9gj&cve=CVE-2018-
 pkg:cargo/orion@>=0.0.0-0 <0.11.2?severity=high&ghsa=GHSA-gffv-5hr2-f9gj&cve=CVE-2018-20999&id=RUSTSEC-2018-0012&source=osv
 pkg:cargo/orion@>=0.0.0-0 <0.17.16?severity=unknown&ghsa=GHSA-r7wm-4vf2-h44w&id=RUSTSEC-2026-0426&source=osv
 pkg:cargo/orion@>=0.0.0-0 <0.17.16?severity=unknown&ghsa=GHSA-xcc6-f2jq-43x6&id=RUSTSEC-2026-0428&source=osv
+pkg:cargo/orion@>=0.0.0-0 <0.18.2?severity=unknown&ghsa=GHSA-43q9-cfqw-qrgw&id=RUSTSEC-2026-0710&source=osv
+pkg:cargo/orion@>=0.0.0-0 <0.18.2?severity=unknown&ghsa=GHSA-vqwq-233m-mhm2&id=RUSTSEC-2026-0705&source=osv
 pkg:cargo/orion@>=0.18.0-0 <0.18.1?severity=unknown&ghsa=GHSA-r7wm-4vf2-h44w&id=RUSTSEC-2026-0426&source=osv
 pkg:cargo/orion@>=0.18.0-0 <0.18.1?severity=unknown&ghsa=GHSA-xcc6-f2jq-43x6&id=RUSTSEC-2026-0428&source=osv
 pkg:cargo/orml-rewards@>=0 <1.2.1?severity=high&ghsa=GHSA-5v93-9mqw-p9mh&source=osv
@@ -2589,6 +2595,8 @@ pkg:cargo/proton-pfff@99.99.5?severity=critical&ghsa=GHSA-2c45-qvwj-8jfx&id=MAL-
 pkg:cargo/pubnub@>=0 <0.4.0?severity=moderate&ghsa=GHSA-5844-q3fc-56rh&cve=CVE-2023-26154&source=osv
 pkg:cargo/pulldown-cmark@>=0.13.0 <0.13.5?severity=high&id=RUSTSEC-2026-0414&source=osv
 pkg:cargo/pulldown-cmark@>=0.13.0 <0.13.6?severity=high&id=RUSTSEC-2026-0433&source=osv
+pkg:cargo/pure-bigint-internal@1.150.0?severity=critical&id=MAL-2026-22221&source=osv
+pkg:cargo/pyapi@0.1.1?severity=critical&id=MAL-2026-22222&source=osv
 pkg:cargo/pyo3@>=0 <0.29.0?severity=high&ghsa=GHSA-36hh-v3qg-5jq4&source=osv
 pkg:cargo/pyo3@>=0 <0.29.0?severity=moderate&ghsa=GHSA-chgr-c6px-7xpp&source=osv
 pkg:cargo/pyo3@>=0.0.0-0 <0.24.1?severity=unknown&ghsa=GHSA-pph8-gcv7-4qj5&id=RUSTSEC-2025-0020&source=osv
@@ -2766,6 +2774,7 @@ pkg:cargo/routinator@>=0.9.0 <0.12.2?severity=critical&ghsa=GHSA-5rxf-fqch-7vqp&
 pkg:cargo/rpassword@>=0 <7.5.0?severity=low&ghsa=GHSA-2p6r-x3vv-xqm2&source=osv
 pkg:cargo/rpc-check@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0014&source=osv
 pkg:cargo/rpc-check@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0018&source=osv
+pkg:cargo/rquickjs-sys@>=0.0.0-0 <0.15.0?severity=unknown&id=RUSTSEC-2026-0709&source=osv
 pkg:cargo/rsa@>=0 <0.10.0?severity=moderate&ghsa=GHSA-c38w-74pg-36hr&cve=CVE-2023-49092&source=osv
 pkg:cargo/rsa@>=0 <0.9.10?severity=low&ghsa=GHSA-9c48-w39g-hm26&cve=CVE-2026-21895&source=osv
 pkg:cargo/rsa@>=0.0.0-0 <0.10.0?severity=moderate&ghsa=GHSA-4grx-2x9w-596c&cve=CVE-2023-49092&id=RUSTSEC-2023-0071&source=osv
@@ -2938,6 +2947,7 @@ pkg:cargo/rustpython-vm@>=0.3.0 <0.6.0?severity=unknown&id=RUSTSEC-2026-0394&sou
 pkg:cargo/rustsec-example-crate@>=0.0.1 <1.0.0?severity=unknown&id=RUSTSEC-2019-0024&source=osv
 pkg:cargo/rustsec@>=0.0.0-0 <0.19.0?severity=unknown&id=RUSTSEC-2020-0051&source=osv
 pkg:cargo/rusty-paseto@>=0 <0.6.0?severity=low&ghsa=GHSA-j57r-4qw6-58r3&source=osv
+pkg:cargo/rusty_paseto@>=0.0.0-0 <0.10.2?severity=unknown&ghsa=GHSA-5gv2-42f9-wxj6&id=RUSTSEC-2026-0714&source=osv
 pkg:cargo/rustyscript@>=0.3.1-0 <0.6.1?severity=unknown&ghsa=GHSA-fwfx-rrv8-crpf&id=RUSTSEC-2024-0405&source=osv
 pkg:cargo/rustyscript@>=0.4.0 <0.6.1?severity=moderate&ghsa=GHSA-fwfx-rrv8-crpf&source=osv
 pkg:cargo/rutie@>=0.0.0-0 <0.10.3?severity=unknown&id=RUSTSEC-2024-0448&source=osv
@@ -3196,6 +3206,7 @@ pkg:cargo/stackvector@>=0.0.0-0 <2.0.0?severity=unknown&id=RUSTSEC-2025-0166&sou
 pkg:cargo/stainless_ffmpeg@>=0.0.0-0 <0.6.0?severity=unknown&id=RUSTSEC-2025-0169&source=osv
 pkg:cargo/starship@>=0.0.0-0 <1.27.0?severity=moderate&ghsa=GHSA-x486-6jjc-phfp&id=RUSTSEC-2026-0655&source=osv
 pkg:cargo/starship@>=0.0.0-0 <1.28.0?severity=low&ghsa=GHSA-xx2g-fvcw-25r5&id=RUSTSEC-2026-0654&source=osv
+pkg:cargo/starship@>=0.37.1 <1.28.1?severity=high&ghsa=GHSA-m9f3-8c77-j6v5&id=RUSTSEC-2026-0708&source=osv
 pkg:cargo/starship@>=1.0.0 <1.20.0?severity=high&ghsa=GHSA-vx24-x4mv-vwr5&cve=CVE-2024-41815&source=osv
 pkg:cargo/starship@>=1.0.1-0 <1.20.0?severity=high&ghsa=GHSA-vx24-x4mv-vwr5&cve=CVE-2024-41815&id=RUSTSEC-2024-0446&source=osv
 pkg:cargo/starship@>=1.1.0 <1.27.0?severity=moderate&ghsa=GHSA-679r-jwc5-r5m3&id=RUSTSEC-2026-0653&source=osv
@@ -3535,6 +3546,8 @@ pkg:cargo/tremor-script@>=0.7.3 <0.11.6?severity=moderate&ghsa=GHSA-mc22-5q92-8v
 pkg:cargo/tremor-script@>=0.7.3-0 <0.11.6?severity=unknown&ghsa=GHSA-3pp4-64mp-9cg9&cve=CVE-2021-45701&id=RUSTSEC-2021-0111&source=osv
 pkg:cargo/trillium-client@>=0 <0.5.4?severity=moderate&ghsa=GHSA-9f9p-cp3c-72jf&cve=CVE-2024-23644&source=osv
 pkg:cargo/trillium-client@>=0.0.0-0 <0.5.4?severity=unknown&ghsa=GHSA-9f9p-cp3c-72jf&cve=CVE-2024-23644&id=RUSTSEC-2024-0008&source=osv
+pkg:cargo/trillium-client@>=0.7.0-rc.1 <0.8.5?severity=high&ghsa=GHSA-wx7m-jcj4-mpg3&id=RUSTSEC-2026-0713&source=osv
+pkg:cargo/trillium-client@>=0.9.0 <0.9.25?severity=high&ghsa=GHSA-wx7m-jcj4-mpg3&id=RUSTSEC-2026-0713&source=osv
 pkg:cargo/trillium-http@>=0 <0.3.12?severity=moderate&ghsa=GHSA-9f9p-cp3c-72jf&cve=CVE-2024-23644&source=osv
 pkg:cargo/trillium-http@>=0.0.0-0 <0.3.12?severity=unknown&ghsa=GHSA-9f9p-cp3c-72jf&cve=CVE-2024-23644&id=RUSTSEC-2024-0009&source=osv
 pkg:cargo/triton-vm@>=0.41.0 <2.0.0?severity=low&ghsa=GHSA-rjr4-v43m-pxq6&source=osv
@@ -3650,6 +3663,7 @@ pkg:cargo/vodozemac@>=0.11.0 <0.11.2?severity=unknown&ghsa=GHSA-mxcm-mrw6-c446&i
 pkg:cargo/vodozemac@>=0.5.0 <0.6.0?severity=low&ghsa=GHSA-c3hm-hxwf-g5c6&cve=CVE-2024-34063&source=osv
 pkg:cargo/vodozemac@>=0.5.0 <0.6.0?severity=unknown&ghsa=GHSA-c3hm-hxwf-g5c6&cve=CVE-2024-34063&id=RUSTSEC-2024-0342&source=osv
 pkg:cargo/vproxy@>=0 <2.4.0?severity=high&ghsa=GHSA-7h24-c332-p48c&cve=CVE-2025-54581&source=osv
+pkg:cargo/warm-cache@0.1.0?severity=critical&id=MAL-2026-22223&source=osv
 pkg:cargo/warm-cache@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0684&source=osv
 pkg:cargo/warp@>=0 <0.3.3?severity=high&ghsa=GHSA-8v4j-7jgf-5rg9&source=osv
 pkg:cargo/warp@>=0.0.0-0 <0.3.3?severity=unknown&ghsa=GHSA-8v4j-7jgf-5rg9&id=RUSTSEC-2022-0082&source=osv
