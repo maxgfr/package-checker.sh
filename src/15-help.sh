@@ -63,7 +63,7 @@ OPTIONS:
     --no-config             Skip the default configuration file
     --csv-columns COLS      CSV columns of the preceding -s source (e.g., "1,2" or "name,versions")
     --package-name NAME     Check vulnerability for a specific package name
-    --package-version VER   Check specific version (requires --package-name)
+    --package-version VER   Version or range to check (requires --package-name)
     --ecosystem ECO         Ecosystem for --package-name (default: npm). One of:
                             npm, pypi, golang, maven, cargo, gem, composer, nuget, pub, hex, swift, githubactions,
                             runtime (Node.js / PHP: --package-name node --ecosystem runtime)
@@ -71,7 +71,8 @@ OPTIONS:
     --export-csv [FILE]     Export results to CSV (FILE optional, default: vulnerabilities.csv)
     --github-org ORG        GitHub organization to fetch package.json files and lockfiles from
     --github-repo REPO      GitHub repository to fetch package.json files and lockfiles from (format: owner/repo)
-    --github-token TOKEN    GitHub personal access token (or use GITHUB_TOKEN env var)
+    --github-token TOKEN    GitHub personal access token (prefer the GITHUB_TOKEN env var:
+                            command-line arguments are visible to other users)
     --github-output DIR     Output directory for fetched packages (default: ./packages)
     --github-only           Only fetch packages from GitHub, don't analyze local files
     --create-multiple-issues Create one GitHub issue per vulnerable package (requires --github-token)

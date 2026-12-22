@@ -96,7 +96,7 @@ See [Data formats](./data-formats.md) for format details.
 GitHub settings:
 
 - `org` (optional) — default organization name
-- `token` (optional) — GitHub personal access token (PAT)
+- `token` (optional) — GitHub personal access token (PAT); prefer the `GITHUB_TOKEN` environment variable to a token in a file
 - `output` (optional) — directory where fetched `package.json` files are saved
 
 These values can be overridden by command‑line flags (`--github-org`, `--github-token`, `--github-output`).
@@ -151,7 +151,7 @@ Available lockfile types:
 - `bun` — bun.lock, bun.lockb (read through `bun` when installed)
 - `deno` — deno.lock
 - `python` — requirements.txt (and its `requirements-*.txt`, `requirements_*.txt`, `*-requirements.txt`, `requirements/*.txt`, `constraints.txt` variants), poetry.lock, uv.lock, pdm.lock, Pipfile.lock
-- `go` — go.sum, go.mod (only without a go.sum beside it)
+- `go` — go.sum, go.mod (only when no go.sum beside it lists the modules)
 - `rust` — Cargo.lock
 - `ruby` — Gemfile.lock
 - `php` — composer.lock

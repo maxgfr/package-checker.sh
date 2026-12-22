@@ -290,7 +290,13 @@ feed_emit_raw() {
             return 1
         fi
     fi
-    if ! cat "$parts_dir"/part.* > "$combined"; then
+    # An advisory whose package name cannot be written as a purl is left out:
+    # one such line would have the whole feed refused (see feed_install).
+    if ! cat "$parts_dir"/part.* | awk -v pattern="^$FEED_LINE_PATTERN" '
+        $0 ~ pattern { print; next }
+        { dropped++ }
+        END { if (dropped) print "⚠️  Dropped " dropped " line(s) that are not a versioned purl" > "/dev/stderr" }
+        ' > "$combined"; then
         echo "Error: unable to write $combined; previous output preserved" >&2
         rm -rf "$parts_dir"
         return 1
@@ -319,15 +325,19 @@ feed_generated_header() {
     esac
 }
 
+# A usable feed line: pkg:type/name@version-or-range[?...].
+FEED_LINE_PATTERN='pkg:[^/?#]+/[^?#]+@[^?#].*'
+
 # Replace a feed file with a staged one, atomically, only when the staged file
 # holds advisories: an empty result means a broken download or parse, not a
 # feed with no advisory. Feed files are world-readable like committed ones (mktemp
 # creates them 0600). Returns non-zero when the previous file was kept.
 feed_install() {
     local staged="$1" out_file="$2"
-    # Only purl lines, comments and blank lines: an HTML page (proxy block
-    # page, captive portal) served with 200 is not a feed.
-    if grep -qvE '^(pkg:|#|$)' "$staged"; then
+    # Only versioned purls, comments and blank lines: an HTML page (proxy
+    # block page, captive portal) served with 200 is not a feed, and an entry
+    # without a version can match nothing.
+    if grep -qvE "^($FEED_LINE_PATTERN|#|\$)" "$staged"; then
         echo "⚠️  ${out_file##*/} is not a purl feed; previous file preserved" >&2
         rm -f "$staged"
         return 1

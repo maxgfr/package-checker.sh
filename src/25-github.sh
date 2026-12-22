@@ -8,6 +8,8 @@ GITHUB_RATE_LIMIT_DELAY=2
 CREATE_GITHUB_ISSUE=false
 CREATE_SINGLE_ISSUE=false
 GITHUB_FAILED_REPOS=0   # organization repositories whose files could not be fetched
+declare -A GITHUB_FETCHED=()   # directory name -> 1, for the copies fetched by this run
+GITHUB_FETCH_MARKER=".package-checker-fetch"
 
 # Make a GitHub API request with automatic retry on rate limit. A 403/429
 # rate-limit answer waits until the time GitHub gives (Retry-After or
@@ -22,8 +24,8 @@ github_request() {
     while [ $attempt -le $max_retries ]; do
         headers=$(mktemp) || return 1
         register_temp_file "$headers"
-        if ! response=$(curl -sS --connect-timeout 10 --max-time 60 -D "$headers" -w "\n%{http_code}" \
-            ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+        if ! response=$(curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+            -sS --connect-timeout 10 --max-time 60 -D "$headers" -w "\n%{http_code}" \
             -H "Accept: application/vnd.github.v3+json" \
             -H "User-Agent: package-checker-script" \
             "$url"); then
@@ -127,11 +129,56 @@ get_github_repositories() {
     echo "$all_repos"
 }
 
+# True when DIR can be replaced by a fresh copy: it is empty, or holds nothing
+# but what a previous fetch wrote there. The marker file of a fetch names its
+# repository, then every file it saved; one written by an older version names
+# no file, and only the names a fetch looks for are accepted.
+github_copy_is_ours() {
+    local dir="$1" line file rel first=true
+    local -A saved=()
+    [ -d "$dir" ] && [ ! -L "$dir" ] || return 1
+    if [ -f "$dir/$GITHUB_FETCH_MARKER" ]; then
+        while IFS= read -r line; do
+            if [ "$first" = true ]; then first=false; else saved["$line"]=1; fi
+        done < "$dir/$GITHUB_FETCH_MARKER"
+        saved["$GITHUB_FETCH_MARKER"]=1
+    fi
+    while IFS= read -r -d '' file; do
+        rel="${file#"$dir"/}"
+        [ -z "${saved[$rel]+x}" ] || continue
+        [ ${#saved[@]} -eq 1 ] || return 1
+        case " $(ecosystem_scan_filenames) " in *" ${rel##*/} "*) ;; *) return 1 ;; esac
+    done < <(find "$dir" ! -type d -print0 2>/dev/null)
+    return 0
+}
+
+# A repository that has no project file any more leaves no older copy behind.
+github_drop_stale_copy() {
+    [ -f "$1/$GITHUB_FETCH_MARKER" ] && github_copy_is_ours "$1" || return 0
+    rm -rf -- "$1"
+}
+
 # Search for package.json and lockfiles in a repository using tree API (works without token for public repos)
+# The files are saved in $GITHUB_OUTPUT_DIR/<repo name>, all of them or none:
+# they are downloaded next to it and moved into place at the end.
 search_package_json_in_repo_tree() {
     local repo_full_name="$1"
     local repo_name="$2"
-    
+    local repo_dir="${GITHUB_OUTPUT_DIR%/}/${repo_name}"
+
+    # A directory this tool did not create (a local workspace, for instance),
+    # or where something was added since, is not a cache to refresh.
+    case "$repo_name" in
+        ''|.|..)
+            echo -e "   ${RED}❌ Not a repository name: $repo_full_name${NC}"
+            return 1 ;;
+    esac
+    if { [ -e "$repo_dir" ] || [ -L "$repo_dir" ]; } && ! github_copy_is_ours "$repo_dir"; then
+        echo -e "   ${RED}❌ $repo_dir holds files that were not fetched by package-checker: it is left as it is.${NC}"
+        echo "      Choose another directory with --github-output, or move this one away."
+        return 1
+    fi
+
     echo -e "   ${BLUE}Fetching repository tree...${NC}"
     
     # Get the default branch first, then pin its current commit: the tree
@@ -151,6 +198,7 @@ search_package_json_in_repo_tree() {
         # (GitHub answers 409 for its tree). "size" alone is not enough: it
         # is computed asynchronously and reads 0 on fresh repositories.
         echo "   ✗ Empty repository: nothing to scan"
+        github_drop_stale_copy "$repo_dir"
         return 0
     fi
 
@@ -181,6 +229,7 @@ search_package_json_in_repo_tree() {
     
     if [ -z "$target_files" ]; then
         echo "   ✗ No package.json or lockfiles found"
+        github_drop_stale_copy "$repo_dir"
         return 0
     fi
     
@@ -189,17 +238,34 @@ search_package_json_in_repo_tree() {
     local lock_count=$(echo "$target_files" | grep -v "package.json" | grep -c "." || true)
     echo "   Found $pkg_count package.json file(s) and $lock_count lockfile(s)"
     
-    # Start from an empty repo directory, so files deleted upstream since a
-    # previous fetch are not scanned again. Only a directory this tool
-    # created (it holds the marker file) is cleared: a pre-existing folder of
-    # the same name, such as a local workspace, is never deleted.
-    local repo_dir="${GITHUB_OUTPUT_DIR}/${repo_name}"
-    local marker=".package-checker-fetch"
-    if [ -n "$repo_name" ] && [ "$repo_name" != . ] && [ "$repo_name" != .. ] && [ -f "$repo_dir/$marker" ]; then
-        rm -rf -- "$repo_dir"
+    mkdir -p "$GITHUB_OUTPUT_DIR" || return 1
+    local staging copy
+    staging=$(mktemp -d "${GITHUB_OUTPUT_DIR%/}/.package-checker.XXXXXX") || return 1
+    register_temp_dir "$staging"
+    copy="$staging/copy"
+    # A failed download leaves the previous copy, and no half-made one.
+    if ! mkdir "$copy" || ! printf '%s\n%s\n' "$repo_full_name" "$target_files" > "$copy/$GITHUB_FETCH_MARKER" ||
+        ! github_download_files "$repo_full_name" "$ref" "$repo_name" "$copy" "$target_files"; then
+        rm -rf -- "$staging"
+        return 1
     fi
-    mkdir -p "$repo_dir"
-    printf '%s\n' "$repo_full_name" > "$repo_dir/$marker"
+    if [ -e "$repo_dir" ] && ! mv -- "$repo_dir" "$staging/previous"; then
+        rm -rf -- "$staging"
+        return 1
+    fi
+    if ! mv -- "$copy" "$repo_dir"; then
+        [ ! -e "$staging/previous" ] || mv -- "$staging/previous" "$repo_dir"
+        rm -rf -- "$staging"
+        return 1
+    fi
+    rm -rf -- "$staging"
+    GITHUB_FETCHED["$repo_name"]=1
+}
+
+# Download the project files of a repository (their paths, one per line) into DIR.
+# Arguments: repository, commit or branch, name to show, DIR, paths.
+github_download_files() {
+    local repo_full_name="$1" ref="$2" repo_name="$3" repo_dir="$4" target_files="$5" file_path
 
     # Fetch each file
     while IFS= read -r file_path; do
@@ -212,13 +278,13 @@ search_package_json_in_repo_tree() {
         mkdir -p "$dir"
         if [ "${file_path##*/}" = bun.lockb ]; then
             # Binary: written as downloaded (a variable would drop NUL bytes).
-            curl -fsSL --connect-timeout 10 --max-time 60 \
-                ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+            curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+                -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
                 -o "$full_path" "${raw_url// /%20}" || return 1
         else
-            file_content=$(curl -fsSL --connect-timeout 10 --max-time 60 \
-                ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+            file_content=$(curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+                -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
                 "${raw_url// /%20}") || return 1
             printf '%s\n' "$file_content" > "$full_path" || return 1
@@ -273,8 +339,8 @@ create_github_issue() {
 
     # Make API request to create issue
     local response
-    response=$(curl -sS --connect-timeout 10 --max-time 60 -w "\n%{http_code}" -X POST \
-        -H "Authorization: Bearer $GITHUB_TOKEN" \
+    response=$(curl_private "Authorization: Bearer $GITHUB_TOKEN" "" \
+        -sS --connect-timeout 10 --max-time 60 -w "\n%{http_code}" -X POST \
         -H "Accept: application/vnd.github+json" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
         --data-binary @- \

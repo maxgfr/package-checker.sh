@@ -172,7 +172,7 @@ A range in any other dialect is reported as unsupported and never matches.
 
 ### Ecosystem-less (wildcard) custom feeds
 
-If you write a **custom** feed where the ecosystem is not expressed — a CSV/JSON keyed only by package name, or a PURL without a recognizable `pkg:<type>/` prefix — the entry is treated as an ecosystem **wildcard**: it can match a package of that name in **any** ecosystem. Wildcard names match loosely: case and runs of `-`, `_`, `.` are ignored (`Django` matches `django`, `zope_interface` matches `zope.interface`). This keeps simple `name,versions` CSV/JSON feeds working across the board. To scope a rule to one ecosystem, use a typed PURL (`pkg:pypi/requests@…`) instead. Built-in GHSA/OSV feeds are always fully typed, so they never match cross-ecosystem.
+If you write a **custom** feed where the ecosystem is not expressed — a CSV/JSON keyed only by package name — the entry is treated as an ecosystem **wildcard**: it can match a package of that name in **any** ecosystem. Wildcard names match loosely: case and runs of `-`, `_`, `.` are ignored (`Django` matches `django`, `zope_interface` matches `zope.interface`). This keeps simple `name,versions` CSV/JSON feeds working across the board. To scope a rule to one ecosystem, use a typed PURL (`pkg:pypi/requests@…`) instead. Built-in GHSA/OSV feeds are always fully typed, so they never match cross-ecosystem.
 
 Example PURL file:
 
@@ -185,6 +185,8 @@ pkg:npm/minimist@0.0.8
 pkg:npm/express@>=4.0.0 <4.17.21
 pkg:npm/@babel/traverse@<7.23.2
 ```
+
+Every entry needs a type (`pkg:npm/…`) and a version or a range. A line without one (`pkg:npm/lodash`) says nothing about which versions are vulnerable: it is ignored, and the number of ignored lines is printed. To flag every version of a package, write `pkg:npm/lodash@*`. A published feed holding such lines is refused when it is downloaded, and the previous copy is kept.
 
 To use a PURL file:
 
@@ -369,7 +371,7 @@ package-checker is a fast, dependency-free (bash + awk) scanner, which means a f
 - **Minified / single-line JSON lockfiles are not supported.** The JSON lockfile parsers (`package-lock.json`, `packages.lock.json`, …) are line-oriented. Real package managers always pretty-print these files (one field per line), so this is not a problem in practice — but a hand-minified single-line lockfile will not be parsed. Keep lockfiles in their tool-generated (pretty-printed) form.
 - **`pom.xml` is scanned at manifest grade.** Maven `pom.xml` is a manifest, not a resolved lockfile: only concrete `<dependency>` versions are read (a `${property}` defined in the same file is resolved). Versions inherited from a parent POM or a BOM are **skipped** and counted in a warning, because resolving them would require a full Maven build. See [Maven: transitive dependencies](#maven-transitive-dependencies). `build.gradle` property interpolation has the same limitation.
 - **`requirements.txt` matches exact pins only.** Only `name==version` pins are checked. Range specifiers (`>=`, `~=`, `<`, …), `-r`/`-c` includes, VCS/URL installs and unpinned lines are intentionally skipped (there is no single resolved version to test). Extras (`pkg[extra]`) and environment markers (`; python_version >= "3.8"`) are stripped before matching. Use `poetry.lock` / `Pipfile.lock` / `uv.lock` for fully-resolved Python scanning.
-- **`--package-name` scans the search directory.** A direct lookup (`--package-name NAME [--package-version VER] [--ecosystem ECO]`) works by injecting `pkg:<eco>/NAME@VER` as a virtual source entry and then scanning the target directory for that package (defaulting the ecosystem to `npm`). It reports where that package appears in your project — it is not an offline "is this CVE known" oracle against the built-in feeds unless the package is actually present in the scanned tree.
+- **`--package-name` also scans the search directory.** A direct lookup (`--package-name NAME [--package-version VER] [--ecosystem ECO]`) checks the version, or the range, against the feeds, then scans the target directory for that package (defaulting the ecosystem to `npm`) and reports where it appears. Without `--package-version`, only the second part runs.
 - **GitHub org scanning does not fetch workflow files.** GitHub Actions workflows are discovered by path on local scans; the GitHub code-search-based org scanner does not fetch arbitrarily-named workflow YAML (too noisy), so `githubactions` findings require a local/checked-out scan.
 
 ### Maven: transitive dependencies

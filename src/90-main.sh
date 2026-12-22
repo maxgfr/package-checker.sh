@@ -314,6 +314,14 @@ discover_project_files() {
         register_temp_file "$find_list"
         find "${find_args[@]}" > "$find_list" 2>/dev/null || find_status=$?
         while IFS= read -r -d '' entry; do
+            # The output directory may hold other repositories, fetched
+            # earlier, and files of the user: only the copies of this run are
+            # scanned, so a report never mixes repositories.
+            if [ "$SEARCH_DIR" = "$GITHUB_OUTPUT_DIR" ] && [ "$use_github" = true ]; then
+                local copy_name="${entry#"${SEARCH_DIR%/}"/}"
+                copy_name="${copy_name#/}"
+                [ -n "${GITHUB_FETCHED[${copy_name%%/*}]+x}" ] || continue
+            fi
             if [ ${#default_prune_args[@]} -gt 0 ] && [ -d "$entry" ]; then
                 PRUNED_DIRS+=("$entry")
             else
@@ -444,9 +452,10 @@ discover_project_files() {
     # (lodash ^4.17.0 would be checked as 4.17.0 while the lock has 4.18.1).
     # Skip a package.json whose directory holds an npm-family lockfile, or
     # whose ancestor (up to the scan root) is a workspace root with one. A
-    # lockfile that cannot be read (unreadable, not a lockfile, or a bun.lockb
-    # bun could not print) covers nothing: the manifest is scanned instead, and
-    # the lockfile is still reported as not scanned. Nor does a blank one.
+    # lockfile that cannot be read (unreadable, not a lockfile, entries without
+    # their version, or a bun.lockb bun could not print) covers nothing: the
+    # manifest is scanned instead, and the lockfile is still reported as not
+    # scanned. Nor does a blank one (see npm_lock_covers).
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()
@@ -454,11 +463,8 @@ discover_project_files() {
         while IFS= read -r lf; do
             [ -r "$lf" ] || continue
             case "${lf##*/}" in
-                bun.lockb)
-                    [ -z "${BUN_LOCKB_TEXT[$lf]+x}" ] || npm_lock_dirs["${lf%/*}"]=1 ;;
-                package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|deno.lock)
-                    lockfile_recognized "$lf" && grep -q '[^[:space:]]' "$lf" || continue
-                    npm_lock_dirs["${lf%/*}"]=1 ;;
+                package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|bun.lockb|deno.lock)
+                    ! npm_lock_covers "$lf" || npm_lock_dirs["${lf%/*}"]=1 ;;
             esac
         done <<< "$LOCKFILES"
         if [ ${#npm_lock_dirs[@]} -gt 0 ]; then
@@ -540,10 +546,18 @@ report_parser_failure() {
 # A project file that is not what its name announces (see lockfile_recognized)
 # was not scanned either.
 report_unrecognized_file() {
-    local base="${1##*/}"
+    local base="${2:-${1##*/}}"
     echo -e "${RED}❌ [$1] Not a readable $base (unknown format or later version): it was not scanned${NC}"
     UNREADABLE_FILES+=("$1")
     INCOMPLETE_REASONS+=("$1 is not a readable $base: it was not scanned")
+}
+
+# A lockfile lists packages without the version that identifies them. What it
+# does name was checked; the rest is unknown.
+report_damaged_lockfile() {
+    echo -e "${RED}❌ [$1] Lists packages whose version is missing or cannot be read: they were not checked${NC}"
+    LOCKFILE_SKIPPED=1
+    INCOMPLETE_REASONS+=("$1 lists packages whose version is missing or cannot be read: they were not checked")
 }
 
 # Print the merged advisories of one finding ("rec||rec", each record
@@ -986,11 +1000,11 @@ main() {
     fi
 
     # --package-name: look the package up in the project through a virtual
-    # purl entry (NAME@VERSION, or every version when none is given) and, for
-    # an exact --package-version, check that version against the feeds. Only
-    # this package is reported; without another source, the default feed of
+    # purl entry (NAME@VERSION, or every version when none is given) and check
+    # --package-version, a version or a range, against the feeds. Only this
+    # package is reported; without another source, the default feed of
     # --ecosystem is loaded.
-    local package_lookup_file=""
+    local package_lookup_file="" package_range=false
     if [ -n "$name" ]; then
         if ! package_lookup_file=$(mktemp); then
             echo -e "${RED}❌ Error: Unable to create a temporary file${NC}"
@@ -998,6 +1012,14 @@ main() {
         fi
         register_temp_file "$package_lookup_file"
         printf 'pkg:%s/%s@%s\n' "$ecosystem" "$name" "${package_version:-*}" > "$package_lookup_file"
+        if [ -n "$package_version" ] && is_version_range "$package_version"; then
+            package_range=true
+            CHECK_ECO="$ecosystem"
+            if ! range_bounds "$package_version"; then
+                echo -e "${RED}❌ Error: --package-version '$package_version' is not a version range this tool can read${NC}"
+                exit "$EXIT_ERROR"
+            fi
+        fi
         canonical_package_name "$ecosystem" "$name"
         PACKAGE_FILTER="$ecosystem:$CANON_NAME"
         cli_sources=true
@@ -1046,6 +1068,11 @@ main() {
         
         # If --github-only, exit after fetching
         if [ "$GITHUB_ONLY" = true ]; then
+            if [ "$GITHUB_FAILED_REPOS" -gt 0 ]; then
+                INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
+                report_incomplete
+                exit "$EXIT_INCOMPLETE"
+            fi
             echo -e "${GREEN}✅ GitHub packages fetched successfully. Use without --github-only to analyze.${NC}"
             exit 0
         fi
@@ -1074,7 +1101,7 @@ main() {
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
             # Yarn 6 writes yarn.lock as JSON, earlier versions do not.
-            yarn.lock) grep -m 1 '[^[:space:]]' "$project_input" | grep -q '^[[:space:]]*{' || continue ;;
+            yarn.lock) yarn_lock_is_json "$project_input" || continue ;;
             package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
@@ -1187,11 +1214,13 @@ main() {
         fi
     fi
 
-    # 4. --package-name: check the exact version itself, then add the lookup
+    # 4. --package-name: check the version or range itself, then add the lookup
     #    entry (loaded last so the version check cannot match it).
     if [ -n "$name" ]; then
-        if [ -n "$package_version" ] && [[ "$package_version" != *[\ \<\>=\^~*,\|]* ]]; then
+        if [ -n "$package_version" ]; then
+            CHECK_AS_RANGE="$package_range"
             check_vulnerability "$ecosystem" "$CANON_NAME" "$package_version" "--package-name" || true
+            CHECK_AS_RANGE=false
         fi
         load_data_source "$package_lookup_file" "purl" "Package lookup: $name" "" lookup || exit "$EXIT_ERROR"
         sources_loaded=true
@@ -1285,7 +1314,12 @@ main() {
                 report_unreadable_file "$lockfile"
                 continue
             fi
-            if [ -z "${SBOM_FILES[$lockfile]+x}" ] && ! lockfile_recognized "$lockfile"; then
+            if [ -n "${SBOM_FILES[$lockfile]+x}" ]; then
+                if ! json_report_recognized sbom "$lockfile"; then
+                    report_unrecognized_file "$lockfile" "CycloneDX or SPDX SBOM"
+                    continue
+                fi
+            elif ! lockfile_recognized "$lockfile"; then
                 report_unrecognized_file "$lockfile"
                 continue
             fi
@@ -1311,7 +1345,11 @@ main() {
             # A lockfile with content that yields no package at all is either
             # empty of dependencies or in a shape the parser does not read:
             # say so instead of letting "no vulnerabilities" imply a check.
-            if [ -n "$lock_parser" ] && [ "$LOCKFILE_SKIPPED" = 0 ] &&
+            # One that does list published packages was not checked at all.
+            if [ "$LOCKFILE_SKIPPED" = 0 ] && [ "${CHECKED_PACKAGE_COUNT:-0}" = "$checked_before" ] &&
+                [ -z "${SBOM_FILES[$lockfile]+x}" ] && lockfile_lists_packages "$lockfile"; then
+                report_damaged_lockfile "$lockfile"
+            elif [ -n "$lock_parser" ] && [ "$LOCKFILE_SKIPPED" = 0 ] &&
                 [ "${CHECKED_PACKAGE_COUNT:-0}" = "$checked_before" ] &&
                 grep -q '[^[:space:]]' "$lockfile" 2>/dev/null; then
                 echo -e "${YELLOW}⚠️  [$lockfile] No package could be read from this file (no dependency, or an unsupported format)${NC}"

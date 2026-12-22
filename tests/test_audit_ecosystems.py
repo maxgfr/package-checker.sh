@@ -50,7 +50,9 @@ class DiscoveryTests(AuditCase):
         self.write("constraints.txt", "pinned==1.0.0\n")
         self.write("buildscript-gradle.lockfile", "org.example:plugin:1.5.0=classpath\nempty=\n")
         found = self.findings("requirements.txt", "base==1.0.0\n", "pkg:pypi/devonly@1.0.0", "pkg:pypi/testonly@1.0.0",
-                              "pkg:pypi/pinned@1.0.0", "pkg:pypi/base@1.0.0", "pkg:maven/org.example/plugin@1.5.0")
+                              "pkg:pypi/pinned@1.0.0", "pkg:pypi/base@1.0.0", "pkg:maven/org.example/plugin@1.5.0",
+                              others=("dev-requirements.txt", "requirements_test.txt", "constraints.txt",
+                                      "buildscript-gradle.lockfile"))
         self.assertEqual(found, {"devonly@1.0.0", "testonly@1.0.0", "pinned@1.0.0", "base@1.0.0",
                                  "org.example:plugin@1.5.0"})
 

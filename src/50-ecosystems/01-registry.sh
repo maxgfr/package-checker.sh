@@ -146,11 +146,51 @@ lockfile_recognized() {
         pubspec.lock) pattern='^(packages|sdks):' ;;
         mix.lock) pattern='%\{' ;;
         Package.resolved) pattern='"(pins|object)"[[:space:]]*:' ;;
-        *) return 0 ;;   # free-form (requirements.txt, workflows) or an SBOM
+        *.deps.json) pattern='"(libraries|targets|runtimeTarget)"[[:space:]]*:' ;;
+        # Free-form text (requirements, workflows) has no header to look for.
+        # Refuse what is certainly something else: a JSON or HTML answer saved
+        # in its place, a git-lfs pointer, UTF-16 text.
+        *)
+            awk '
+            NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
+            NR == 1 && (substr($0, 1, 2) == "\377\376" || substr($0, 1, 2) == "\376\377") { bad = 1; exit }
+            /[^[:space:]]/ {
+                bad = ($0 ~ /^[[:space:]]*[{<]/ || $0 ~ /^version https:\/\/git-lfs/ || $0 ~ /^[0-9][0-9][0-9]: /)
+                exit
+            }
+            END { exit bad }' "$file" 2>/dev/null
+            return ;;
     esac
     # A UTF-8 byte order mark may precede the first header.
     sed $'1s/^\357\273\277//' "$file" 2>/dev/null | grep -Eq -- "$pattern" && return 0
     ! grep -q '[^[:space:]]' "$file" 2>/dev/null
+}
+
+# True when FILE, from which no package could be read, does list packages that
+# are published somewhere: their versions are missing or written in a way the
+# parser does not know. Local projects and git checkouts have no version to
+# check, and a file without dependencies is complete.
+lockfile_lists_packages() {
+    local file="$1" pattern
+    case "${file##*/}" in
+        Cargo.lock) pattern='^[[:space:]]*(source|checksum)[[:space:]]*=' ;;
+        poetry.lock|uv.lock|pdm.lock|pylock.toml|pylock.*.toml)
+            pattern='(registry|index)[[:space:]]*=|(hash|sha256)' ;;
+        Pipfile.lock) pattern='"(hashes|index)"[[:space:]]*:' ;;
+        Gemfile.lock|gems.locked)
+            awk '/^[A-Za-z]/ { gem = /^GEM/ } gem && /^    [^ ]/ { found = 1 } END { exit !found }' "$file"
+            return ;;
+        composer.lock) pattern='"dist"[[:space:]]*:' ;;
+        gradle.lockfile|*-gradle.lockfile) pattern='^[[:space:]]*[^#=[:space:]]+:[^=]*=' ;;
+        packages.config) pattern='<package[[:space:]]' ;;
+        packages.lock.json) pattern='"type"[[:space:]]*:[[:space:]]*"(Direct|Transitive|CentralTransitive)"' ;;
+        *.deps.json) pattern='"type"[[:space:]]*:[[:space:]]*"package"' ;;
+        pubspec.lock) pattern='source:[[:space:]]*"?hosted' ;;
+        mix.lock) pattern='\{:hex,' ;;
+        go.sum) awk 'NF && $2 !~ /\/go\.mod$/ { found = 1 } END { exit !found }' "$file"; return ;;
+        *) return 1 ;;
+    esac
+    grep -Eq -- "$pattern" "$file"
 }
 
 # Derive the per-basename lookup tables from ECOSYSTEM_REGISTRY. Called once

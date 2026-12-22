@@ -28,6 +28,7 @@ analyze_gradle_lockfile() {
 
     local packages
     packages=$(set -o pipefail; awk '
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     {
         line = $0
         gsub(/\r/, "", line)                       # tolerate CRLF checkouts

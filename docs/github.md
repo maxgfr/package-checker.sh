@@ -7,7 +7,7 @@ package-checker.sh can fetch `package.json` files from GitHub organizations or s
 - Network access to `api.github.com`
 - (Recommended) A GitHub personal access token (PAT) for higher rate limits and private repositories
 
-You can pass the token explicitly with `--github-token` or via the `GITHUB_TOKEN` environment variable.
+You can pass the token explicitly with `--github-token` or via the `GITHUB_TOKEN` environment variable. Prefer the variable: command-line arguments are visible to the other users of the machine. The script itself passes the token to `curl` through a private configuration, never as an argument.
 
 ## Scan a GitHub organization
 
@@ -56,6 +56,15 @@ This will:
 - Fetch their `package.json` files
 - Write them under `./my-packages`
 - Skip the vulnerability scan step
+- Exit with 3 when some repositories could not be fetched (0 when all were)
+
+## Where the files are saved
+
+Each repository is saved in `<output>/<repository>` (`--github-output`, `./packages` by default):
+
+- The files are downloaded beside that directory and moved into place once they are all there. After a failed download, the previous copy is still complete.
+- A directory that holds anything else than files saved by an earlier fetch (a local workspace, or a file you added) is left as it is and the repository is reported as not fetched. Choose another `--github-output`, or move the directory away.
+- The scan covers the repositories fetched by the current run only. Copies of other repositories in the same directory are ignored.
 
 ## Using configuration files
 

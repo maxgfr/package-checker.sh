@@ -109,7 +109,10 @@ canonical_package_name() {
 
 # Probe ecosystem-specific and wildcard feeds without cross-ecosystem leakage.
 # Args: ecosystem package version source-file. With --package-name, only that
-# package (PACKAGE_FILTER = "eco:name") is reported.
+# package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
+# version is a range (--package-version '^4.17.0'): an advisory matches when it
+# affects some version of that range.
+CHECK_AS_RANGE=false
 check_vulnerability() {
     local eco="$1" name="$2" version="$3" source="$4"
     CHECKED_PACKAGE_COUNT=$(( ${CHECKED_PACKAGE_COUNT:-0} + 1 ))
@@ -148,7 +151,12 @@ check_vulnerability() {
             lookup_key="${pk}@${candidate}"
             [ -z "${seen_candidates[$lookup_key]+x}" ] || continue
             seen_candidates["$lookup_key"]=1
-            if version_matches_vulnerable "$version" "$candidate"; then
+            if [ "$CHECK_AS_RANGE" = true ]; then
+                version_in_range "$candidate" "$version" || continue
+                [ "$found" = true ] || message="(range with a vulnerable version: $candidate)"
+                found=true
+                [ "$collect" = false ] || record_matching_advisories "$lookup_key"
+            elif version_matches_vulnerable "$version" "$candidate"; then
                 if [ "$found" = false ]; then
                     if [ "$version" = "$candidate" ]; then
                         message="(vulnerable)"
@@ -169,7 +177,12 @@ check_vulnerability() {
             lookup_key="${pk}:${candidate}"
             [ -z "${seen_candidates[$lookup_key]+x}" ] || continue
             seen_candidates["$lookup_key"]=1
-            if version_in_range "$version" "$candidate"; then
+            if [ "$CHECK_AS_RANGE" = true ]; then
+                ranges_overlap "$version" "$candidate" || continue
+                [ "$found" = true ] || message="(range with vulnerable versions: $candidate)"
+                found=true
+                [ "$collect" = false ] || record_matching_advisories "$lookup_key"
+            elif version_in_range "$version" "$candidate"; then
                 if [ "$found" = false ]; then
                     message="(vulnerable - matches range: $candidate)"
                 fi

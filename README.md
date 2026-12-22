@@ -241,7 +241,7 @@ OPTIONS:
                             sbom-cyclonedx or trivy-json (auto-detected from extension)
 --csv-columns COLS          CSV columns of the preceding -s source: "name,versions" or "1,2"
 --package-name NAME         Check vulnerability for a specific package name
---package-version VER       Check specific version (requires --package-name)
+--package-version VER       Version or range to check (requires --package-name)
 --ecosystem ECO             Ecosystem for --package-name (default: npm). One of:
                             npm, pypi, golang, maven, cargo, gem, composer,
                             nuget, pub, hex, swift, githubactions, runtime
@@ -252,7 +252,8 @@ OPTIONS:
 --export-csv [FILE]       Export results to CSV (FILE optional, default: vulnerabilities.csv)
 --github-org ORG          GitHub organization to scan
 --github-repo owner/repo  Single GitHub repository to scan
---github-token TOKEN      GitHub token (or use GITHUB_TOKEN env var)
+--github-token TOKEN      GitHub token. Prefer the GITHUB_TOKEN env var: other users
+                          of the machine can read command-line arguments
 --github-output DIR       Output directory for fetched files (default: ./packages)
 --github-only             Only fetch from GitHub, skip local analysis
 --create-multiple-issues  Create one GitHub issue per vulnerable package (requires --github-token)
@@ -304,8 +305,9 @@ EXIT CODES:
 3   Incomplete scan: a requested feed is missing or failed to load (all of them
     included), a project file could not be read or parsed, or is unsupported
     (bun.lockb without bun), a directory could not be read (other project files
-    were found), or a GitHub repository could not be fetched. The reasons are
-    printed on stderr and in the JSON report
+    were found), a lockfile lists packages without a readable version, or a
+    GitHub repository could not be fetched (also with --github-only). The
+    reasons are printed on stderr and in the JSON report
 ```
 
 Any non-zero exit code fails a CI job. Use `1` vs `2` vs `3` to tell findings from errors and from gaps (for example, to report findings without failing while still failing on errors). An unexpected failure exits 2, never 1.
@@ -398,7 +400,7 @@ For complete format specifications, see the [Data Formats documentation](docs/da
 - `deno.lock` (Deno)
 - packages installed from a tarball URL are checked too: at the version the lockfile records (npm, yarn, pnpm) or, for bun, the one in the archive name (`xlsx-0.19.3.tgz`)
 
-A lockfile that is not what its name announces (a saved error page, a git-lfs pointer, a truncated file, a layout of a later version) is reported as not scanned and the scan is incomplete (exit code 3). This applies to every ecosystem below.
+A lockfile that is not what its name announces (a saved error page, a git-lfs pointer, a truncated file, a layout of a later version) is reported as not scanned and the scan is incomplete (exit code 3). So is one that lists packages without the version that identifies them (a bad merge, an entry edited by hand): the packages it does name are checked, and the `package.json` or `go.mod` beside it is scanned too. This applies to every ecosystem below.
 
 **package.json** (dependency checking):
 - `dependencies`, `devDependencies`, `optionalDependencies`, `peerDependencies`
@@ -641,6 +643,10 @@ package-checker --github-repo owner/private-repo --github-token ghp_xxx --source
 package-checker --github-org myorg --github-token ghp_xxx --github-only --github-output ./packages
 ```
 
+Each repository is saved in `<output>/<repository>` (`./packages` by default). A scan covers only the repositories fetched by that run, not what an earlier one left in the same directory. A directory of that name that holds other files, a local workspace for instance, is never replaced: the repository is reported as not fetched (exit 2 with `--github-repo`, an incomplete scan with `--github-org`) and `--github-output` chooses another place. With `--github-only`, exit code 3 says that some repositories could not be fetched.
+
+The token is never written to the console, to a report or to the arguments of a child process, but the arguments of `package-checker` itself are visible to other users of the machine: set `GITHUB_TOKEN` rather than `--github-token`. Credentials in a `--source` URL (user, password, query string) are hidden in the output and the reports.
+
 **Automatically create GitHub issues for vulnerabilities:**
 ```bash
 # Create one issue per vulnerable package
@@ -684,7 +690,7 @@ package-checker --package-name lodash --package-version '^4.17.0'
 package-checker --package-name express
 ```
 
-This feature creates a virtual PURL internally and scans your project for it.
+The version or range is checked against the vulnerability feeds, and the project is scanned for the package. The exit code is 1 when either finds something. For a range, every advisory that affects at least one version of the range is reported, with the range as the version (`lodash@^4.17.0`).
 
 **Use cases:**
 
@@ -700,6 +706,8 @@ This feature creates a virtual PURL internally and scans your project for it.
 - Tilde ranges: `~1.2.3` (equivalent to `>=1.2.3 <1.3.0`)
 - Caret ranges: `^1.2.3` (equivalent to `>=1.2.3 <2.0.0`)
 - Wildcard: `*` (matches any version)
+
+A range that cannot be read is an error (exit 2), never "not vulnerable".
 
 ---
 

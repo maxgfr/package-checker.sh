@@ -1,12 +1,84 @@
-analyze_package_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-    local packages
+# ============================================================================
+# npm-family lockfiles. Each <format>_packages function prints the packages of
+# a file as "name|version" lines, or "name|" for an entry whose version is
+# missing; it fails when the file cannot be parsed. read_npm_lock keeps the
+# result: discovery asks whether a lockfile covers the package.json beside it,
+# then the analysis checks the same list.
+# ============================================================================
+declare -A NPM_LOCK_PACKAGES=()   # file -> "name|version" lines
+declare -A NPM_LOCK_FAILED=()     # file -> 1 when it could not be parsed
 
-    # Read the packages map (v2/v3) or recursive dependencies tree (v1).
-    # Structural records keep JSON whitespace and property order irrelevant.
-    packages=$(set -o pipefail; json_structural_lines "$lockfile" | awk '
+# Read FILE once with the function of its format. The text of a bun.lockb is in
+# another file (see prepare_bun_lockbs).
+read_npm_lock() {
+    local file="$1" text="$1" extract packages=""
+    [ -z "${NPM_LOCK_PACKAGES[$file]+x}" ] || return 0
+    case "${file##*/}" in
+        package-lock.json|npm-shrinkwrap.json) extract=package_lock_packages ;;
+        pnpm-lock.yaml) extract=pnpm_lock_packages ;;
+        bun.lock) extract=bun_lock_packages ;;
+        deno.lock) extract=deno_lock_packages ;;
+        bun.lockb) extract=yarn_lock_packages text="${BUN_LOCKB_TEXT[$file]:-/dev/null}" ;;
+        *) extract=yarn_lock_packages ;;
+    esac
+    packages=$("$extract" "$text") || NPM_LOCK_FAILED["$file"]=1
+    NPM_LOCK_PACKAGES["$file"]="$packages"
+}
+
+# True when entries of FILE lack the version they should have: the packages
+# they stand for are unknown. Yarn always writes one. The other formats may
+# leave it out of an odd entry (a git dependency whose package.json has none),
+# so there only a file without a single version is damaged.
+npm_lock_damaged() {
+    local packages="${NPM_LOCK_PACKAGES[$1]:-}"$'\n'
+    [[ "$packages" == *"|"$'\n'* ]] || return 1
+    [ "${1##*/}" != yarn.lock ] || return 0
+    ! [[ "$packages" =~ \|[^$'\n'] ]]
+}
+
+# True when FILE pins the packages of the package.json beside it. A lockfile
+# that is blank, not a lockfile, unreadable or damaged covers nothing.
+npm_lock_covers() {
+    [ "${1##*/}" != bun.lockb ] || [ -n "${BUN_LOCKB_TEXT[$1]+x}" ] || return 1
+    [ "${1##*/}" = bun.lockb ] || { lockfile_recognized "$1" && grep -q '[^[:space:]]' "$1"; } || return 1
+    read_npm_lock "$1"
+    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && ! npm_lock_damaged "$1"
+}
+
+# Check every package of an npm-family lockfile.
+analyze_npm_lock() {
+    local lockfile="$1" eco="${2:-npm}" pkg_name version
+    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
+    read_npm_lock "$lockfile"
+    if [ -n "${NPM_LOCK_FAILED[$lockfile]+x}" ]; then
+        report_parser_failure "$lockfile"
+        return 0
+    fi
+
+    while IFS='|' read -r pkg_name version; do
+        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "${NPM_LOCK_PACKAGES[$lockfile]}"
+
+    if npm_lock_damaged "$lockfile"; then
+        report_damaged_lockfile "$lockfile"
+    elif [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
+        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+    fi
+}
+
+analyze_package_lock() { analyze_npm_lock "$@"; }
+analyze_yarn_lock() { analyze_npm_lock "$@"; }
+analyze_pnpm_lock() { analyze_npm_lock "$@"; }
+analyze_bun_lock() { analyze_npm_lock "$@"; }
+analyze_deno_lock() { analyze_npm_lock "$@"; }
+
+# package-lock.json and npm-shrinkwrap.json: the packages map (v2/v3) or the
+# recursive dependencies tree (v1). Structural records keep JSON whitespace and
+# property order irrelevant.
+package_lock_packages() {
+    set -o pipefail
+    json_structural_lines "$1" | awk '
     function key(line) {
         sub(/^[[:space:]]*"/, "", line)
         sub(/"[[:space:]]*:.*/, "", line)
@@ -45,7 +117,7 @@ analyze_package_lock() {
             next
         }
         if (line == "}" || line == "]") {
-            if (names[depth] != "" && versions[depth] != "" && !linked[depth]) {
+            if (names[depth] != "" && !linked[depth]) {
                 name = names[depth]; ver = versions[depth]
                 if (ver ~ /^npm:/) {
                     sub(/^npm:/, "", ver)
@@ -69,16 +141,7 @@ analyze_package_lock() {
     END {
         if (have_packages) { for (entry in modern) print entry }
         else { for (entry in legacy) print entry }
-    }' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    if [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    }' | sort -u
 }
 
 # "name|version" lines of a Yarn 6 lockfile: entries.<descriptors>.resolution
@@ -99,7 +162,7 @@ yarn_json_packages() {
         if (rec == "}" || rec == "]") {
             if (depth == 4 && installed) {
                 at = index(substr(resolution, 2), "@")
-                if (at > 0 && version != "" && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
+                if (at > 0 && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
                     print substr(resolution, 1, at) "|" version
                 installed = 0
             }
@@ -118,26 +181,20 @@ yarn_json_packages() {
     }' | sort -u
 }
 
-# Function to analyze a yarn.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-# Supports Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
+# True when a yarn.lock is written in JSON (Yarn 6), byte order mark or not.
+yarn_lock_is_json() {
+    sed $'1s/^\357\273\277//' "$1" 2>/dev/null | grep -m 1 '[^[:space:]]' | grep -q '^[[:space:]]*{'
+}
+
+# yarn.lock: Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
 # Yarn 6.
-# An optional third argument is the file to read, findings being reported
-# against the first (bun.lockb printed as a yarn v1 lockfile).
-analyze_yarn_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-    local lock_text="${3:-$1}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible)
-    local packages
-    if grep -m 1 '[^[:space:]]' "$lock_text" 2>/dev/null | grep -q '^[[:space:]]*{'; then
-        packages=$(yarn_json_packages "$lock_text") || { report_parser_failure "$lockfile"; return 0; }
-    else
-    packages=$(set -o pipefail; awk '
+yarn_lock_packages() {
+    if yarn_lock_is_json "$1"; then
+        yarn_json_packages "$1"
+        return
+    fi
+    set -o pipefail
+    awk '
     # Package name of one yarn descriptor ("name@range", "@scope/name@range").
     # An npm alias "alias@npm:real@^1" installs "real", so return that.
     function spec_name(spec,   at, name, rest) {
@@ -153,11 +210,13 @@ analyze_yarn_lock() {
         return name
     }
     function flush() {
-        if (pkg != "" && ver != "" && ver !~ /^(workspace|file|link|npm|portal|patch|exec):/ && ver != "0.0.0-use.local")
+        if (pkg != "" && ver !~ /^(workspace|file|link|npm|portal|patch|exec):/ && ver != "0.0.0-use.local")
             print pkg "|" ver
         pkg = ver = indent = ""
     }
     { sub(/\r$/, "") }
+    # A UTF-8 byte order mark is an encoding marker, not lockfile text.
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     # Block header: one or more comma-separated descriptors ending in ":".
     /^[^[:space:]#].*:$/ {
         flush()
@@ -191,37 +250,23 @@ analyze_yarn_lock() {
         next
     }
     END { flush() }
-    ' "$lock_text" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-    fi
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Function to analyze a pnpm-lock.yaml file
-# Optimized: unified awk extraction for both formats (POSIX-compatible)
-analyze_pnpm_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible)
-    local packages
-    packages=$(set -o pipefail; awk '
+# pnpm-lock.yaml, every lockfile version.
+pnpm_lock_packages() {
+    set -o pipefail
+    awk '
+    # An entry that ends without a version. Directories and links have none.
+    function missing() {
+        if (want_fields && entry !~ /(^|@)(file|link):/) print entry "|"
+        want_fields = 0
+    }
     BEGIN { in_packages=0 }
+    # A UTF-8 byte order mark is an encoding marker, not lockfile text.
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     /^packages:/ { in_packages=1; next }
-    /^[a-zA-Z]/ && !/^[[:space:]]/ && in_packages { in_packages=0 }
+    /^[a-zA-Z]/ && !/^[[:space:]]/ && in_packages { missing(); in_packages=0 }
     in_packages {
         line = $0
         # A package installed from a tarball URL or git names no version in
@@ -242,7 +287,7 @@ analyze_pnpm_lock() {
         }
         # Only package-map keys, never nested dependency metadata.
         if (line !~ /^  [^[:space:]].*:[[:space:]]*$/) next
-        want_fields = 0; field_name = ""; field_version = ""
+        missing(); field_name = ""; field_version = ""
         # Remove leading whitespace
         gsub(/^[[:space:]]+/, "", line)
         # Remove trailing colon
@@ -252,6 +297,8 @@ analyze_pnpm_lock() {
         gsub(/[\047"]$/, "", line)
         # Remove leading slash (old format)
         gsub(/^\//, "", line)
+
+        entry = line
 
         # Peer suffixes identify resolutions of this same installed version.
         sub(/\(.*/, "", line)
@@ -286,19 +333,14 @@ analyze_pnpm_lock() {
         # The key names no version: read the name: and version: fields.
         want_fields = 1
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    END { missing() }
+    ' "$1" 2>/dev/null | sort -u
+}
 
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+# True when a bun.lock that can be read sits beside a bun.lockb.
+bun_lock_beside() {
+    local text_lock="${1%/*}/bun.lock"
+    [ -f "$text_lock" ] && lockfile_recognized "$text_lock" && grep -q '[^[:space:]]' "$text_lock"
 }
 
 # bun.lockb is binary: `bun <file>` prints it as a yarn v1 lockfile (bun
@@ -312,7 +354,7 @@ prepare_bun_lockbs() {
     local lf abs text neutral="" reason
     while IFS= read -r lf; do
         [ "${lf##*/}" = bun.lockb ] && [ -r "$lf" ] || continue
-        [ ! -f "${lf%/*}/bun.lock" ] || continue
+        ! bun_lock_beside "$lf" || continue
         reason=""
         if ! command -v bun >/dev/null 2>&1; then
             reason="bun.lockb is binary and bun is not installed to read it"
@@ -344,12 +386,12 @@ prepare_bun_lockbs() {
 analyze_bun_lockb() {
     local lockfile="$1" eco="${2:-npm}"
     if [ -n "${BUN_LOCKB_TEXT[$lockfile]+x}" ]; then
-        analyze_yarn_lock "$lockfile" "$eco" "${BUN_LOCKB_TEXT[$lockfile]}"
+        analyze_npm_lock "$lockfile" "$eco"
         return 0
     fi
     # Reported here: no "no package could be read" warning on top.
     LOCKFILE_SKIPPED=1
-    if [ -f "${lockfile%/*}/bun.lock" ]; then
+    if bun_lock_beside "$lockfile"; then
         echo "   ⏩ [$lockfile] Skipped: bun uses the bun.lock beside it"
     elif ! command -v bun >/dev/null 2>&1; then
         echo -e "${YELLOW}⚠️  [$lockfile] Not scanned: bun.lockb is binary; install bun (https://bun.sh) to read it, or run bun install --save-text-lockfile to write bun.lock${NC}"
@@ -358,20 +400,11 @@ analyze_bun_lockb() {
     fi
 }
 
-# Function to analyze a bun.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-analyze_bun_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible). bun.lock
-    # is JSON with trailing commas: one that does not end with the closing
-    # brace was cut, and the packages after the cut are unknown.
-    local packages
-    packages=$(set -o pipefail; awk '
+# bun.lock, JSON with trailing commas: one that does not end with the closing
+# brace was cut, and the packages after the cut are unknown.
+bun_lock_packages() {
+    set -o pipefail
+    awk '
     { sub(/\r$/, "") }
     /[^[:space:]]/ { last_line = $0 }
     END { if (last_line !~ /\}[[:space:]]*$/) exit 1 }
@@ -415,38 +448,26 @@ analyze_bun_lock() {
             if (substr(temp, i, 1) == "@") { idx = i; break }
         }
         if (idx > 1) print substr(temp, 1, idx-1) "|" substr(temp, idx+1)
+        next
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    # An entry that names nothing after the package: its version is missing.
+    match($0, /^[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*\["@?[^"@]+@?"/) {
+        temp = substr($0, RSTART, RLENGTH - 1)
+        sub(/^.*\["/, "", temp)
+        sub(/@$/, "", temp)
+        print temp "|"
+    }
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Function to analyze a deno.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-analyze_deno_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Only the keys of the npm package map name installed npm packages:
-    # "npm" (lockfile v4/v5), "packages"."npm" (v3) and "npm"."packages" (v2).
-    # jsr packages, specifiers and remote URLs sit in sibling sections and
-    # are not npm packages. json_structural_lines makes the layout (pretty or
-    # compact) irrelevant: an object opens at the end of its record.
-    local packages
-    packages=$(set -o pipefail; json_structural_lines "$lockfile" 2>/dev/null | awk '
+# deno.lock. Only the keys of the npm package map name installed npm packages:
+# "npm" (lockfile v4/v5), "packages"."npm" (v3) and "npm"."packages" (v2).
+# jsr packages, specifiers and remote URLs sit in sibling sections and are not
+# npm packages. json_structural_lines makes the layout (pretty or compact)
+# irrelevant: an object opens at the end of its record.
+deno_lock_packages() {
+    set -o pipefail
+    json_structural_lines "$1" 2>/dev/null | awk '
     {
         rec = $0
         sub(/[[:space:]]+$/, "", rec)
@@ -471,22 +492,12 @@ analyze_deno_lock() {
             version = substr(key, at_idx + 2)
             sub(/_.*/, "", version)
             if (version ~ /^[0-9]/) print pkg_name "|" version
+        } else if (in_npm && last == "{" && key != "" && key != "specifiers" && key != "packages") {
+            print key "|"
         }
         stack[++depth] = key
     }
-    ' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' | sort -u
 }
 
 # Export vulnerabilities to JSON format

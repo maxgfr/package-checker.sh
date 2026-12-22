@@ -523,7 +523,7 @@ OPTIONS:
     --no-config             Skip the default configuration file
     --csv-columns COLS      CSV columns of the preceding -s source (e.g., "1,2" or "name,versions")
     --package-name NAME     Check vulnerability for a specific package name
-    --package-version VER   Check specific version (requires --package-name)
+    --package-version VER   Version or range to check (requires --package-name)
     --ecosystem ECO         Ecosystem for --package-name (default: npm). One of:
                             npm, pypi, golang, maven, cargo, gem, composer, nuget, pub, hex, swift, githubactions,
                             runtime (Node.js / PHP: --package-name node --ecosystem runtime)
@@ -531,7 +531,8 @@ OPTIONS:
     --export-csv [FILE]     Export results to CSV (FILE optional, default: vulnerabilities.csv)
     --github-org ORG        GitHub organization to fetch package.json files and lockfiles from
     --github-repo REPO      GitHub repository to fetch package.json files and lockfiles from (format: owner/repo)
-    --github-token TOKEN    GitHub personal access token (or use GITHUB_TOKEN env var)
+    --github-token TOKEN    GitHub personal access token (prefer the GITHUB_TOKEN env var:
+                            command-line arguments are visible to other users)
     --github-output DIR     Output directory for fetched packages (default: ./packages)
     --github-only           Only fetch packages from GitHub, don't analyze local files
     --create-multiple-issues Create one GitHub issue per vulnerable package (requires --github-token)
@@ -830,6 +831,59 @@ check_dependencies() {
     done
 }
 
+# One line of a curl config file: a quoted value.
+curl_config_line() {
+    local value="$2"
+    value="${value//\\/\\\\}"
+    value="${value//\"/\\\"}"
+    value="${value//$'\n'/}"
+    printf '%s = "%s"\n' "$1" "${value//$'\r'/}"
+}
+
+# curl, with a request header (the GitHub token) and a URL (a source's may
+# hold a key) read from a file descriptor: every user of the machine can read
+# the arguments of a process. Either may be empty.
+# Usage: curl_private HEADER URL [curl arguments...]
+curl_private() {
+    local header="$1" url="$2"
+    shift 2
+    if [ -z "$header$url" ]; then
+        curl "$@"
+        return
+    fi
+    curl "$@" -K <(
+        [ -z "$header" ] || curl_config_line header "$header"
+        [ -z "$url" ] || curl_config_line url "$url"
+    )
+}
+
+# A URL as printed and written in the reports: its login, the value of its
+# query parameters and its fragment can be credentials. Sets REDACTED_URL
+# (the argument itself when it is not a URL).
+redact_url() {
+    local url="$1" scheme rest query="" out=""
+    REDACTED_URL="$url"
+    [[ "$url" =~ ^[A-Za-z][A-Za-z0-9+.-]*:// ]] || return 0
+    scheme="${BASH_REMATCH[0]}"
+    rest="${url#"$scheme"}"
+    [[ "$rest" != *'#'* ]] || { out='#***'; rest="${rest%%#*}"; }
+    if [[ "$rest" == *'?'* ]]; then
+        local -a params
+        local param
+        IFS='&' read -r -d '' -a params <<< "${rest#*\?}" || true
+        for param in "${params[@]}"; do
+            case "$param" in
+                *=*) query+="${query:+&}${param%%=*}=***" ;;
+                *) query+="${query:+&}***" ;;
+            esac
+        done
+        out="?$query$out"
+        rest="${rest%%\?*}"
+    fi
+    [[ "${rest%%/*}" != *@* ]] || rest="***@${rest#*@}"
+    REDACTED_URL="$scheme$rest$out"
+}
+
 # Caches of the two resolvers below: values inherited from the environment
 # must never stand in for them (they decide where the built-in feeds come from).
 unset SCRIPT_HOME BREW_PREFIX
@@ -907,6 +961,8 @@ GITHUB_RATE_LIMIT_DELAY=2
 CREATE_GITHUB_ISSUE=false
 CREATE_SINGLE_ISSUE=false
 GITHUB_FAILED_REPOS=0   # organization repositories whose files could not be fetched
+declare -A GITHUB_FETCHED=()   # directory name -> 1, for the copies fetched by this run
+GITHUB_FETCH_MARKER=".package-checker-fetch"
 
 # Make a GitHub API request with automatic retry on rate limit. A 403/429
 # rate-limit answer waits until the time GitHub gives (Retry-After or
@@ -921,8 +977,8 @@ github_request() {
     while [ $attempt -le $max_retries ]; do
         headers=$(mktemp) || return 1
         register_temp_file "$headers"
-        if ! response=$(curl -sS --connect-timeout 10 --max-time 60 -D "$headers" -w "\n%{http_code}" \
-            ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+        if ! response=$(curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+            -sS --connect-timeout 10 --max-time 60 -D "$headers" -w "\n%{http_code}" \
             -H "Accept: application/vnd.github.v3+json" \
             -H "User-Agent: package-checker-script" \
             "$url"); then
@@ -1026,11 +1082,56 @@ get_github_repositories() {
     echo "$all_repos"
 }
 
+# True when DIR can be replaced by a fresh copy: it is empty, or holds nothing
+# but what a previous fetch wrote there. The marker file of a fetch names its
+# repository, then every file it saved; one written by an older version names
+# no file, and only the names a fetch looks for are accepted.
+github_copy_is_ours() {
+    local dir="$1" line file rel first=true
+    local -A saved=()
+    [ -d "$dir" ] && [ ! -L "$dir" ] || return 1
+    if [ -f "$dir/$GITHUB_FETCH_MARKER" ]; then
+        while IFS= read -r line; do
+            if [ "$first" = true ]; then first=false; else saved["$line"]=1; fi
+        done < "$dir/$GITHUB_FETCH_MARKER"
+        saved["$GITHUB_FETCH_MARKER"]=1
+    fi
+    while IFS= read -r -d '' file; do
+        rel="${file#"$dir"/}"
+        [ -z "${saved[$rel]+x}" ] || continue
+        [ ${#saved[@]} -eq 1 ] || return 1
+        case " $(ecosystem_scan_filenames) " in *" ${rel##*/} "*) ;; *) return 1 ;; esac
+    done < <(find "$dir" ! -type d -print0 2>/dev/null)
+    return 0
+}
+
+# A repository that has no project file any more leaves no older copy behind.
+github_drop_stale_copy() {
+    [ -f "$1/$GITHUB_FETCH_MARKER" ] && github_copy_is_ours "$1" || return 0
+    rm -rf -- "$1"
+}
+
 # Search for package.json and lockfiles in a repository using tree API (works without token for public repos)
+# The files are saved in $GITHUB_OUTPUT_DIR/<repo name>, all of them or none:
+# they are downloaded next to it and moved into place at the end.
 search_package_json_in_repo_tree() {
     local repo_full_name="$1"
     local repo_name="$2"
-    
+    local repo_dir="${GITHUB_OUTPUT_DIR%/}/${repo_name}"
+
+    # A directory this tool did not create (a local workspace, for instance),
+    # or where something was added since, is not a cache to refresh.
+    case "$repo_name" in
+        ''|.|..)
+            echo -e "   ${RED}❌ Not a repository name: $repo_full_name${NC}"
+            return 1 ;;
+    esac
+    if { [ -e "$repo_dir" ] || [ -L "$repo_dir" ]; } && ! github_copy_is_ours "$repo_dir"; then
+        echo -e "   ${RED}❌ $repo_dir holds files that were not fetched by package-checker: it is left as it is.${NC}"
+        echo "      Choose another directory with --github-output, or move this one away."
+        return 1
+    fi
+
     echo -e "   ${BLUE}Fetching repository tree...${NC}"
     
     # Get the default branch first, then pin its current commit: the tree
@@ -1050,6 +1151,7 @@ search_package_json_in_repo_tree() {
         # (GitHub answers 409 for its tree). "size" alone is not enough: it
         # is computed asynchronously and reads 0 on fresh repositories.
         echo "   ✗ Empty repository: nothing to scan"
+        github_drop_stale_copy "$repo_dir"
         return 0
     fi
 
@@ -1080,6 +1182,7 @@ search_package_json_in_repo_tree() {
     
     if [ -z "$target_files" ]; then
         echo "   ✗ No package.json or lockfiles found"
+        github_drop_stale_copy "$repo_dir"
         return 0
     fi
     
@@ -1088,17 +1191,34 @@ search_package_json_in_repo_tree() {
     local lock_count=$(echo "$target_files" | grep -v "package.json" | grep -c "." || true)
     echo "   Found $pkg_count package.json file(s) and $lock_count lockfile(s)"
     
-    # Start from an empty repo directory, so files deleted upstream since a
-    # previous fetch are not scanned again. Only a directory this tool
-    # created (it holds the marker file) is cleared: a pre-existing folder of
-    # the same name, such as a local workspace, is never deleted.
-    local repo_dir="${GITHUB_OUTPUT_DIR}/${repo_name}"
-    local marker=".package-checker-fetch"
-    if [ -n "$repo_name" ] && [ "$repo_name" != . ] && [ "$repo_name" != .. ] && [ -f "$repo_dir/$marker" ]; then
-        rm -rf -- "$repo_dir"
+    mkdir -p "$GITHUB_OUTPUT_DIR" || return 1
+    local staging copy
+    staging=$(mktemp -d "${GITHUB_OUTPUT_DIR%/}/.package-checker.XXXXXX") || return 1
+    register_temp_dir "$staging"
+    copy="$staging/copy"
+    # A failed download leaves the previous copy, and no half-made one.
+    if ! mkdir "$copy" || ! printf '%s\n%s\n' "$repo_full_name" "$target_files" > "$copy/$GITHUB_FETCH_MARKER" ||
+        ! github_download_files "$repo_full_name" "$ref" "$repo_name" "$copy" "$target_files"; then
+        rm -rf -- "$staging"
+        return 1
     fi
-    mkdir -p "$repo_dir"
-    printf '%s\n' "$repo_full_name" > "$repo_dir/$marker"
+    if [ -e "$repo_dir" ] && ! mv -- "$repo_dir" "$staging/previous"; then
+        rm -rf -- "$staging"
+        return 1
+    fi
+    if ! mv -- "$copy" "$repo_dir"; then
+        [ ! -e "$staging/previous" ] || mv -- "$staging/previous" "$repo_dir"
+        rm -rf -- "$staging"
+        return 1
+    fi
+    rm -rf -- "$staging"
+    GITHUB_FETCHED["$repo_name"]=1
+}
+
+# Download the project files of a repository (their paths, one per line) into DIR.
+# Arguments: repository, commit or branch, name to show, DIR, paths.
+github_download_files() {
+    local repo_full_name="$1" ref="$2" repo_name="$3" repo_dir="$4" target_files="$5" file_path
 
     # Fetch each file
     while IFS= read -r file_path; do
@@ -1111,13 +1231,13 @@ search_package_json_in_repo_tree() {
         mkdir -p "$dir"
         if [ "${file_path##*/}" = bun.lockb ]; then
             # Binary: written as downloaded (a variable would drop NUL bytes).
-            curl -fsSL --connect-timeout 10 --max-time 60 \
-                ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+            curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+                -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
                 -o "$full_path" "${raw_url// /%20}" || return 1
         else
-            file_content=$(curl -fsSL --connect-timeout 10 --max-time 60 \
-                ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+            file_content=$(curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
+                -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
                 "${raw_url// /%20}") || return 1
             printf '%s\n' "$file_content" > "$full_path" || return 1
@@ -1172,8 +1292,8 @@ create_github_issue() {
 
     # Make API request to create issue
     local response
-    response=$(curl -sS --connect-timeout 10 --max-time 60 -w "\n%{http_code}" -X POST \
-        -H "Authorization: Bearer $GITHUB_TOKEN" \
+    response=$(curl_private "Authorization: Bearer $GITHUB_TOKEN" "" \
+        -sS --connect-timeout 10 --max-time 60 -w "\n%{http_code}" -X POST \
         -H "Accept: application/vnd.github+json" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
         --data-binary @- \
@@ -1879,6 +1999,8 @@ parse_purl_to_lookup_eval() {
             gsub(/^[[:space:]]+|[[:space:]\r]+$/, "", line)
             if (substr(line, 1, 4) != "pkg:") next
         }
+        # A purl without a version names no release: it is not an entry.
+        if (line !~ /^pkg:[^\/?#]+\/[^?#]+@[^?#]/) { ignored++; next }
         raw_count++
         if (filtering) {
             # Last segment of the name, without decoding the whole purl.
@@ -1906,7 +2028,10 @@ parse_purl_to_lookup_eval() {
         add_entry(canon_key, version, record, is_range)
     }
 
-    END { emit_lookup() }
+    END {
+        printf "FEED_IGNORED_COUNT=%d\n", ignored
+        emit_lookup()
+    }
     ' "$file"
 }
 # JSON-shaped source importers: SARIF, CycloneDX SBOM, Trivy JSON and the
@@ -2259,6 +2384,19 @@ detect_format_from_url() {
     esac
 }
 
+# True when a JSON report has the shape its format announces. A report without
+# finding is clean, but an error answer ({"message": "Not Found"}) is no report.
+json_report_recognized() {
+    local pattern
+    case "$1" in
+        sarif) pattern='"runs"[[:space:]]*:' ;;
+        sbom|sbom-cyclonedx) pattern='"(bomFormat|components|spdxVersion|SPDXID)"[[:space:]]*:' ;;
+        trivy|trivy-json) pattern='"(Results|SchemaVersion|ArtifactName)"[[:space:]]*:' ;;
+        *) return 0 ;;
+    esac
+    grep -Eq -- "$pattern" "$2"
+}
+
 # Load data source. Optional arguments 5 and 6 (kind: ghsa, osv, runtime,
 # custom (default) or lookup; ecosystem) describe it in the JSON report's
 # "sources"; a lookup (--package-name) is not recorded. Optional arguments 7
@@ -2267,12 +2405,15 @@ detect_format_from_url() {
 load_data_source() {
     local url="$1"
     local format="${2:-}"
-    local name="${3:-$url}"
+    redact_url "$url"
+    local shown_url="$REDACTED_URL"
+    local name="${3:-$shown_url}"
     local csv_columns="${4:-}"
     local kind="${5:-custom}"
     local source_eco="${6:-}"
-    local origin="${7:-$1}"
     local stale="${8:-false}"
+    redact_url "${7:-$1}"
+    local origin="$REDACTED_URL"
 
     # Auto-detect format if not provided
     if [ -z "$format" ]; then
@@ -2282,7 +2423,7 @@ load_data_source() {
         echo -e "${BLUE}🔍 Loading: $name${NC}"
     fi
 
-    echo "   URL: $url"
+    echo "   URL: $shown_url"
     echo "   Format: $format"
 
     local parser
@@ -2307,9 +2448,9 @@ load_data_source() {
             return 1
         fi
         register_temp_file "$downloaded"
-        if ! curl -fsSL --connect-timeout 10 --max-time 120 -o "$downloaded" "$url"; then
+        if ! curl_private "" "$url" -fsSL --connect-timeout 10 --max-time 120 -o "$downloaded"; then
             rm -f -- "$downloaded"
-            echo -e "${RED}❌ Error: Unable to download from $url${NC}"
+            echo -e "${RED}❌ Error: Unable to download from $shown_url${NC}"
             return 1
         fi
         file="$downloaded"
@@ -2323,6 +2464,9 @@ load_data_source() {
         json|sarif|sbom|sbom-cyclonedx|trivy|trivy-json)
             if ! json_is_valid_file "$file"; then
                 echo "Error: Invalid JSON in $name"
+                status=1
+            elif ! json_report_recognized "$format" "$file"; then
+                echo -e "${RED}❌ Error: $name is not a $format report: $shown_url${NC}"
                 status=1
             fi
             ;;
@@ -2339,7 +2483,7 @@ load_data_source() {
 
     # Sets FEED_PKG_COUNT / FEED_RAW_COUNT, then fills the lookup tables,
     # merging with every source loaded before.
-    FEED_PKG_COUNT=0 FEED_RAW_COUNT=0
+    FEED_PKG_COUNT=0 FEED_RAW_COUNT=0 FEED_IGNORED_COUNT=0
     eval "$eval_commands"
 
     # A built-in feed always lists advisories: one without any purl line is
@@ -2351,7 +2495,7 @@ load_data_source() {
     case "$kind" in
         ghsa|osv|runtime)
             if [ "$FEED_RAW_COUNT" -eq 0 ]; then
-                echo -e "${RED}❌ Error: $name has no advisory: $url is empty or not a feed${NC}"
+                echo -e "${RED}❌ Error: $name has no advisory: $shown_url is empty or not a feed${NC}"
                 return 1
             fi
             ;;
@@ -2359,13 +2503,17 @@ load_data_source() {
             case "$format" in
                 json|csv|purl)
                     if [ "$FEED_RAW_COUNT" -eq 0 ]; then
-                        echo -e "${RED}❌ Error: $name has no entry: $url is empty or not a $format list${NC}"
+                        echo -e "${RED}❌ Error: $name has no entry: $shown_url is empty or not a $format list${NC}"
                         return 1
                     fi
                     ;;
             esac
             ;;
     esac
+
+    if [ "${FEED_IGNORED_COUNT:-0}" -gt 0 ]; then
+        echo -e "${YELLOW}⚠️  $name: $FEED_IGNORED_COUNT line(s) name no version and were ignored (pkg:type/name@version expected)${NC}"
+    fi
 
     TOTAL_SOURCE_ENTRIES=$(( ${TOTAL_SOURCE_ENTRIES:-0} + FEED_RAW_COUNT ))
     if [ "$format" = purl ] && [ -n "${PREFILTER_TOKENS_FILE:-}" ]; then
@@ -2943,6 +3091,65 @@ version_in_range() {
         esac
     done
     return 0
+}
+
+# True when a version string is a range: operators, spaces, wildcards (*, 1.x),
+# alternatives or a Maven/NuGet interval. Same rule as range_like in
+# AWK_FEED_LIB.
+is_version_range() {
+    local range_re='[][:space:]<>=,^~*|[(]|\.[xX](\.|$)'
+    [[ "$1" =~ $range_re ]]
+}
+
+# Every version a range names as a bound, shorthands expanded, in RANGE_BOUNDS.
+# Non-zero when a part of the range cannot be read. Uses CHECK_ECO.
+range_bounds() {
+    local range="$1" part key token parsed interval_re='^[[:space:]]*[[(]'
+    RANGE_BOUNDS=()
+    if [[ "$range" =~ $interval_re ]]; then
+        _prepare_interval "$range"
+        range="$INTERVAL_RANGE"
+    fi
+    while :; do
+        part="${range%%|*}"
+        part="${part#"${part%%[![:space:]]*}"}"
+        part="${part%"${part##*[![:space:]]}"}"
+        if [ -n "$part" ] && [ "$part" != "*" ]; then
+            [[ "$part" == *[0-9]* ]] || return 1
+            key="${CHECK_ECO:-npm}|$part"
+            [ -n "${RANGE_CACHE[$key]+x}" ] || _prepare_range "$part" "$key"
+            parsed="${RANGE_CACHE[$key]} ${RANGE_EXCLUDES[$key]:-}"
+            [ "${parsed%% *}" != "!" ] || return 1
+            for token in ${parsed//:/ }; do
+                [[ "$token" != *[0-9]* ]] || RANGE_BOUNDS+=("$token")
+            done
+        fi
+        [[ "$range" == *"|"* ]] || break
+        range="${range#*|}"
+        range="${range#|}"
+    done
+}
+
+# True when a version can satisfy both ranges. Two ranges overlap when the
+# lowest version of one of them is in the other: it is one of the bounds
+# they name, the version right after it (">1.2.3"), or 0.
+ranges_overlap() {
+    local -a candidates=(0)
+    local range bound base base_re='^[vV]?([0-9]+(\.[0-9]+)*)'
+    for range in "$1" "$2"; do
+        range_bounds "$range" || continue
+        for bound in "${RANGE_BOUNDS[@]}"; do
+            candidates+=("$bound")
+            [[ "$bound" =~ $base_re ]] || continue
+            base="${BASH_REMATCH[1]}"
+            while [[ "$base" != *.*.* ]]; do base+=".0"; done
+            candidates+=("${base%.*}.$(( 10#${base##*.} + 1 ))")
+        done
+    done
+    for bound in "${candidates[@]}"; do
+        if version_in_range "$bound" "$1" && version_in_range "$bound" "$2"; then return 0; fi
+    done
+    return 1
 }
 
 # Check if a version matches a vulnerable version (exact or pre-release of it)
@@ -3927,7 +4134,10 @@ canonical_package_name() {
 
 # Probe ecosystem-specific and wildcard feeds without cross-ecosystem leakage.
 # Args: ecosystem package version source-file. With --package-name, only that
-# package (PACKAGE_FILTER = "eco:name") is reported.
+# package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
+# version is a range (--package-version '^4.17.0'): an advisory matches when it
+# affects some version of that range.
+CHECK_AS_RANGE=false
 check_vulnerability() {
     local eco="$1" name="$2" version="$3" source="$4"
     CHECKED_PACKAGE_COUNT=$(( ${CHECKED_PACKAGE_COUNT:-0} + 1 ))
@@ -3966,7 +4176,12 @@ check_vulnerability() {
             lookup_key="${pk}@${candidate}"
             [ -z "${seen_candidates[$lookup_key]+x}" ] || continue
             seen_candidates["$lookup_key"]=1
-            if version_matches_vulnerable "$version" "$candidate"; then
+            if [ "$CHECK_AS_RANGE" = true ]; then
+                version_in_range "$candidate" "$version" || continue
+                [ "$found" = true ] || message="(range with a vulnerable version: $candidate)"
+                found=true
+                [ "$collect" = false ] || record_matching_advisories "$lookup_key"
+            elif version_matches_vulnerable "$version" "$candidate"; then
                 if [ "$found" = false ]; then
                     if [ "$version" = "$candidate" ]; then
                         message="(vulnerable)"
@@ -3987,7 +4202,12 @@ check_vulnerability() {
             lookup_key="${pk}:${candidate}"
             [ -z "${seen_candidates[$lookup_key]+x}" ] || continue
             seen_candidates["$lookup_key"]=1
-            if version_in_range "$version" "$candidate"; then
+            if [ "$CHECK_AS_RANGE" = true ]; then
+                ranges_overlap "$version" "$candidate" || continue
+                [ "$found" = true ] || message="(range with vulnerable versions: $candidate)"
+                found=true
+                [ "$collect" = false ] || record_matching_advisories "$lookup_key"
+            elif version_in_range "$version" "$candidate"; then
                 if [ "$found" = false ]; then
                     message="(vulnerable - matches range: $candidate)"
                 fi
@@ -4008,15 +4228,87 @@ check_vulnerability() {
     fi
     return 1
 }
-analyze_package_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-    local packages
+# ============================================================================
+# npm-family lockfiles. Each <format>_packages function prints the packages of
+# a file as "name|version" lines, or "name|" for an entry whose version is
+# missing; it fails when the file cannot be parsed. read_npm_lock keeps the
+# result: discovery asks whether a lockfile covers the package.json beside it,
+# then the analysis checks the same list.
+# ============================================================================
+declare -A NPM_LOCK_PACKAGES=()   # file -> "name|version" lines
+declare -A NPM_LOCK_FAILED=()     # file -> 1 when it could not be parsed
 
-    # Read the packages map (v2/v3) or recursive dependencies tree (v1).
-    # Structural records keep JSON whitespace and property order irrelevant.
-    packages=$(set -o pipefail; json_structural_lines "$lockfile" | awk '
+# Read FILE once with the function of its format. The text of a bun.lockb is in
+# another file (see prepare_bun_lockbs).
+read_npm_lock() {
+    local file="$1" text="$1" extract packages=""
+    [ -z "${NPM_LOCK_PACKAGES[$file]+x}" ] || return 0
+    case "${file##*/}" in
+        package-lock.json|npm-shrinkwrap.json) extract=package_lock_packages ;;
+        pnpm-lock.yaml) extract=pnpm_lock_packages ;;
+        bun.lock) extract=bun_lock_packages ;;
+        deno.lock) extract=deno_lock_packages ;;
+        bun.lockb) extract=yarn_lock_packages text="${BUN_LOCKB_TEXT[$file]:-/dev/null}" ;;
+        *) extract=yarn_lock_packages ;;
+    esac
+    packages=$("$extract" "$text") || NPM_LOCK_FAILED["$file"]=1
+    NPM_LOCK_PACKAGES["$file"]="$packages"
+}
+
+# True when entries of FILE lack the version they should have: the packages
+# they stand for are unknown. Yarn always writes one. The other formats may
+# leave it out of an odd entry (a git dependency whose package.json has none),
+# so there only a file without a single version is damaged.
+npm_lock_damaged() {
+    local packages="${NPM_LOCK_PACKAGES[$1]:-}"$'\n'
+    [[ "$packages" == *"|"$'\n'* ]] || return 1
+    [ "${1##*/}" != yarn.lock ] || return 0
+    ! [[ "$packages" =~ \|[^$'\n'] ]]
+}
+
+# True when FILE pins the packages of the package.json beside it. A lockfile
+# that is blank, not a lockfile, unreadable or damaged covers nothing.
+npm_lock_covers() {
+    [ "${1##*/}" != bun.lockb ] || [ -n "${BUN_LOCKB_TEXT[$1]+x}" ] || return 1
+    [ "${1##*/}" = bun.lockb ] || { lockfile_recognized "$1" && grep -q '[^[:space:]]' "$1"; } || return 1
+    read_npm_lock "$1"
+    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && ! npm_lock_damaged "$1"
+}
+
+# Check every package of an npm-family lockfile.
+analyze_npm_lock() {
+    local lockfile="$1" eco="${2:-npm}" pkg_name version
+    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
+    read_npm_lock "$lockfile"
+    if [ -n "${NPM_LOCK_FAILED[$lockfile]+x}" ]; then
+        report_parser_failure "$lockfile"
+        return 0
+    fi
+
+    while IFS='|' read -r pkg_name version; do
+        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "${NPM_LOCK_PACKAGES[$lockfile]}"
+
+    if npm_lock_damaged "$lockfile"; then
+        report_damaged_lockfile "$lockfile"
+    elif [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
+        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+    fi
+}
+
+analyze_package_lock() { analyze_npm_lock "$@"; }
+analyze_yarn_lock() { analyze_npm_lock "$@"; }
+analyze_pnpm_lock() { analyze_npm_lock "$@"; }
+analyze_bun_lock() { analyze_npm_lock "$@"; }
+analyze_deno_lock() { analyze_npm_lock "$@"; }
+
+# package-lock.json and npm-shrinkwrap.json: the packages map (v2/v3) or the
+# recursive dependencies tree (v1). Structural records keep JSON whitespace and
+# property order irrelevant.
+package_lock_packages() {
+    set -o pipefail
+    json_structural_lines "$1" | awk '
     function key(line) {
         sub(/^[[:space:]]*"/, "", line)
         sub(/"[[:space:]]*:.*/, "", line)
@@ -4055,7 +4347,7 @@ analyze_package_lock() {
             next
         }
         if (line == "}" || line == "]") {
-            if (names[depth] != "" && versions[depth] != "" && !linked[depth]) {
+            if (names[depth] != "" && !linked[depth]) {
                 name = names[depth]; ver = versions[depth]
                 if (ver ~ /^npm:/) {
                     sub(/^npm:/, "", ver)
@@ -4079,16 +4371,7 @@ analyze_package_lock() {
     END {
         if (have_packages) { for (entry in modern) print entry }
         else { for (entry in legacy) print entry }
-    }' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    if [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    }' | sort -u
 }
 
 # "name|version" lines of a Yarn 6 lockfile: entries.<descriptors>.resolution
@@ -4109,7 +4392,7 @@ yarn_json_packages() {
         if (rec == "}" || rec == "]") {
             if (depth == 4 && installed) {
                 at = index(substr(resolution, 2), "@")
-                if (at > 0 && version != "" && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
+                if (at > 0 && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
                     print substr(resolution, 1, at) "|" version
                 installed = 0
             }
@@ -4128,26 +4411,20 @@ yarn_json_packages() {
     }' | sort -u
 }
 
-# Function to analyze a yarn.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-# Supports Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
+# True when a yarn.lock is written in JSON (Yarn 6), byte order mark or not.
+yarn_lock_is_json() {
+    sed $'1s/^\357\273\277//' "$1" 2>/dev/null | grep -m 1 '[^[:space:]]' | grep -q '^[[:space:]]*{'
+}
+
+# yarn.lock: Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
 # Yarn 6.
-# An optional third argument is the file to read, findings being reported
-# against the first (bun.lockb printed as a yarn v1 lockfile).
-analyze_yarn_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-    local lock_text="${3:-$1}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible)
-    local packages
-    if grep -m 1 '[^[:space:]]' "$lock_text" 2>/dev/null | grep -q '^[[:space:]]*{'; then
-        packages=$(yarn_json_packages "$lock_text") || { report_parser_failure "$lockfile"; return 0; }
-    else
-    packages=$(set -o pipefail; awk '
+yarn_lock_packages() {
+    if yarn_lock_is_json "$1"; then
+        yarn_json_packages "$1"
+        return
+    fi
+    set -o pipefail
+    awk '
     # Package name of one yarn descriptor ("name@range", "@scope/name@range").
     # An npm alias "alias@npm:real@^1" installs "real", so return that.
     function spec_name(spec,   at, name, rest) {
@@ -4163,11 +4440,13 @@ analyze_yarn_lock() {
         return name
     }
     function flush() {
-        if (pkg != "" && ver != "" && ver !~ /^(workspace|file|link|npm|portal|patch|exec):/ && ver != "0.0.0-use.local")
+        if (pkg != "" && ver !~ /^(workspace|file|link|npm|portal|patch|exec):/ && ver != "0.0.0-use.local")
             print pkg "|" ver
         pkg = ver = indent = ""
     }
     { sub(/\r$/, "") }
+    # A UTF-8 byte order mark is an encoding marker, not lockfile text.
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     # Block header: one or more comma-separated descriptors ending in ":".
     /^[^[:space:]#].*:$/ {
         flush()
@@ -4201,37 +4480,23 @@ analyze_yarn_lock() {
         next
     }
     END { flush() }
-    ' "$lock_text" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-    fi
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Function to analyze a pnpm-lock.yaml file
-# Optimized: unified awk extraction for both formats (POSIX-compatible)
-analyze_pnpm_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible)
-    local packages
-    packages=$(set -o pipefail; awk '
+# pnpm-lock.yaml, every lockfile version.
+pnpm_lock_packages() {
+    set -o pipefail
+    awk '
+    # An entry that ends without a version. Directories and links have none.
+    function missing() {
+        if (want_fields && entry !~ /(^|@)(file|link):/) print entry "|"
+        want_fields = 0
+    }
     BEGIN { in_packages=0 }
+    # A UTF-8 byte order mark is an encoding marker, not lockfile text.
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     /^packages:/ { in_packages=1; next }
-    /^[a-zA-Z]/ && !/^[[:space:]]/ && in_packages { in_packages=0 }
+    /^[a-zA-Z]/ && !/^[[:space:]]/ && in_packages { missing(); in_packages=0 }
     in_packages {
         line = $0
         # A package installed from a tarball URL or git names no version in
@@ -4252,7 +4517,7 @@ analyze_pnpm_lock() {
         }
         # Only package-map keys, never nested dependency metadata.
         if (line !~ /^  [^[:space:]].*:[[:space:]]*$/) next
-        want_fields = 0; field_name = ""; field_version = ""
+        missing(); field_name = ""; field_version = ""
         # Remove leading whitespace
         gsub(/^[[:space:]]+/, "", line)
         # Remove trailing colon
@@ -4262,6 +4527,8 @@ analyze_pnpm_lock() {
         gsub(/[\047"]$/, "", line)
         # Remove leading slash (old format)
         gsub(/^\//, "", line)
+
+        entry = line
 
         # Peer suffixes identify resolutions of this same installed version.
         sub(/\(.*/, "", line)
@@ -4296,19 +4563,14 @@ analyze_pnpm_lock() {
         # The key names no version: read the name: and version: fields.
         want_fields = 1
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    END { missing() }
+    ' "$1" 2>/dev/null | sort -u
+}
 
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+# True when a bun.lock that can be read sits beside a bun.lockb.
+bun_lock_beside() {
+    local text_lock="${1%/*}/bun.lock"
+    [ -f "$text_lock" ] && lockfile_recognized "$text_lock" && grep -q '[^[:space:]]' "$text_lock"
 }
 
 # bun.lockb is binary: `bun <file>` prints it as a yarn v1 lockfile (bun
@@ -4322,7 +4584,7 @@ prepare_bun_lockbs() {
     local lf abs text neutral="" reason
     while IFS= read -r lf; do
         [ "${lf##*/}" = bun.lockb ] && [ -r "$lf" ] || continue
-        [ ! -f "${lf%/*}/bun.lock" ] || continue
+        ! bun_lock_beside "$lf" || continue
         reason=""
         if ! command -v bun >/dev/null 2>&1; then
             reason="bun.lockb is binary and bun is not installed to read it"
@@ -4354,12 +4616,12 @@ prepare_bun_lockbs() {
 analyze_bun_lockb() {
     local lockfile="$1" eco="${2:-npm}"
     if [ -n "${BUN_LOCKB_TEXT[$lockfile]+x}" ]; then
-        analyze_yarn_lock "$lockfile" "$eco" "${BUN_LOCKB_TEXT[$lockfile]}"
+        analyze_npm_lock "$lockfile" "$eco"
         return 0
     fi
     # Reported here: no "no package could be read" warning on top.
     LOCKFILE_SKIPPED=1
-    if [ -f "${lockfile%/*}/bun.lock" ]; then
+    if bun_lock_beside "$lockfile"; then
         echo "   ⏩ [$lockfile] Skipped: bun uses the bun.lock beside it"
     elif ! command -v bun >/dev/null 2>&1; then
         echo -e "${YELLOW}⚠️  [$lockfile] Not scanned: bun.lockb is binary; install bun (https://bun.sh) to read it, or run bun install --save-text-lockfile to write bun.lock${NC}"
@@ -4368,20 +4630,11 @@ analyze_bun_lockb() {
     fi
 }
 
-# Function to analyze a bun.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-analyze_bun_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Use awk to extract all packages in one pass (POSIX-compatible). bun.lock
-    # is JSON with trailing commas: one that does not end with the closing
-    # brace was cut, and the packages after the cut are unknown.
-    local packages
-    packages=$(set -o pipefail; awk '
+# bun.lock, JSON with trailing commas: one that does not end with the closing
+# brace was cut, and the packages after the cut are unknown.
+bun_lock_packages() {
+    set -o pipefail
+    awk '
     { sub(/\r$/, "") }
     /[^[:space:]]/ { last_line = $0 }
     END { if (last_line !~ /\}[[:space:]]*$/) exit 1 }
@@ -4425,38 +4678,26 @@ analyze_bun_lock() {
             if (substr(temp, i, 1) == "@") { idx = i; break }
         }
         if (idx > 1) print substr(temp, 1, idx-1) "|" substr(temp, idx+1)
+        next
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    # An entry that names nothing after the package: its version is missing.
+    match($0, /^[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*\["@?[^"@]+@?"/) {
+        temp = substr($0, RSTART, RLENGTH - 1)
+        sub(/^.*\["/, "", temp)
+        sub(/@$/, "", temp)
+        print temp "|"
+    }
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Function to analyze a deno.lock file
-# Optimized: uses awk for batch extraction (POSIX-compatible)
-analyze_deno_lock() {
-    local lockfile="$1"
-    local eco="${2:-npm}"
-
-    # Track vulnerabilities found in this file
-    local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
-
-    # Only the keys of the npm package map name installed npm packages:
-    # "npm" (lockfile v4/v5), "packages"."npm" (v3) and "npm"."packages" (v2).
-    # jsr packages, specifiers and remote URLs sit in sibling sections and
-    # are not npm packages. json_structural_lines makes the layout (pretty or
-    # compact) irrelevant: an object opens at the end of its record.
-    local packages
-    packages=$(set -o pipefail; json_structural_lines "$lockfile" 2>/dev/null | awk '
+# deno.lock. Only the keys of the npm package map name installed npm packages:
+# "npm" (lockfile v4/v5), "packages"."npm" (v3) and "npm"."packages" (v2).
+# jsr packages, specifiers and remote URLs sit in sibling sections and are not
+# npm packages. json_structural_lines makes the layout (pretty or compact)
+# irrelevant: an object opens at the end of its record.
+deno_lock_packages() {
+    set -o pipefail
+    json_structural_lines "$1" 2>/dev/null | awk '
     {
         rec = $0
         sub(/[[:space:]]+$/, "", rec)
@@ -4481,22 +4722,12 @@ analyze_deno_lock() {
             version = substr(key, at_idx + 2)
             sub(/_.*/, "", version)
             if (version ~ /^[0-9]/) print pkg_name "|" version
+        } else if (in_npm && last == "{" && key != "" && key != "specifiers" && key != "packages") {
+            print key "|"
         }
         stack[++depth] = key
     }
-    ' | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    # Process extracted packages
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    # Check if vulnerabilities were found in this file
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' | sort -u
 }
 
 # Export vulnerabilities to JSON format
@@ -4649,11 +4880,51 @@ lockfile_recognized() {
         pubspec.lock) pattern='^(packages|sdks):' ;;
         mix.lock) pattern='%\{' ;;
         Package.resolved) pattern='"(pins|object)"[[:space:]]*:' ;;
-        *) return 0 ;;   # free-form (requirements.txt, workflows) or an SBOM
+        *.deps.json) pattern='"(libraries|targets|runtimeTarget)"[[:space:]]*:' ;;
+        # Free-form text (requirements, workflows) has no header to look for.
+        # Refuse what is certainly something else: a JSON or HTML answer saved
+        # in its place, a git-lfs pointer, UTF-16 text.
+        *)
+            awk '
+            NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
+            NR == 1 && (substr($0, 1, 2) == "\377\376" || substr($0, 1, 2) == "\376\377") { bad = 1; exit }
+            /[^[:space:]]/ {
+                bad = ($0 ~ /^[[:space:]]*[{<]/ || $0 ~ /^version https:\/\/git-lfs/ || $0 ~ /^[0-9][0-9][0-9]: /)
+                exit
+            }
+            END { exit bad }' "$file" 2>/dev/null
+            return ;;
     esac
     # A UTF-8 byte order mark may precede the first header.
     sed $'1s/^\357\273\277//' "$file" 2>/dev/null | grep -Eq -- "$pattern" && return 0
     ! grep -q '[^[:space:]]' "$file" 2>/dev/null
+}
+
+# True when FILE, from which no package could be read, does list packages that
+# are published somewhere: their versions are missing or written in a way the
+# parser does not know. Local projects and git checkouts have no version to
+# check, and a file without dependencies is complete.
+lockfile_lists_packages() {
+    local file="$1" pattern
+    case "${file##*/}" in
+        Cargo.lock) pattern='^[[:space:]]*(source|checksum)[[:space:]]*=' ;;
+        poetry.lock|uv.lock|pdm.lock|pylock.toml|pylock.*.toml)
+            pattern='(registry|index)[[:space:]]*=|(hash|sha256)' ;;
+        Pipfile.lock) pattern='"(hashes|index)"[[:space:]]*:' ;;
+        Gemfile.lock|gems.locked)
+            awk '/^[A-Za-z]/ { gem = /^GEM/ } gem && /^    [^ ]/ { found = 1 } END { exit !found }' "$file"
+            return ;;
+        composer.lock) pattern='"dist"[[:space:]]*:' ;;
+        gradle.lockfile|*-gradle.lockfile) pattern='^[[:space:]]*[^#=[:space:]]+:[^=]*=' ;;
+        packages.config) pattern='<package[[:space:]]' ;;
+        packages.lock.json) pattern='"type"[[:space:]]*:[[:space:]]*"(Direct|Transitive|CentralTransitive)"' ;;
+        *.deps.json) pattern='"type"[[:space:]]*:[[:space:]]*"package"' ;;
+        pubspec.lock) pattern='source:[[:space:]]*"?hosted' ;;
+        mix.lock) pattern='\{:hex,' ;;
+        go.sum) awk 'NF && $2 !~ /\/go\.mod$/ { found = 1 } END { exit !found }' "$file"; return ;;
+        *) return 1 ;;
+    esac
+    grep -Eq -- "$pattern" "$file"
 }
 
 # Derive the per-basename lookup tables from ECOSYSTEM_REGISTRY. Called once
@@ -4890,7 +5161,7 @@ analyze_pipfile_lock() {
 #
 # Two registry rows feed these:
 #   go.sum -> analyze_go_sum   (authoritative: the full transitive build list)
-#   go.mod -> analyze_go_mod   (fallback ONLY when no go.sum sits beside it)
+#   go.mod -> analyze_go_mod   (fallback ONLY when no go.sum beside it lists a module)
 #
 # Canonical package identity is the full, case-sensitive module path (matching
 # the golang feed emission, e.g. pkg:golang/golang.org/x/text@...). Versions are
@@ -4911,7 +5182,23 @@ analyze_go_sum() {
     local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
 
     local packages
-    packages=$(set -o pipefail; awk '
+    packages=$(go_sum_packages "$lockfile") || { report_parser_failure "$lockfile"; return 0; }
+
+    while IFS='|' read -r pkg_name version; do
+        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
+
+    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
+    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
+        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+    fi
+}
+
+# "module|version" lines of a go.sum.
+go_sum_packages() {
+    set -o pipefail
+    awk '
     # Decode go.sum !-escaping: "!x" -> uppercase X (module paths only).
     function decode_bang(s,   out, i, c, n) {
         out = ""
@@ -4938,22 +5225,20 @@ analyze_go_sum() {
         mod = decode_bang(mod)
         print mod "|" ver
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Parse a go.mod file. FALLBACK ONLY: when a go.sum exists next to this go.mod,
-# analyze_go_sum already covers the (larger, transitive) build list, so bail out
-# silently to avoid double reporting.
+# True when the go.sum of DIR is scanned and lists modules: it then covers the
+# go.mod beside it. An empty, unreadable or skipped one covers nothing.
+go_sum_covers() {
+    local sum="$1/go.sum"
+    case $'\n'"$LOCKFILES"$'\n' in *$'\n'"$sum"$'\n'*) ;; *) return 1 ;; esac
+    [ -r "$sum" ] && lockfile_recognized "$sum" && [ -n "$(go_sum_packages "$sum")" ]
+}
+
+# Parse a go.mod file. FALLBACK ONLY: when the go.sum next to this go.mod lists
+# modules (see go_sum_covers), analyze_go_sum already covers the (larger,
+# transitive) build list, so bail out silently to avoid double reporting.
 #
 # Handles both require forms:
 #   require mod vX.Y.Z
@@ -4967,10 +5252,10 @@ analyze_go_mod() {
     local lockfile="$1"
     local eco="${2:-golang}"
 
-    # If a go.sum sits beside this go.mod, it is authoritative — do nothing.
+    # If a go.sum with modules sits beside this go.mod, it is authoritative.
     local godir="${lockfile%/*}"
     [ "$godir" = "$lockfile" ] && godir="."
-    if [ -f "$godir/go.sum" ]; then
+    if go_sum_covers "$godir"; then
         LOCKFILE_SKIPPED=1
         return 0
     fi
@@ -5171,6 +5456,7 @@ analyze_toml_pkg_lock() {
         pkg_version = ""
         local_pkg = 0
     }
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     # Start of a new [[package]] block: flush, then open the capture window.
     /^[[:space:]]*\[\[packages?\]\][[:space:]]*(#.*)?$/ {
         emit_pkg()
@@ -5497,6 +5783,7 @@ analyze_gradle_lockfile() {
 
     local packages
     packages=$(set -o pipefail; awk '
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     {
         line = $0
         gsub(/\r/, "", line)                       # tolerate CRLF checkouts
@@ -5960,6 +6247,7 @@ analyze_pubspec_lock() {
         pkg_version = ""
     }
     BEGIN { in_packages = 0 }
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     {
         gsub(/\r/, "", $0)                     # tolerate CRLF checkouts
     }
@@ -7373,7 +7661,13 @@ feed_emit_raw() {
             return 1
         fi
     fi
-    if ! cat "$parts_dir"/part.* > "$combined"; then
+    # An advisory whose package name cannot be written as a purl is left out:
+    # one such line would have the whole feed refused (see feed_install).
+    if ! cat "$parts_dir"/part.* | awk -v pattern="^$FEED_LINE_PATTERN" '
+        $0 ~ pattern { print; next }
+        { dropped++ }
+        END { if (dropped) print "⚠️  Dropped " dropped " line(s) that are not a versioned purl" > "/dev/stderr" }
+        ' > "$combined"; then
         echo "Error: unable to write $combined; previous output preserved" >&2
         rm -rf "$parts_dir"
         return 1
@@ -7402,15 +7696,19 @@ feed_generated_header() {
     esac
 }
 
+# A usable feed line: pkg:type/name@version-or-range[?...].
+FEED_LINE_PATTERN='pkg:[^/?#]+/[^?#]+@[^?#].*'
+
 # Replace a feed file with a staged one, atomically, only when the staged file
 # holds advisories: an empty result means a broken download or parse, not a
 # feed with no advisory. Feed files are world-readable like committed ones (mktemp
 # creates them 0600). Returns non-zero when the previous file was kept.
 feed_install() {
     local staged="$1" out_file="$2"
-    # Only purl lines, comments and blank lines: an HTML page (proxy block
-    # page, captive portal) served with 200 is not a feed.
-    if grep -qvE '^(pkg:|#|$)' "$staged"; then
+    # Only versioned purls, comments and blank lines: an HTML page (proxy
+    # block page, captive portal) served with 200 is not a feed, and an entry
+    # without a version can match nothing.
+    if grep -qvE "^($FEED_LINE_PATTERN|#|\$)" "$staged"; then
         echo "⚠️  ${out_file##*/} is not a purl feed; previous file preserved" >&2
         rm -f "$staged"
         return 1
@@ -8546,6 +8844,14 @@ discover_project_files() {
         register_temp_file "$find_list"
         find "${find_args[@]}" > "$find_list" 2>/dev/null || find_status=$?
         while IFS= read -r -d '' entry; do
+            # The output directory may hold other repositories, fetched
+            # earlier, and files of the user: only the copies of this run are
+            # scanned, so a report never mixes repositories.
+            if [ "$SEARCH_DIR" = "$GITHUB_OUTPUT_DIR" ] && [ "$use_github" = true ]; then
+                local copy_name="${entry#"${SEARCH_DIR%/}"/}"
+                copy_name="${copy_name#/}"
+                [ -n "${GITHUB_FETCHED[${copy_name%%/*}]+x}" ] || continue
+            fi
             if [ ${#default_prune_args[@]} -gt 0 ] && [ -d "$entry" ]; then
                 PRUNED_DIRS+=("$entry")
             else
@@ -8676,9 +8982,10 @@ discover_project_files() {
     # (lodash ^4.17.0 would be checked as 4.17.0 while the lock has 4.18.1).
     # Skip a package.json whose directory holds an npm-family lockfile, or
     # whose ancestor (up to the scan root) is a workspace root with one. A
-    # lockfile that cannot be read (unreadable, not a lockfile, or a bun.lockb
-    # bun could not print) covers nothing: the manifest is scanned instead, and
-    # the lockfile is still reported as not scanned. Nor does a blank one.
+    # lockfile that cannot be read (unreadable, not a lockfile, entries without
+    # their version, or a bun.lockb bun could not print) covers nothing: the
+    # manifest is scanned instead, and the lockfile is still reported as not
+    # scanned. Nor does a blank one (see npm_lock_covers).
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()
@@ -8686,11 +8993,8 @@ discover_project_files() {
         while IFS= read -r lf; do
             [ -r "$lf" ] || continue
             case "${lf##*/}" in
-                bun.lockb)
-                    [ -z "${BUN_LOCKB_TEXT[$lf]+x}" ] || npm_lock_dirs["${lf%/*}"]=1 ;;
-                package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|deno.lock)
-                    lockfile_recognized "$lf" && grep -q '[^[:space:]]' "$lf" || continue
-                    npm_lock_dirs["${lf%/*}"]=1 ;;
+                package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|bun.lockb|deno.lock)
+                    ! npm_lock_covers "$lf" || npm_lock_dirs["${lf%/*}"]=1 ;;
             esac
         done <<< "$LOCKFILES"
         if [ ${#npm_lock_dirs[@]} -gt 0 ]; then
@@ -8772,10 +9076,18 @@ report_parser_failure() {
 # A project file that is not what its name announces (see lockfile_recognized)
 # was not scanned either.
 report_unrecognized_file() {
-    local base="${1##*/}"
+    local base="${2:-${1##*/}}"
     echo -e "${RED}❌ [$1] Not a readable $base (unknown format or later version): it was not scanned${NC}"
     UNREADABLE_FILES+=("$1")
     INCOMPLETE_REASONS+=("$1 is not a readable $base: it was not scanned")
+}
+
+# A lockfile lists packages without the version that identifies them. What it
+# does name was checked; the rest is unknown.
+report_damaged_lockfile() {
+    echo -e "${RED}❌ [$1] Lists packages whose version is missing or cannot be read: they were not checked${NC}"
+    LOCKFILE_SKIPPED=1
+    INCOMPLETE_REASONS+=("$1 lists packages whose version is missing or cannot be read: they were not checked")
 }
 
 # Print the merged advisories of one finding ("rec||rec", each record
@@ -9218,11 +9530,11 @@ main() {
     fi
 
     # --package-name: look the package up in the project through a virtual
-    # purl entry (NAME@VERSION, or every version when none is given) and, for
-    # an exact --package-version, check that version against the feeds. Only
-    # this package is reported; without another source, the default feed of
+    # purl entry (NAME@VERSION, or every version when none is given) and check
+    # --package-version, a version or a range, against the feeds. Only this
+    # package is reported; without another source, the default feed of
     # --ecosystem is loaded.
-    local package_lookup_file=""
+    local package_lookup_file="" package_range=false
     if [ -n "$name" ]; then
         if ! package_lookup_file=$(mktemp); then
             echo -e "${RED}❌ Error: Unable to create a temporary file${NC}"
@@ -9230,6 +9542,14 @@ main() {
         fi
         register_temp_file "$package_lookup_file"
         printf 'pkg:%s/%s@%s\n' "$ecosystem" "$name" "${package_version:-*}" > "$package_lookup_file"
+        if [ -n "$package_version" ] && is_version_range "$package_version"; then
+            package_range=true
+            CHECK_ECO="$ecosystem"
+            if ! range_bounds "$package_version"; then
+                echo -e "${RED}❌ Error: --package-version '$package_version' is not a version range this tool can read${NC}"
+                exit "$EXIT_ERROR"
+            fi
+        fi
         canonical_package_name "$ecosystem" "$name"
         PACKAGE_FILTER="$ecosystem:$CANON_NAME"
         cli_sources=true
@@ -9278,6 +9598,11 @@ main() {
         
         # If --github-only, exit after fetching
         if [ "$GITHUB_ONLY" = true ]; then
+            if [ "$GITHUB_FAILED_REPOS" -gt 0 ]; then
+                INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
+                report_incomplete
+                exit "$EXIT_INCOMPLETE"
+            fi
             echo -e "${GREEN}✅ GitHub packages fetched successfully. Use without --github-only to analyze.${NC}"
             exit 0
         fi
@@ -9306,7 +9631,7 @@ main() {
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
             # Yarn 6 writes yarn.lock as JSON, earlier versions do not.
-            yarn.lock) grep -m 1 '[^[:space:]]' "$project_input" | grep -q '^[[:space:]]*{' || continue ;;
+            yarn.lock) yarn_lock_is_json "$project_input" || continue ;;
             package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
@@ -9419,11 +9744,13 @@ main() {
         fi
     fi
 
-    # 4. --package-name: check the exact version itself, then add the lookup
+    # 4. --package-name: check the version or range itself, then add the lookup
     #    entry (loaded last so the version check cannot match it).
     if [ -n "$name" ]; then
-        if [ -n "$package_version" ] && [[ "$package_version" != *[\ \<\>=\^~*,\|]* ]]; then
+        if [ -n "$package_version" ]; then
+            CHECK_AS_RANGE="$package_range"
             check_vulnerability "$ecosystem" "$CANON_NAME" "$package_version" "--package-name" || true
+            CHECK_AS_RANGE=false
         fi
         load_data_source "$package_lookup_file" "purl" "Package lookup: $name" "" lookup || exit "$EXIT_ERROR"
         sources_loaded=true
@@ -9517,7 +9844,12 @@ main() {
                 report_unreadable_file "$lockfile"
                 continue
             fi
-            if [ -z "${SBOM_FILES[$lockfile]+x}" ] && ! lockfile_recognized "$lockfile"; then
+            if [ -n "${SBOM_FILES[$lockfile]+x}" ]; then
+                if ! json_report_recognized sbom "$lockfile"; then
+                    report_unrecognized_file "$lockfile" "CycloneDX or SPDX SBOM"
+                    continue
+                fi
+            elif ! lockfile_recognized "$lockfile"; then
                 report_unrecognized_file "$lockfile"
                 continue
             fi
@@ -9543,7 +9875,11 @@ main() {
             # A lockfile with content that yields no package at all is either
             # empty of dependencies or in a shape the parser does not read:
             # say so instead of letting "no vulnerabilities" imply a check.
-            if [ -n "$lock_parser" ] && [ "$LOCKFILE_SKIPPED" = 0 ] &&
+            # One that does list published packages was not checked at all.
+            if [ "$LOCKFILE_SKIPPED" = 0 ] && [ "${CHECKED_PACKAGE_COUNT:-0}" = "$checked_before" ] &&
+                [ -z "${SBOM_FILES[$lockfile]+x}" ] && lockfile_lists_packages "$lockfile"; then
+                report_damaged_lockfile "$lockfile"
+            elif [ -n "$lock_parser" ] && [ "$LOCKFILE_SKIPPED" = 0 ] &&
                 [ "${CHECKED_PACKAGE_COUNT:-0}" = "$checked_before" ] &&
                 grep -q '[^[:space:]]' "$lockfile" 2>/dev/null; then
                 echo -e "${YELLOW}⚠️  [$lockfile] No package could be read from this file (no dependency, or an unsupported format)${NC}"

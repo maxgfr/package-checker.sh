@@ -11,6 +11,59 @@ check_dependencies() {
     done
 }
 
+# One line of a curl config file: a quoted value.
+curl_config_line() {
+    local value="$2"
+    value="${value//\\/\\\\}"
+    value="${value//\"/\\\"}"
+    value="${value//$'\n'/}"
+    printf '%s = "%s"\n' "$1" "${value//$'\r'/}"
+}
+
+# curl, with a request header (the GitHub token) and a URL (a source's may
+# hold a key) read from a file descriptor: every user of the machine can read
+# the arguments of a process. Either may be empty.
+# Usage: curl_private HEADER URL [curl arguments...]
+curl_private() {
+    local header="$1" url="$2"
+    shift 2
+    if [ -z "$header$url" ]; then
+        curl "$@"
+        return
+    fi
+    curl "$@" -K <(
+        [ -z "$header" ] || curl_config_line header "$header"
+        [ -z "$url" ] || curl_config_line url "$url"
+    )
+}
+
+# A URL as printed and written in the reports: its login, the value of its
+# query parameters and its fragment can be credentials. Sets REDACTED_URL
+# (the argument itself when it is not a URL).
+redact_url() {
+    local url="$1" scheme rest query="" out=""
+    REDACTED_URL="$url"
+    [[ "$url" =~ ^[A-Za-z][A-Za-z0-9+.-]*:// ]] || return 0
+    scheme="${BASH_REMATCH[0]}"
+    rest="${url#"$scheme"}"
+    [[ "$rest" != *'#'* ]] || { out='#***'; rest="${rest%%#*}"; }
+    if [[ "$rest" == *'?'* ]]; then
+        local -a params
+        local param
+        IFS='&' read -r -d '' -a params <<< "${rest#*\?}" || true
+        for param in "${params[@]}"; do
+            case "$param" in
+                *=*) query+="${query:+&}${param%%=*}=***" ;;
+                *) query+="${query:+&}***" ;;
+            esac
+        done
+        out="?$query$out"
+        rest="${rest%%\?*}"
+    fi
+    [[ "${rest%%/*}" != *@* ]] || rest="***@${rest#*@}"
+    REDACTED_URL="$scheme$rest$out"
+}
+
 # Caches of the two resolvers below: values inherited from the environment
 # must never stand in for them (they decide where the built-in feeds come from).
 unset SCRIPT_HOME BREW_PREFIX

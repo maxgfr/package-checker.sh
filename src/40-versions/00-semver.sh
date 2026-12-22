@@ -445,6 +445,65 @@ version_in_range() {
     return 0
 }
 
+# True when a version string is a range: operators, spaces, wildcards (*, 1.x),
+# alternatives or a Maven/NuGet interval. Same rule as range_like in
+# AWK_FEED_LIB.
+is_version_range() {
+    local range_re='[][:space:]<>=,^~*|[(]|\.[xX](\.|$)'
+    [[ "$1" =~ $range_re ]]
+}
+
+# Every version a range names as a bound, shorthands expanded, in RANGE_BOUNDS.
+# Non-zero when a part of the range cannot be read. Uses CHECK_ECO.
+range_bounds() {
+    local range="$1" part key token parsed interval_re='^[[:space:]]*[[(]'
+    RANGE_BOUNDS=()
+    if [[ "$range" =~ $interval_re ]]; then
+        _prepare_interval "$range"
+        range="$INTERVAL_RANGE"
+    fi
+    while :; do
+        part="${range%%|*}"
+        part="${part#"${part%%[![:space:]]*}"}"
+        part="${part%"${part##*[![:space:]]}"}"
+        if [ -n "$part" ] && [ "$part" != "*" ]; then
+            [[ "$part" == *[0-9]* ]] || return 1
+            key="${CHECK_ECO:-npm}|$part"
+            [ -n "${RANGE_CACHE[$key]+x}" ] || _prepare_range "$part" "$key"
+            parsed="${RANGE_CACHE[$key]} ${RANGE_EXCLUDES[$key]:-}"
+            [ "${parsed%% *}" != "!" ] || return 1
+            for token in ${parsed//:/ }; do
+                [[ "$token" != *[0-9]* ]] || RANGE_BOUNDS+=("$token")
+            done
+        fi
+        [[ "$range" == *"|"* ]] || break
+        range="${range#*|}"
+        range="${range#|}"
+    done
+}
+
+# True when a version can satisfy both ranges. Two ranges overlap when the
+# lowest version of one of them is in the other: it is one of the bounds
+# they name, the version right after it (">1.2.3"), or 0.
+ranges_overlap() {
+    local -a candidates=(0)
+    local range bound base base_re='^[vV]?([0-9]+(\.[0-9]+)*)'
+    for range in "$1" "$2"; do
+        range_bounds "$range" || continue
+        for bound in "${RANGE_BOUNDS[@]}"; do
+            candidates+=("$bound")
+            [[ "$bound" =~ $base_re ]] || continue
+            base="${BASH_REMATCH[1]}"
+            while [[ "$base" != *.*.* ]]; do base+=".0"; done
+            candidates+=("${base%.*}.$(( 10#${base##*.} + 1 ))")
+        done
+    done
+    for bound in "${candidates[@]}"; do
+        if version_in_range "$bound" "$1" && version_in_range "$bound" "$2"; then return 0; fi
+    done
+    return 1
+}
+
 # Check if a version matches a vulnerable version (exact or pre-release of it)
 version_matches_vulnerable() {
     local installed_version="$1"

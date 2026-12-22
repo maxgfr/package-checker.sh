@@ -36,6 +36,7 @@ analyze_toml_pkg_lock() {
         pkg_version = ""
         local_pkg = 0
     }
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     # Start of a new [[package]] block: flush, then open the capture window.
     /^[[:space:]]*\[\[packages?\]\][[:space:]]*(#.*)?$/ {
         emit_pkg()

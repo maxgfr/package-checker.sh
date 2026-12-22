@@ -55,6 +55,7 @@ analyze_pubspec_lock() {
         pkg_version = ""
     }
     BEGIN { in_packages = 0 }
+    NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
     {
         gsub(/\r/, "", $0)                     # tolerate CRLF checkouts
     }

@@ -715,7 +715,7 @@ class ReportRegressionTests(CheckerCase):
                          "pkg:npm/demo@1.5.0?ghsa=GHSA-aaaa&severity=moderate&source=osv",
                          "pkg:npm/other@2.0.0?ghsa=GHSA-bbbb&severity=low")
         result = self.shell('''
-            fetch_github_packages() { :; }; sleep() { :; }
+            fetch_github_packages() { GITHUB_FETCHED=([repo-a]=1 [repo-b]=1); }; sleep() { :; }
             github_request() { case "$1" in *repo-a/issues*) printf '[{"title":"🟡 Security: 1 vulnerability in `demo` [MEDIUM]"}]';; *) printf '[]';; esac; }
             create_github_issue() { printf 'CREATE %s :: %s\\n' "$1" "$2"; }
             GITHUB_TOKEN=x main --github-org org --source ''' + str(feed) + ''' --create-multiple-issues --no-config''')
@@ -824,18 +824,20 @@ class AuditRegressionTests(CheckerCase):
         self.assertEqual(result.stdout.strip(), "3", result.stderr)
 
     def test_fetch_keeps_a_directory_it_did_not_create(self):
-        self.write("packages/repo/own-work.txt", "keep me\n")
+        own = self.write("packages/repo/own-work.txt", "keep me\n")
         body = '''
             github_request() { printf '{"default_branch":"main","tree":[{"path":"package.json"}]}'; }
             curl() { printf '{}'; }
             search_package_json_in_repo_tree org/repo repo'''
+        self.assertEqual(self.shell(body).returncode, 1)
+        self.assertEqual([path.name for path in own.parent.iterdir()], ["own-work.txt"])
+        # An empty directory is free to use, and what a fetch saved is replaced.
+        own.unlink()
+        self.assertEqual(self.shell(body.replace("package.json", "yarn.lock")).returncode, 0)
+        self.assertTrue((self.root / "packages/repo/yarn.lock").exists())
         self.assertEqual(self.shell(body).returncode, 0)
-        self.assertTrue((self.root / "packages/repo/own-work.txt").exists())
         self.assertTrue((self.root / "packages/repo/package.json").exists())
-        (self.root / "packages/repo/stale.json").write_text("{}")
-        (self.root / "packages/repo/own-work.txt").unlink()
-        self.assertEqual(self.shell(body).returncode, 0)
-        self.assertFalse((self.root / "packages/repo/stale.json").exists())
+        self.assertFalse((self.root / "packages/repo/yarn.lock").exists())
 
     def test_reusable_workflow_keeps_the_script_out_of_the_workspace(self):
         workflow = (ROOT / ".github/workflows/reusable-check.yml").read_text()

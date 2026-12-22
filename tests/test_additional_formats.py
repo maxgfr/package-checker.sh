@@ -9,8 +9,8 @@ class AdditionalFormatsTests(AuditCase):
         for filename in ("pylock.toml", "pylock.dev.toml"):
             with self.subTest(filename=filename):
                 content = 'lock-version = "1.0"\n[[packages]]\nname = "Demo_Pkg"\nversion = "1.2.3"\n[packages.archive]\nurl = "https://example.invalid/demo"\n'
-                self.write(filename, content)
                 self.assertEqual(self.findings(filename, content, "pkg:pypi/demo-pkg@1.2.3"), {"demo-pkg@1.2.3"})
+                (self.root / filename).unlink()
 
     def test_gems_locked(self):
         self.assertEqual(self.findings("gems.locked", "GEM\n  remote: https://rubygems.org/\n  specs:\n    demo (1.2.3)\n",

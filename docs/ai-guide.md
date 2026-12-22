@@ -323,7 +323,7 @@ package-checker --fetch-osv ./data/osv.purl
 | `-f`, `--format` | `FORMAT` | Force format: json, csv, purl, sarif, sbom-cyclonedx, trivy-json |
 | `--csv-columns` | `COLS` | CSV column mapping: `"name,versions"` or `"1,2"` |
 | `--package-name` | `NAME` | Check specific package |
-| `--package-version` | `VER` | Check specific version (requires `--package-name`) |
+| `--package-version` | `VER` | Version or range to check (requires `--package-name`) |
 | `--ecosystem` | `ECO` | Ecosystem for `--package-name` (default npm; npm, pypi, golang, maven, cargo, gem, composer, nuget, pub, hex, swift, githubactions, runtime) |
 | `-c`, `--config` | `FILE` | Config file path |
 | `--no-config` | — | Skip config file |
@@ -355,7 +355,7 @@ package-checker --fetch-osv ./data/osv.purl
 | `--update-feeds` | — | Download the published feeds into `--data-dir` (atomic) and exit |
 | `--strict` | — | Exit 3 on any incompleteness, even with findings; a missing feed stops the run before the scan |
 
-Exit codes: 0 = nothing found and the scan is complete, 1 = vulnerable packages found, 2 = error (usage, data, unexpected failure), 3 = incomplete scan (missing feed, unreadable or unsupported file such as `bun.lockb` without `bun`, unreadable directory, unfetchable repository). The JSON report adds `incomplete`, `incomplete_reasons`, `sources` (per data source: kind, ecosystem, file, name, status, origin, origin_type, entries, date, age_days, stale) and `files` (gitignored_scanned, gitignored_skipped, unreadable, unsupported, pruned: directories the default prune list skipped).
+Exit codes: 0 = nothing found and the scan is complete, 1 = vulnerable packages found, 2 = error (usage, data, unexpected failure), 3 = incomplete scan (missing feed, unreadable or unsupported file such as `bun.lockb` without `bun`, lockfile listing packages without a readable version, unreadable directory, unfetchable repository, also with `--github-only`). The JSON report adds `incomplete`, `incomplete_reasons`, `sources` (per data source: kind, ecosystem, file, name, status, origin, origin_type, entries, date, age_days, stale) and `files` (gitignored_scanned, gitignored_skipped, unreadable, unsupported, pruned: directories the default prune list skipped).
 
 ---
 

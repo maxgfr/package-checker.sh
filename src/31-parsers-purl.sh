@@ -188,6 +188,8 @@ parse_purl_to_lookup_eval() {
             gsub(/^[[:space:]]+|[[:space:]\r]+$/, "", line)
             if (substr(line, 1, 4) != "pkg:") next
         }
+        # A purl without a version names no release: it is not an entry.
+        if (line !~ /^pkg:[^\/?#]+\/[^?#]+@[^?#]/) { ignored++; next }
         raw_count++
         if (filtering) {
             # Last segment of the name, without decoding the whole purl.
@@ -215,6 +217,9 @@ parse_purl_to_lookup_eval() {
         add_entry(canon_key, version, record, is_range)
     }
 
-    END { emit_lookup() }
+    END {
+        printf "FEED_IGNORED_COUNT=%d\n", ignored
+        emit_lookup()
+    }
     ' "$file"
 }

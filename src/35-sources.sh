@@ -50,6 +50,19 @@ detect_format_from_url() {
     esac
 }
 
+# True when a JSON report has the shape its format announces. A report without
+# finding is clean, but an error answer ({"message": "Not Found"}) is no report.
+json_report_recognized() {
+    local pattern
+    case "$1" in
+        sarif) pattern='"runs"[[:space:]]*:' ;;
+        sbom|sbom-cyclonedx) pattern='"(bomFormat|components|spdxVersion|SPDXID)"[[:space:]]*:' ;;
+        trivy|trivy-json) pattern='"(Results|SchemaVersion|ArtifactName)"[[:space:]]*:' ;;
+        *) return 0 ;;
+    esac
+    grep -Eq -- "$pattern" "$2"
+}
+
 # Load data source. Optional arguments 5 and 6 (kind: ghsa, osv, runtime,
 # custom (default) or lookup; ecosystem) describe it in the JSON report's
 # "sources"; a lookup (--package-name) is not recorded. Optional arguments 7
@@ -58,12 +71,15 @@ detect_format_from_url() {
 load_data_source() {
     local url="$1"
     local format="${2:-}"
-    local name="${3:-$url}"
+    redact_url "$url"
+    local shown_url="$REDACTED_URL"
+    local name="${3:-$shown_url}"
     local csv_columns="${4:-}"
     local kind="${5:-custom}"
     local source_eco="${6:-}"
-    local origin="${7:-$1}"
     local stale="${8:-false}"
+    redact_url "${7:-$1}"
+    local origin="$REDACTED_URL"
 
     # Auto-detect format if not provided
     if [ -z "$format" ]; then
@@ -73,7 +89,7 @@ load_data_source() {
         echo -e "${BLUE}🔍 Loading: $name${NC}"
     fi
 
-    echo "   URL: $url"
+    echo "   URL: $shown_url"
     echo "   Format: $format"
 
     local parser
@@ -98,9 +114,9 @@ load_data_source() {
             return 1
         fi
         register_temp_file "$downloaded"
-        if ! curl -fsSL --connect-timeout 10 --max-time 120 -o "$downloaded" "$url"; then
+        if ! curl_private "" "$url" -fsSL --connect-timeout 10 --max-time 120 -o "$downloaded"; then
             rm -f -- "$downloaded"
-            echo -e "${RED}❌ Error: Unable to download from $url${NC}"
+            echo -e "${RED}❌ Error: Unable to download from $shown_url${NC}"
             return 1
         fi
         file="$downloaded"
@@ -114,6 +130,9 @@ load_data_source() {
         json|sarif|sbom|sbom-cyclonedx|trivy|trivy-json)
             if ! json_is_valid_file "$file"; then
                 echo "Error: Invalid JSON in $name"
+                status=1
+            elif ! json_report_recognized "$format" "$file"; then
+                echo -e "${RED}❌ Error: $name is not a $format report: $shown_url${NC}"
                 status=1
             fi
             ;;
@@ -130,7 +149,7 @@ load_data_source() {
 
     # Sets FEED_PKG_COUNT / FEED_RAW_COUNT, then fills the lookup tables,
     # merging with every source loaded before.
-    FEED_PKG_COUNT=0 FEED_RAW_COUNT=0
+    FEED_PKG_COUNT=0 FEED_RAW_COUNT=0 FEED_IGNORED_COUNT=0
     eval "$eval_commands"
 
     # A built-in feed always lists advisories: one without any purl line is
@@ -142,7 +161,7 @@ load_data_source() {
     case "$kind" in
         ghsa|osv|runtime)
             if [ "$FEED_RAW_COUNT" -eq 0 ]; then
-                echo -e "${RED}❌ Error: $name has no advisory: $url is empty or not a feed${NC}"
+                echo -e "${RED}❌ Error: $name has no advisory: $shown_url is empty or not a feed${NC}"
                 return 1
             fi
             ;;
@@ -150,13 +169,17 @@ load_data_source() {
             case "$format" in
                 json|csv|purl)
                     if [ "$FEED_RAW_COUNT" -eq 0 ]; then
-                        echo -e "${RED}❌ Error: $name has no entry: $url is empty or not a $format list${NC}"
+                        echo -e "${RED}❌ Error: $name has no entry: $shown_url is empty or not a $format list${NC}"
                         return 1
                     fi
                     ;;
             esac
             ;;
     esac
+
+    if [ "${FEED_IGNORED_COUNT:-0}" -gt 0 ]; then
+        echo -e "${YELLOW}⚠️  $name: $FEED_IGNORED_COUNT line(s) name no version and were ignored (pkg:type/name@version expected)${NC}"
+    fi
 
     TOTAL_SOURCE_ENTRIES=$(( ${TOTAL_SOURCE_ENTRIES:-0} + FEED_RAW_COUNT ))
     if [ "$format" = purl ] && [ -n "${PREFILTER_TOKENS_FILE:-}" ]; then

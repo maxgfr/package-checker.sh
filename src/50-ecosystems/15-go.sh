@@ -2,7 +2,7 @@
 #
 # Two registry rows feed these:
 #   go.sum -> analyze_go_sum   (authoritative: the full transitive build list)
-#   go.mod -> analyze_go_mod   (fallback ONLY when no go.sum sits beside it)
+#   go.mod -> analyze_go_mod   (fallback ONLY when no go.sum beside it lists a module)
 #
 # Canonical package identity is the full, case-sensitive module path (matching
 # the golang feed emission, e.g. pkg:golang/golang.org/x/text@...). Versions are
@@ -23,7 +23,23 @@ analyze_go_sum() {
     local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
 
     local packages
-    packages=$(set -o pipefail; awk '
+    packages=$(go_sum_packages "$lockfile") || { report_parser_failure "$lockfile"; return 0; }
+
+    while IFS='|' read -r pkg_name version; do
+        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
+        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
+    done <<< "$packages"
+
+    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
+    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
+        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+    fi
+}
+
+# "module|version" lines of a go.sum.
+go_sum_packages() {
+    set -o pipefail
+    awk '
     # Decode go.sum !-escaping: "!x" -> uppercase X (module paths only).
     function decode_bang(s,   out, i, c, n) {
         out = ""
@@ -50,22 +66,20 @@ analyze_go_sum() {
         mod = decode_bang(mod)
         print mod "|" ver
     }
-    ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
-
-    while IFS='|' read -r pkg_name version; do
-        [ -z "$pkg_name" ] || [ -z "$version" ] && continue
-        check_vulnerability "$eco" "$pkg_name" "$version" "$lockfile" || true
-    done <<< "$packages"
-
-    local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
-    if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
-    fi
+    ' "$1" 2>/dev/null | sort -u
 }
 
-# Parse a go.mod file. FALLBACK ONLY: when a go.sum exists next to this go.mod,
-# analyze_go_sum already covers the (larger, transitive) build list, so bail out
-# silently to avoid double reporting.
+# True when the go.sum of DIR is scanned and lists modules: it then covers the
+# go.mod beside it. An empty, unreadable or skipped one covers nothing.
+go_sum_covers() {
+    local sum="$1/go.sum"
+    case $'\n'"$LOCKFILES"$'\n' in *$'\n'"$sum"$'\n'*) ;; *) return 1 ;; esac
+    [ -r "$sum" ] && lockfile_recognized "$sum" && [ -n "$(go_sum_packages "$sum")" ]
+}
+
+# Parse a go.mod file. FALLBACK ONLY: when the go.sum next to this go.mod lists
+# modules (see go_sum_covers), analyze_go_sum already covers the (larger,
+# transitive) build list, so bail out silently to avoid double reporting.
 #
 # Handles both require forms:
 #   require mod vX.Y.Z
@@ -79,10 +93,10 @@ analyze_go_mod() {
     local lockfile="$1"
     local eco="${2:-golang}"
 
-    # If a go.sum sits beside this go.mod, it is authoritative — do nothing.
+    # If a go.sum with modules sits beside this go.mod, it is authoritative.
     local godir="${lockfile%/*}"
     [ "$godir" = "$lockfile" ] && godir="."
-    if [ -f "$godir/go.sum" ]; then
+    if go_sum_covers "$godir"; then
         LOCKFILE_SKIPPED=1
         return 0
     fi

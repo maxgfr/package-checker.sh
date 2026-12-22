@@ -6,7 +6,10 @@ from test_regressions import BASH, SCRIPT, CheckerCase
 
 
 class AuditCase(CheckerCase):
-    def findings(self, filename, document, *purls, code=1):
+    def findings(self, filename, document, *purls, code=1, others=()):
+        """Packages found in filename, and in each of the other files named. A
+        finding of any other file (left by an earlier case, for instance)
+        would hide that this one was not read."""
         path = self.root / filename
         path.parent.mkdir(parents=True, exist_ok=True)
         if isinstance(document, bytes):
@@ -14,7 +17,9 @@ class AuditCase(CheckerCase):
         else:
             path.write_text(document)
         self.scan("--source", self.feed(*purls), "--export-json", "out.json", "--no-runtime-check", code=code)
-        return {row["package"] for row in json.loads((self.root / "out.json").read_text())["vulnerabilities"]}
+        rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
+        self.assertEqual({row["file"] for row in rows}, {"./" + name for name in (filename, *others)} if code == 1 else set())
+        return {row["package"] for row in rows}
 
     def shell(self, body, code=0):
         result = subprocess.run([BASH, "-c", 'source "$1"; ' + body, "test", str(SCRIPT)],
