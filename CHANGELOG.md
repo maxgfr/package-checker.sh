@@ -1,3 +1,10 @@
+## [1.18.26](https://github.com/maxgfr/package-checker.sh/compare/v1.18.25...v1.18.26) (2026-12-22)
+
+### Bug Fixes
+
+* never replace user files, miss a package or leak a secret in silence ([4fe1560](https://github.com/maxgfr/package-checker.sh/commit/4fe1560b80cd462d7e84113671324603be9399f6))
+* refuse a feed built from advisories that could not all be read ([05c0a28](https://github.com/maxgfr/package-checker.sh/commit/05c0a28bee2e6d3cb57764c2265b3ba2adb7b45d))
+
 ## [1.18.25](https://github.com/maxgfr/package-checker.sh/compare/v1.18.24...v1.18.25) (2026-12-22)
 
 ### Bug Fixes
