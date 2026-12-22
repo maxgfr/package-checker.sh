@@ -1,4 +1,4 @@
-# generated: 2026-12-21T20:45:34Z
+# generated: 2026-12-22T05:27:53Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
@@ -14549,6 +14549,8 @@ pkg:pypi/document-merge-service@>=0 <6.5.2?severity=high&ghsa=GHSA-v5gf-r78h-55q
 pkg:pypi/document-merge-service@>=0 <6.5.2?severity=high&ghsa=GHSA-v5gf-r78h-55q6&cve=CVE-2024-37301&source=osv
 pkg:pypi/document-merge-service@>=0 <9.1.0?severity=high&ghsa=GHSA-w47q-945m-q9pc&cve=CVE-2026-53964&id=PYSEC-2026-3830&source=osv
 pkg:pypi/document-merge-service@>=0 <9.1.0?severity=high&ghsa=GHSA-w47q-945m-q9pc&cve=CVE-2026-53964&source=osv
+pkg:pypi/docutils@>=0 <0.23.1?severity=high&ghsa=GHSA-c3cf-rq9c-2hg9&cve=CVE-2026-144963&source=osv
+pkg:pypi/docutils@>=0 <0.23.1?severity=moderate&ghsa=GHSA-v94f-35v7-v735&cve=CVE-2026-144966&source=osv
 pkg:pypi/docutils@>=0.5 <0.6?severity=critical&ghsa=GHSA-cg75-6938-wx58&cve=CVE-2009-5042&source=osv
 pkg:pypi/docutils@>=0.5 <0.6?severity=unknown&ghsa=GHSA-cg75-6938-wx58&cve=CVE-2009-5042&id=PYSEC-2019-176&source=osv
 pkg:pypi/doisomgcxog@0.1.0?severity=critical&id=MAL-2026-3205&source=osv
@@ -22861,6 +22863,7 @@ pkg:pypi/gradio@>=5.0.0 <5.5.0?severity=moderate&ghsa=GHSA-rhm9-gp5p-5248&cve=CV
 pkg:pypi/gradio@>=5.0.0 <=5.29.1?severity=low&ghsa=GHSA-wmjh-cpqj-4v6x&cve=CVE-2025-5320&id=PYSEC-2026-1423&source=osv
 pkg:pypi/gradio@>=5.0.0 <=5.29.1?severity=low&ghsa=GHSA-wmjh-cpqj-4v6x&cve=CVE-2025-5320&source=osv
 pkg:pypi/gradio@>=5.25.2 <5.31.0?severity=high&ghsa=GHSA-8jw3-6x8j-v96g&cve=CVE-2025-48889&id=PYSEC-2025-119&source=osv
+pkg:pypi/gradio@>=6.27.0 <6.32.0?severity=high&ghsa=GHSA-4cx6-qfwr-9vfq&cve=CVE-2026-134825&source=osv
 pkg:pypi/gradio@@gradio/accordion@0.3.0?severity=high&ghsa=GHSA-6v6g-j5fq-hpvw&cve=CVE-2024-4941&id=PYSEC-2024-184&source=osv
 pkg:pypi/gradio@@gradio/accordion@0.3.10?severity=high&ghsa=GHSA-6v6g-j5fq-hpvw&cve=CVE-2024-4941&id=PYSEC-2024-184&source=osv
 pkg:pypi/gradio@@gradio/accordion@0.3.11?severity=high&ghsa=GHSA-6v6g-j5fq-hpvw&cve=CVE-2024-4941&id=PYSEC-2024-184&source=osv
@@ -36091,6 +36094,7 @@ pkg:pypi/lighter-points-mcp@1.0.0?severity=critical&id=MAL-2026-22079&source=osv
 pkg:pypi/lighter-points-mcp@1.0.1?severity=critical&id=MAL-2026-22079&source=osv
 pkg:pypi/lightfm-ext@1.0?severity=critical&id=MAL-2025-41695&source=osv
 pkg:pypi/lightgbm@>=0 <4.6.0?severity=high&ghsa=GHSA-2586-f3p4-hq84&cve=CVE-2024-43598&id=PYSEC-2024-231&source=osv
+pkg:pypi/lightgbm@>=0 <=4.7.0?severity=high&ghsa=GHSA-fhjh-xqqj-cjf5&cve=CVE-2026-92786&source=osv
 pkg:pypi/lightgbm@>=1.0.0 <4.6.0?severity=high&ghsa=GHSA-2586-f3p4-hq84&cve=CVE-2024-43598&source=osv
 pkg:pypi/lightgboost@1.1.1?severity=critical&id=MAL-2025-191781&source=osv
 pkg:pypi/lightgboost@1.1.2?severity=critical&id=MAL-2025-191781&source=osv
@@ -44137,6 +44141,7 @@ pkg:pypi/mcp-pdftool-plus@0.1.4?severity=critical&id=MAL-2026-603&source=osv
 pkg:pypi/mcp-pdftool-plus@0.1.5?severity=critical&id=MAL-2026-603&source=osv
 pkg:pypi/mcp-pinot-server@>=0 <3.1.0?severity=critical&ghsa=GHSA-73cv-556c-w3g6&cve=CVE-2026-49257&id=PYSEC-2026-410&source=osv
 pkg:pypi/mcp-pinot-server@>=0 <3.1.0?severity=critical&ghsa=GHSA-73cv-556c-w3g6&cve=CVE-2026-49257&source=osv
+pkg:pypi/mcp-remote@>=0.1.32 <=0.1.38?severity=critical&ghsa=GHSA-8rrr-xx35-4q6h&cve=CVE-2026-51994&source=osv
 pkg:pypi/mcp-run-python@>=0 <=0.0.22?severity=moderate&ghsa=GHSA-6fgp-m6q4-j3q5&cve=CVE-2026-25904&id=PYSEC-2026-2627&source=osv
 pkg:pypi/mcp-run-python@>=0 <=0.0.22?severity=moderate&ghsa=GHSA-6fgp-m6q4-j3q5&cve=CVE-2026-25904&source=osv
 pkg:pypi/mcp-run-python@>=0 <=0.0.22?severity=moderate&ghsa=GHSA-pfv4-wmph-5gc6&cve=CVE-2026-25905&id=PYSEC-2026-2628&source=osv
@@ -46851,6 +46856,7 @@ pkg:pypi/mlc-llm-nightly@99.99.105?severity=critical&id=MAL-2024-10046&source=os
 pkg:pypi/mlc-llm-nightly@99.99.99?severity=critical&id=MAL-2024-10046&source=osv
 pkg:pypi/mle-py-connector@5.9.1?severity=critical&id=MAL-2024-1108&source=osv
 pkg:pypi/mlflow-otel-instrumentor@1.1.0?severity=critical&id=MAL-2026-14384&source=osv
+pkg:pypi/mlflow-skinny@>=3.7.0 <3.18.0?severity=high&ghsa=GHSA-28fh-3wp4-rx6v&cve=CVE-2026-150441&source=osv
 pkg:pypi/mlflow-ui@2.7.1?severity=critical&id=MAL-2026-10779&source=osv
 pkg:pypi/mlflow-ui@2.7.2?severity=critical&id=MAL-2026-10779&source=osv
 pkg:pypi/mlflow-ui@2.7.3?severity=critical&id=MAL-2026-10779&source=osv
@@ -48644,8 +48650,10 @@ pkg:pypi/mlflow@>=3.12.0rc0 <3.17.0?severity=critical&ghsa=GHSA-26p8-2jq9-3vq9&c
 pkg:pypi/mlflow@>=3.12.0rc0 <3.17.0?severity=moderate&ghsa=GHSA-2wqp-q3c6-ccj5&cve=CVE-2026-115886&source=osv
 pkg:pypi/mlflow@>=3.13.0 <=3.15.2?severity=high&ghsa=GHSA-h7x2-h6g9-p789&cve=CVE-2026-71211&id=PYSEC-2026-3865&source=osv
 pkg:pypi/mlflow@>=3.13.0 <=3.15.2?severity=high&ghsa=GHSA-h7x2-h6g9-p789&cve=CVE-2026-71211&source=osv
+pkg:pypi/mlflow@>=3.7.0 <3.18.0?severity=high&ghsa=GHSA-28fh-3wp4-rx6v&cve=CVE-2026-150441&source=osv
 pkg:pypi/mlflow@>=3.9.0 <3.10.0?severity=critical&ghsa=GHSA-67c5-x5mf-rppq&cve=CVE-2026-2611&id=PYSEC-2026-418&source=osv
 pkg:pypi/mlflow@>=3.9.0 <3.10.0?severity=critical&ghsa=GHSA-67c5-x5mf-rppq&cve=CVE-2026-2611&source=osv
+pkg:pypi/mlflow@>=3.9.0 <3.13.0?severity=high&ghsa=GHSA-q5f3-5gj6-hmj7&cve=CVE-2026-96775&source=osv
 pkg:pypi/mlflow@v0.2.0?severity=critical&ghsa=GHSA-fmxj-6h9g-6vw3&cve=CVE-2023-3765&id=PYSEC-2023-308&source=osv
 pkg:pypi/mlflow@v0.2.0?severity=critical&ghsa=GHSA-hq88-wg7q-gp4g&cve=CVE-2024-3573&id=PYSEC-2024-243&source=osv
 pkg:pypi/mlflow@v0.2.0?severity=high&ghsa=GHSA-554w-xh4j-8w64&cve=CVE-2023-6831&id=PYSEC-2023-253&source=osv
@@ -50857,6 +50865,7 @@ pkg:pypi/my-first-pypi-demo@0.0.3?severity=critical&id=MAL-2025-191651&source=os
 pkg:pypi/my-first-pypi-demo@0.0.4?severity=critical&id=MAL-2025-191651&source=osv
 pkg:pypi/my-fun-tools@0.1.1?severity=critical&id=MAL-2025-6552&source=osv
 pkg:pypi/my-fun-tools@0.1.2?severity=critical&id=MAL-2025-6552&source=osv
+pkg:pypi/my-lib-management@1.2.0?severity=critical&id=MAL-2026-22217&source=osv
 pkg:pypi/my-main-manager@1.0.11?severity=critical&id=MAL-2024-12308&source=osv
 pkg:pypi/my-main-manager@1.0.12?severity=critical&id=MAL-2024-12308&source=osv
 pkg:pypi/my-main-manager@1.0.8?severity=critical&id=MAL-2024-12308&source=osv
@@ -53228,6 +53237,9 @@ pkg:pypi/num2words@>=0.5.15 <=0.5.16?severity=critical&ghsa=GHSA-jxr6-qrxx-2ph2&
 pkg:pypi/numberpy@0.1.0?severity=critical&id=MAL-2024-1396&source=osv
 pkg:pypi/numbervalidator@0.1.0?severity=critical&id=MAL-2025-41713&source=osv
 pkg:pypi/numbervalidator@1.4.0?severity=critical&id=MAL-2025-41713&source=osv
+pkg:pypi/numcodecs@>=0.1.0 <0.15.2?severity=high&ghsa=GHSA-jqc8-qjfv-5m6r&cve=CVE-2026-149205&source=osv
+pkg:pypi/numcodecs@>=0.16.0 <0.16.6?severity=high&ghsa=GHSA-jqc8-qjfv-5m6r&cve=CVE-2026-149205&source=osv
+pkg:pypi/numcodecs@>=0.17.0 <0.17.1?severity=high&ghsa=GHSA-jqc8-qjfv-5m6r&cve=CVE-2026-149205&source=osv
 pkg:pypi/numexpr@>=0 <2.8.5?severity=critical&ghsa=GHSA-f73w-4m7g-ch9x&cve=CVE-2023-39631&id=PYSEC-2023-163&source=osv
 pkg:pypi/numexpr@>=0 <2.8.5?severity=critical&ghsa=GHSA-f73w-4m7g-ch9x&cve=CVE-2023-39631&source=osv
 pkg:pypi/nump@1.3.3.7?severity=critical&id=MAL-2026-2013&source=osv
@@ -56032,8 +56044,12 @@ pkg:pypi/orjson@>=0 <3.11.5?severity=high&ghsa=GHSA-hx9q-6w63-j58v&cve=CVE-2025-
 pkg:pypi/orjson@>=0 <3.11.6?severity=high&ghsa=GHSA-hx9q-6w63-j58v&cve=CVE-2025-67221&source=osv
 pkg:pypi/orjson@>=0 <3.9.15?severity=high&ghsa=GHSA-pwr2-4v36-6qpr&cve=CVE-2024-27454&source=osv
 pkg:pypi/orjson@>=0 <3.9.15?severity=unknown&ghsa=GHSA-pwr2-4v36-6qpr&cve=CVE-2024-27454&id=PYSEC-2024-40&source=osv
+pkg:pypi/orjson@>=2.0.10 <=3.13.0?severity=high&ghsa=GHSA-8w9h-qcf8-jg86&cve=CVE-2026-111182&source=osv
 pkg:pypi/orjson@>=2.0.10 <=3.13.0?severity=unknown&ghsa=GHSA-8w9h-qcf8-jg86&cve=CVE-2026-111182&id=PYSEC-2026-4403&source=osv
+pkg:pypi/orjson@>=3.10.6 <=3.13.0?severity=critical&ghsa=GHSA-x24x-6cph-g679&cve=CVE-2026-120506&source=osv
 pkg:pypi/orjson@>=3.10.6 <=3.13.0?severity=unknown&ghsa=GHSA-x24x-6cph-g679&cve=CVE-2026-120506&id=PYSEC-2026-4406&source=osv
+pkg:pypi/orjson@>=3.12.0 <=3.13.0?severity=high&ghsa=GHSA-gxwc-9pfr-x84p&cve=CVE-2026-111186&source=osv
+pkg:pypi/orjson@>=3.5.0 <=3.13.0?severity=moderate&ghsa=GHSA-xx49-6mph-j9xm&cve=CVE-2026-111189&source=osv
 pkg:pypi/orjson@>=3.5.0 <=3.13.0?severity=unknown&ghsa=GHSA-xx49-6mph-j9xm&cve=CVE-2026-111189&id=PYSEC-2026-4405&source=osv
 pkg:pypi/orjson@>=3.8.4 <=3.8.9?severity=unknown&ghsa=GHSA-x24x-6cph-g679&cve=CVE-2026-120506&id=PYSEC-2026-4406&source=osv
 pkg:pypi/ormar@>=0 <0.23.1?severity=critical&ghsa=GHSA-f964-whrq-44h8&cve=CVE-2026-27953&id=PYSEC-2026-2247&source=osv
@@ -58661,6 +58677,7 @@ pkg:pypi/pillow@>=0 <9.0.1?severity=high&ghsa=GHSA-9j59-75qj-795w&cve=CVE-2022-2
 pkg:pypi/pillow@>=0 <9.0.1?severity=unknown&ghsa=GHSA-9j59-75qj-795w&cve=CVE-2022-24303&id=PYSEC-2022-168&source=osv
 pkg:pypi/pillow@>=0 <9.2.0?severity=high&ghsa=GHSA-m2vv-5vj5-2hm7&cve=CVE-2022-45198&source=osv
 pkg:pypi/pillow@>=0 <9.2.0?severity=unknown&ghsa=GHSA-m2vv-5vj5-2hm7&cve=CVE-2022-45198&id=PYSEC-2022-42979&source=osv
+pkg:pypi/pillow@>=0 <=13.0.0?severity=moderate&ghsa=GHSA-rr9w-vmjp-9cg9&cve=CVE-2026-137940&source=osv
 pkg:pypi/pillow@>=10.0.0 <13.0.0?severity=high&ghsa=GHSA-j4m9-6w36-pw47&cve=CVE-2026-112893&source=osv
 pkg:pypi/pillow@>=10.3.0 <12.1.1?severity=high&ghsa=GHSA-cfh3-3jmp-rvhc&cve=CVE-2026-25990&id=PYSEC-2026-2249&source=osv
 pkg:pypi/pillow@>=10.3.0 <12.1.1?severity=high&ghsa=GHSA-cfh3-3jmp-rvhc&cve=CVE-2026-25990&source=osv
@@ -81145,6 +81162,7 @@ pkg:pypi/snowflake-connector-python@>=2.7.12 <3.13.1?severity=unknown&ghsa=GHSA-
 pkg:pypi/snowflake-connector-python@>=4.0.0 <4.7.1?severity=critical&ghsa=GHSA-5cc2-282f-jjq2&cve=CVE-2026-15925&source=osv
 pkg:pypi/snowflake-connector-python@>=4.0.0 <4.7.1?severity=unknown&ghsa=GHSA-5cc2-282f-jjq2&cve=CVE-2026-15925&id=PYSEC-2026-3920&source=osv
 pkg:pypi/snowflake-connector-python@>=5.0.0b1 <5.2.0?severity=high&ghsa=GHSA-wfjf-896m-7r59&cve=CVE-2026-123859&source=osv
+pkg:pypi/snowflake-snowpark-python@>=0 <1.53.0?severity=critical&ghsa=GHSA-872q-cxrp-279p&cve=CVE-2026-15062&source=osv
 pkg:pypi/snowflake-sqlalchemy@>=1.1.6 <1.11.0?severity=high&ghsa=GHSA-8g6f-qw9x-4q6q&cve=CVE-2026-15736&id=PYSEC-2026-3921&source=osv
 pkg:pypi/snowflake-sqlalchemy@>=1.1.6 <1.11.0?severity=high&ghsa=GHSA-8g6f-qw9x-4q6q&cve=CVE-2026-15736&source=osv
 pkg:pypi/snwproxies@1.0?severity=critical&id=MAL-2024-6018&source=osv
@@ -123847,6 +123865,8 @@ pkg:pypi/textwrap-toolkit@1.2.2?severity=critical&id=MAL-2026-3407&source=osv
 pkg:pypi/tf-nightly-2-0-preview@2.0.1?severity=critical&id=MAL-2025-41778&source=osv
 pkg:pypi/tfit@3.2.0?severity=critical&id=MAL-2024-6132&source=osv
 pkg:pypi/tfit@3.2.1?severity=critical&id=MAL-2024-6132&source=osv
+pkg:pypi/tg-hosting-utils@0.1.5?severity=critical&id=MAL-2026-22207&source=osv
+pkg:pypi/tg-hosting-utils@0.1.7?severity=critical&id=MAL-2026-22207&source=osv
 pkg:pypi/tgeffect@1.1.0?severity=critical&id=MAL-2025-191897&source=osv
 pkg:pypi/tgeffect@1.1.2?severity=critical&id=MAL-2025-191897&source=osv
 pkg:pypi/tgeffect@1.1.3?severity=critical&id=MAL-2025-191897&source=osv
@@ -126297,6 +126317,7 @@ pkg:pypi/transformers@>=0 <5.0.0?severity=high&ghsa=GHSA-69w3-r845-3855&cve=CVE-
 pkg:pypi/transformers@>=0 <5.0.0rc3?severity=moderate&ghsa=GHSA-69w3-r845-3855&cve=CVE-2026-1839&source=osv
 pkg:pypi/transformers@>=0 <5.10.0?severity=high&ghsa=GHSA-xrqw-3rrv-vx5w&cve=CVE-2026-9856&id=PYSEC-2026-3929&source=osv
 pkg:pypi/transformers@>=0 <5.10.0?severity=high&ghsa=GHSA-xrqw-3rrv-vx5w&cve=CVE-2026-9856&source=osv
+pkg:pypi/transformers@>=0 <5.25.0?severity=high&ghsa=GHSA-p9cj-vqc4-6qf6&cve=CVE-2026-145808&source=osv
 pkg:pypi/transformers@>=0 <5.3.0?severity=high&ghsa=GHSA-29pf-2h5f-8g72&cve=CVE-2026-4372&id=PYSEC-2026-2289&source=osv
 pkg:pypi/transformers@>=0 <5.3.0?severity=high&ghsa=GHSA-29pf-2h5f-8g72&cve=CVE-2026-4372&source=osv
 pkg:pypi/transformers@>=0 <5.5.0?severity=high&ghsa=GHSA-fgcw-684q-jj6r&cve=CVE-2026-5241&source=osv
@@ -127462,6 +127483,7 @@ pkg:pypi/ultragrand@>=0?severity=critical&id=MAL-2023-7753&source=osv
 pkg:pypi/ultragui@>=0?severity=critical&id=MAL-2023-7754&source=osv
 pkg:pypi/ultrahttp@>=0?severity=critical&id=MAL-2023-7755&source=osv
 pkg:pypi/ultrainfo@>=0?severity=critical&id=MAL-2023-7756&source=osv
+pkg:pypi/ultrajson@>=4.2.0 <6.0.0?severity=low&ghsa=GHSA-8g3h-c45c-7pg3&cve=CVE-2026-145573&source=osv
 pkg:pypi/ultralib@>=0?severity=critical&id=MAL-2023-7757&source=osv
 pkg:pypi/ultraload@>=0?severity=critical&id=MAL-2023-7758&source=osv
 pkg:pypi/ultralytics@>=8.3.41 <8.3.47?severity=high&id=PYSEC-2024-154&source=osv

@@ -1,4 +1,4 @@
-# generated: 2026-12-21T20:45:34Z
+# generated: 2026-12-22T05:27:53Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=osv
@@ -1667,6 +1667,10 @@ pkg:composer/drupal/commerce_alphabank_redirect@>=0 <1.0.3?severity=high&ghsa=GH
 pkg:composer/drupal/commerce_eurobank_redirect@>=0 <2.1.1?severity=high&ghsa=GHSA-q9h3-r6wr-p3j3&cve=CVE-2025-48445&source=osv
 pkg:composer/drupal/config_split@>=0 <1.10.0?severity=low&ghsa=GHSA-qq45-cqhg-jwx5&cve=CVE-2025-31688&source=osv
 pkg:composer/drupal/config_split@>=2.0.0 <2.0.2?severity=low&ghsa=GHSA-qq45-cqhg-jwx5&cve=CVE-2025-31688&source=osv
+pkg:composer/drupal/core-datetime@>=0 <10.5.12?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
+pkg:composer/drupal/core-datetime@>=10.6.0 <10.6.11?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
+pkg:composer/drupal/core-datetime@>=11.0.0 <11.2.14?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
+pkg:composer/drupal/core-datetime@>=11.3.0 <11.3.12?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
 pkg:composer/drupal/core-recommended@>=10.3.0 <10.3.6?severity=moderate&ghsa=GHSA-mg8j-w93w-xjgc&cve=CVE-2024-45440&source=osv
 pkg:composer/drupal/core-recommended@>=10.3.0 <10.3.9?severity=high&ghsa=GHSA-gvf2-2f4g-jqf4&cve=CVE-2024-55638&source=osv
 pkg:composer/drupal/core-recommended@>=10.3.0 <10.3.9?severity=high&ghsa=GHSA-w6rx-9g2x-mg5g&cve=CVE-2024-55637&source=osv
@@ -1685,14 +1689,17 @@ pkg:composer/drupal/core-recommended@>=8.8.0 <10.2.11?severity=high&ghsa=GHSA-gv
 pkg:composer/drupal/core-recommended@>=8.8.0 <10.2.11?severity=high&ghsa=GHSA-w6rx-9g2x-mg5g&cve=CVE-2024-55637&source=osv
 pkg:composer/drupal/core-recommended@>=8.8.0 <10.2.11?severity=low&ghsa=GHSA-938f-5r4f-h65v&cve=CVE-2024-55636&source=osv
 pkg:composer/drupal/core-recommended@>=8.8.0 <10.2.11?severity=moderate&ghsa=GHSA-8mvq-8h2v-j9vf&cve=CVE-2024-12393&source=osv
+pkg:composer/drupal/core-utility@>=0 <11.3.14?severity=moderate&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&source=osv
+pkg:composer/drupal/core-utility@>=11.4.0 <11.4.4?severity=moderate&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&source=osv
 pkg:composer/drupal/core@6.20?severity=critical&ghsa=GHSA-hcq9-hmgf-6qr9&cve=CVE-2011-2715&source=osv
 pkg:composer/drupal/core@6.20?severity=moderate&ghsa=GHSA-qp8q-gwf5-hqh2&cve=CVE-2011-2714&source=osv
 pkg:composer/drupal/core@9.3.6?severity=moderate&ghsa=GHSA-62cf-jvpp-48q6&cve=CVE-2024-22362&source=osv
+pkg:composer/drupal/core@>=0 <10.5.12?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
 pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=0 <10.5.12?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=0 <10.6.13?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
 pkg:composer/drupal/core@>=0 <10.6.13?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
 pkg:composer/drupal/core@>=0 <10.6.22?severity=critical&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&source=osv
@@ -1701,6 +1708,7 @@ pkg:composer/drupal/core@>=0 <10.6.22?severity=unknown&ghsa=GHSA-rxxp-22w8-2353&
 pkg:composer/drupal/core@>=0 <10.6.23?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=osv
 pkg:composer/drupal/core@>=0 <10.6.23?severity=unknown&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&id=DRUPAL-CORE-2026-019&source=osv
 pkg:composer/drupal/core@>=0 <10.6.24?severity=unknown&cve=CVE-2026-154269&id=DRUPAL-CORE-2026-020&source=osv
+pkg:composer/drupal/core@>=0 <11.3.14?severity=moderate&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&source=osv
 pkg:composer/drupal/core@>=10.0.0 <10.0.11?severity=critical&ghsa=GHSA-rjqg-3h9m-fx5x&cve=CVE-2023-5256&source=osv
 pkg:composer/drupal/core@>=10.0.0 <10.0.11?severity=unknown&ghsa=GHSA-rjqg-3h9m-fx5x&cve=CVE-2023-5256&id=DRUPAL-CORE-2023-006&source=osv
 pkg:composer/drupal/core@>=10.0.0 <10.0.2?severity=unknown&id=DRUPAL-CORE-2023-001&source=osv
@@ -1748,11 +1756,12 @@ pkg:composer/drupal/core@>=10.5.0 <10.5.6?severity=unknown&ghsa=GHSA-h89p-5896-f
 pkg:composer/drupal/core@>=10.5.0 <10.5.6?severity=unknown&ghsa=GHSA-m6vv-vcj8-w8m7&cve=CVE-2025-13081&id=DRUPAL-CORE-2025-006&source=osv
 pkg:composer/drupal/core@>=10.5.0 <10.5.6?severity=unknown&ghsa=GHSA-mhpg-hpj5-73r2&cve=CVE-2025-13083&id=DRUPAL-CORE-2025-008&source=osv
 pkg:composer/drupal/core@>=10.5.0 <10.6.17?severity=unknown&id=DRUPAL-CORE-2026-013&source=osv
+pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=10.6.0 <10.6.11?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.7?severity=moderate&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.7?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=osv
 pkg:composer/drupal/core@>=10.6.0 <10.6.7?severity=unknown&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&id=DRUPAL-CORE-2026-001&source=osv
@@ -1778,11 +1787,11 @@ pkg:composer/drupal/core@>=11.0.0 <11.0.8?severity=unknown&ghsa=GHSA-938f-5r4f-h
 pkg:composer/drupal/core@>=11.0.0 <11.0.8?severity=unknown&ghsa=GHSA-w6rx-9g2x-mg5g&cve=CVE-2024-55637&id=DRUPAL-CORE-2024-007&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=11.0.0 <11.1.0?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.10?severity=critical&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.10?severity=unknown&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&id=DRUPAL-CORE-2026-004&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.1.9?severity=low&ghsa=GHSA-83v7-c2cf-p9c2&cve=CVE-2025-13080&source=osv
@@ -1797,6 +1806,7 @@ pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-f3cj-mjqm
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=unknown&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&id=DRUPAL-CORE-2026-001&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.2.11?severity=unknown&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&id=DRUPAL-CORE-2026-002&source=osv
+pkg:composer/drupal/core@>=11.0.0 <11.2.14?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.3.17?severity=unknown&id=DRUPAL-CORE-2026-013&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.3.19?severity=unknown&cve=CVE-2026-108097&id=DRUPAL-CORE-2026-014&source=osv
 pkg:composer/drupal/core@>=11.0.0 <11.3.19?severity=unknown&cve=CVE-2026-108514&id=DRUPAL-CORE-2026-016&source=osv
@@ -1817,18 +1827,18 @@ pkg:composer/drupal/core@>=11.1.0 <11.1.5?severity=low&ghsa=GHSA-m4wj-hhwj-47qp&
 pkg:composer/drupal/core@>=11.1.0 <11.1.5?severity=unknown&ghsa=GHSA-m4wj-hhwj-47qp&cve=CVE-2025-31675&id=DRUPAL-CORE-2025-004&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=11.1.0 <11.2.0?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.12?severity=critical&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.12?severity=unknown&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&id=DRUPAL-CORE-2026-004&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=11.2.0 <11.2.14?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=low&ghsa=GHSA-83v7-c2cf-p9c2&cve=CVE-2025-13080&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=low&ghsa=GHSA-h89p-5896-f4q8&cve=CVE-2025-13082&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=low&ghsa=GHSA-mhpg-hpj5-73r2&cve=CVE-2025-13083&source=osv
@@ -1838,18 +1848,19 @@ pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=unknown&ghsa=GHSA-h89p-5896-f
 pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=unknown&ghsa=GHSA-m6vv-vcj8-w8m7&cve=CVE-2025-13081&id=DRUPAL-CORE-2025-006&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.2.8?severity=unknown&ghsa=GHSA-mhpg-hpj5-73r2&cve=CVE-2025-13083&id=DRUPAL-CORE-2025-008&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.3.0?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
-pkg:composer/drupal/core@>=11.2.0 <11.3.0?severity=unknown&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.2.0 <11.3.0?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
+pkg:composer/drupal/core@>=11.2.0 <11.3.0?severity=unknown&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.10?severity=critical&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.10?severity=unknown&ghsa=GHSA-ghwc-95x2-682j&cve=CVE-2026-9082&id=DRUPAL-CORE-2026-004&source=osv
+pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=moderate&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&cve=CVE-2026-55803&id=DRUPAL-CORE-2026-005&source=osv
-pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&cve=CVE-2026-55806&id=DRUPAL-CORE-2026-007&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&cve=CVE-2026-55807&id=DRUPAL-CORE-2026-008&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&cve=CVE-2026-55808&id=DRUPAL-CORE-2026-009&source=osv
+pkg:composer/drupal/core@>=11.3.0 <11.3.12?severity=unknown&ghsa=GHSA-x7hc-r9m3-67vr&cve=CVE-2026-55804&id=DRUPAL-CORE-2026-006&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.14?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
-pkg:composer/drupal/core@>=11.3.0 <11.3.14?severity=unknown&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.14?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
+pkg:composer/drupal/core@>=11.3.0 <11.3.14?severity=unknown&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-f3cj-mjqm-fhvj&cve=CVE-2026-6365&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-pw6f-3999-xp7g&cve=CVE-2026-6367&source=osv
 pkg:composer/drupal/core@>=11.3.0 <11.3.7?severity=moderate&ghsa=GHSA-xmjc-63pr-2mpg&cve=CVE-2026-6366&source=osv
@@ -1863,9 +1874,10 @@ pkg:composer/drupal/core@>=11.4.0 <11.4.13?severity=critical&ghsa=GHSA-rxxp-22w8
 pkg:composer/drupal/core@>=11.4.0 <11.4.13?severity=unknown&cve=CVE-2026-132166&id=DRUPAL-CORE-2026-018&source=osv
 pkg:composer/drupal/core@>=11.4.0 <11.4.13?severity=unknown&ghsa=GHSA-rxxp-22w8-2353&cve=CVE-2026-132165&id=DRUPAL-CORE-2026-017&source=osv
 pkg:composer/drupal/core@>=11.4.0 <11.4.14?severity=unknown&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&id=DRUPAL-CORE-2026-019&source=osv
+pkg:composer/drupal/core@>=11.4.0 <11.4.4?severity=moderate&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&source=osv
 pkg:composer/drupal/core@>=11.4.0 <11.4.4?severity=unknown&cve=CVE-2026-15916&id=DRUPAL-CORE-2026-010&source=osv
-pkg:composer/drupal/core@>=11.4.0 <11.4.4?severity=unknown&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.4.0 <11.4.4?severity=unknown&cve=CVE-2026-55805&id=DRUPAL-CORE-2026-012&source=osv
+pkg:composer/drupal/core@>=11.4.0 <11.4.4?severity=unknown&ghsa=GHSA-pw57-w545-279f&cve=CVE-2026-15917&id=DRUPAL-CORE-2026-011&source=osv
 pkg:composer/drupal/core@>=11.4.0 <11.4.7?severity=unknown&id=DRUPAL-CORE-2026-013&source=osv
 pkg:composer/drupal/core@>=11.4.0-beta1 <11.4.14?severity=high&ghsa=GHSA-qqvx-wc6h-6prm&cve=CVE-2026-136716&source=osv
 pkg:composer/drupal/core@>=11.5.0 <11.5.1?severity=unknown&cve=CVE-2026-154269&id=DRUPAL-CORE-2026-020&source=osv
@@ -8088,7 +8100,7 @@ pkg:composer/phanan/koel@>=0 <9.7.1?severity=high&ghsa=GHSA-6qvr-wjmv-v8mm&cve=C
 pkg:composer/phanan/koel@>=0 <9.7.1?severity=moderate&ghsa=GHSA-jr4p-4xjh-fwvw&cve=CVE-2026-50552&source=osv
 pkg:composer/phanan/koel@>=0 <9.7.1?severity=moderate&ghsa=GHSA-rjg7-r26h-cfp2&cve=CVE-2026-54494&source=osv
 pkg:composer/pheditor/pheditor@>=0 <2.0.5?severity=high&ghsa=GHSA-9643-6xjp-vx57&cve=CVE-2026-54540&source=osv
-pkg:composer/pheditor/pheditor@>=0 <2.0.7?severity=high&ghsa=GHSA-g3hq-hphg-8fhh&source=osv
+pkg:composer/pheditor/pheditor@>=0 <2.0.7?severity=high&ghsa=GHSA-g3hq-hphg-8fhh&cve=CVE-2026-97391&source=osv
 pkg:composer/pheditor/pheditor@>=0 <2.0.8?severity=critical&ghsa=GHSA-f25v-x6vr-962g&source=osv
 pkg:composer/pheditor/pheditor@>=2.0.1 <2.0.4?severity=critical&ghsa=GHSA-jvc5-6g7q-c843&cve=CVE-2026-48030&source=osv
 pkg:composer/pheditor/pheditor@>=2.0.1 <2.0.6?severity=critical&ghsa=GHSA-p4h7-p9rj-2pq2&cve=CVE-2026-55579&source=osv
