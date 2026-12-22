@@ -4091,9 +4091,47 @@ analyze_package_lock() {
     fi
 }
 
+# "name|version" lines of a Yarn 6 lockfile: entries.<descriptors>.resolution
+# holds the installed package, "real@npm:1.2.3" for an alias of real, and its
+# version. Workspace members and links are local code, not releases.
+yarn_json_packages() {
+    set -o pipefail
+    json_structural_lines "$1" 2>/dev/null | awk '
+    function field(rec) {
+        sub(/^[^:]*:[[:space:]]*"/, "", rec)
+        sub(/"$/, "", rec)
+        return rec
+    }
+    {
+        rec = $0
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", rec)
+        last = substr(rec, length(rec))
+        if (rec == "}" || rec == "]") {
+            if (depth == 4 && installed) {
+                at = index(substr(resolution, 2), "@")
+                if (at > 0 && version != "" && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
+                    print substr(resolution, 1, at) "|" version
+                installed = 0
+            }
+            depth--
+        } else if (last == "{" || last == "[") {
+            depth++
+            if (depth == 2) entries = (rec ~ /^"entries"[[:space:]]*:/)
+            if (depth == 4 && entries && rec ~ /^"resolution"[[:space:]]*:/) {
+                installed = 1
+                resolution = version = ""
+            }
+        } else if (depth == 4 && installed) {
+            if (rec ~ /^"resolution"[[:space:]]*:[[:space:]]*"/) resolution = field(rec)
+            else if (rec ~ /^"version"[[:space:]]*:[[:space:]]*"/) version = field(rec)
+        }
+    }' | sort -u
+}
+
 # Function to analyze a yarn.lock file
 # Optimized: uses awk for batch extraction (POSIX-compatible)
-# Supports both Yarn Classic (v1) and Yarn Berry (v2+) formats.
+# Supports Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
+# Yarn 6.
 # An optional third argument is the file to read, findings being reported
 # against the first (bun.lockb printed as a yarn v1 lockfile).
 analyze_yarn_lock() {
@@ -4106,6 +4144,9 @@ analyze_yarn_lock() {
 
     # Use awk to extract all packages in one pass (POSIX-compatible)
     local packages
+    if grep -m 1 '[^[:space:]]' "$lock_text" 2>/dev/null | grep -q '^[[:space:]]*{'; then
+        packages=$(yarn_json_packages "$lock_text") || { report_parser_failure "$lockfile"; return 0; }
+    else
     packages=$(set -o pipefail; awk '
     # Package name of one yarn descriptor ("name@range", "@scope/name@range").
     # An npm alias "alias@npm:real@^1" installs "real", so return that.
@@ -4161,6 +4202,7 @@ analyze_yarn_lock() {
     }
     END { flush() }
     ' "$lock_text" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    fi
 
     # Process extracted packages
     while IFS='|' read -r pkg_name version; do
@@ -4335,10 +4377,14 @@ analyze_bun_lock() {
     # Track vulnerabilities found in this file
     local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
 
-    # Use awk to extract all packages in one pass (POSIX-compatible)
+    # Use awk to extract all packages in one pass (POSIX-compatible). bun.lock
+    # is JSON with trailing commas: one that does not end with the closing
+    # brace was cut, and the packages after the cut are unknown.
     local packages
     packages=$(set -o pipefail; awk '
     { sub(/\r$/, "") }
+    /[^[:space:]]/ { last_line = $0 }
+    END { if (last_line !~ /\}[[:space:]]*$/) exit 1 }
     # Top-level keys sit at a two-space indent; only "packages" holds
     # resolved versions ("workspaces" lists the requested specs, e.g. "2").
     /^  "[^"]+"[[:space:]]*:/ {
@@ -4572,6 +4618,42 @@ path_ecosystem_match() {
         done
     done
     return 1
+}
+
+# True when FILE looks like the lockfile its name announces: a saved error
+# page, a git-lfs pointer or a layout of a later version is not, and reading no
+# package from one must never pass for a clean project. Only the shape is
+# checked (a header or an entry), never the whole grammar, and a blank file is
+# accepted (`touch yarn.lock` is how a Yarn project is started).
+lockfile_recognized() {
+    local file="$1" pattern
+    case "${file##*/}" in
+        package-lock.json|npm-shrinkwrap.json)
+            pattern='"(packages|dependencies)"[[:space:]]*:|"lockfileVersion"[[:space:]]*:[[:space:]]*[1-3][^0-9]' ;;
+        # Yarn Classic, Yarn 2 to 4 (YAML), Yarn 6 (JSON)
+        yarn.lock) pattern='^# yarn lockfile|^__metadata:|^[[:space:]]+version:?[[:space:]]|"entries"[[:space:]]*:' ;;
+        pnpm-lock.yaml) pattern="^packages:|^(lockfileVersion|shrinkwrapVersion):[[:space:]]*['\"]?[1-9]([^0-9]|\$)" ;;
+        bun.lock) pattern='"(packages|workspaces|lockfileVersion)"[[:space:]]*:' ;;
+        deno.lock) pattern='"version"[[:space:]]*:' ;;
+        Cargo.lock|poetry.lock|uv.lock|pdm.lock|pylock.toml|pylock.*.toml)
+            pattern='^[[:space:]]*\[\[?(packages?|root|metadata)[].]|^(version|lock-version|package)[[:space:]]*=' ;;
+        go.sum) pattern='[[:space:]]h1:' ;;
+        go.mod) pattern='^(module|require)[[:space:]]' ;;
+        Pipfile.lock) pattern='"(_meta|default|develop)"[[:space:]]*:' ;;
+        Gemfile.lock|gems.locked) pattern='^(GEM|GIT|PATH|PLUGIN SOURCE|PLATFORMS|DEPENDENCIES)[[:space:]]*$' ;;
+        composer.lock) pattern='"packages(-dev)?"[[:space:]]*:' ;;
+        gradle.lockfile|*-gradle.lockfile) pattern='^#|^[^<=[:space:]]+=' ;;
+        pom.xml) pattern='<([A-Za-z0-9_.-]+:)?project([[:space:]>]|$)' ;;
+        packages.config) pattern='<packages([[:space:]/>]|$)' ;;
+        packages.lock.json) pattern='"dependencies"[[:space:]]*:' ;;
+        pubspec.lock) pattern='^(packages|sdks):' ;;
+        mix.lock) pattern='%\{' ;;
+        Package.resolved) pattern='"(pins|object)"[[:space:]]*:' ;;
+        *) return 0 ;;   # free-form (requirements.txt, workflows) or an SBOM
+    esac
+    # A UTF-8 byte order mark may precede the first header.
+    sed $'1s/^\357\273\277//' "$file" 2>/dev/null | grep -Eq -- "$pattern" && return 0
+    ! grep -q '[^[:space:]]' "$file" 2>/dev/null
 }
 
 # Derive the per-basename lookup tables from ECOSYSTEM_REGISTRY. Called once
@@ -4850,7 +4932,7 @@ analyze_go_sum() {
         if ($0 ~ /^[[:space:]]*$/) next     # blank lines
         mod = $1
         ver = $2
-        if (mod == "" || ver == "") next
+        if (ver !~ /^v[0-9]/ || $3 !~ /^h1:/) next   # not a go.sum entry
         if (ver ~ /\/go\.mod$/) next        # skip duplicate /go.mod entries
         sub(/^v/, "", ver)                  # normalize to bare semver
         mod = decode_bang(mod)
@@ -8594,9 +8676,9 @@ discover_project_files() {
     # (lodash ^4.17.0 would be checked as 4.17.0 while the lock has 4.18.1).
     # Skip a package.json whose directory holds an npm-family lockfile, or
     # whose ancestor (up to the scan root) is a workspace root with one. A
-    # lockfile that cannot be read (unreadable, or a bun.lockb bun could not
-    # print) covers nothing: the manifest is scanned instead, and the
-    # lockfile is still reported as not scanned.
+    # lockfile that cannot be read (unreadable, not a lockfile, or a bun.lockb
+    # bun could not print) covers nothing: the manifest is scanned instead, and
+    # the lockfile is still reported as not scanned. Nor does a blank one.
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()
@@ -8607,6 +8689,7 @@ discover_project_files() {
                 bun.lockb)
                     [ -z "${BUN_LOCKB_TEXT[$lf]+x}" ] || npm_lock_dirs["${lf%/*}"]=1 ;;
                 package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|deno.lock)
+                    lockfile_recognized "$lf" && grep -q '[^[:space:]]' "$lf" || continue
                     npm_lock_dirs["${lf%/*}"]=1 ;;
             esac
         done <<< "$LOCKFILES"
@@ -8684,6 +8767,15 @@ report_parser_failure() {
     LOCKFILE_SKIPPED=1
     UNREADABLE_FILES+=("$1")
     INCOMPLETE_REASONS+=("$1 could not be parsed: it was not scanned")
+}
+
+# A project file that is not what its name announces (see lockfile_recognized)
+# was not scanned either.
+report_unrecognized_file() {
+    local base="${1##*/}"
+    echo -e "${RED}❌ [$1] Not a readable $base (unknown format or later version): it was not scanned${NC}"
+    UNREADABLE_FILES+=("$1")
+    INCOMPLETE_REASONS+=("$1 is not a readable $base: it was not scanned")
 }
 
 # Print the merged advisories of one finding ("rec||rec", each record
@@ -9213,6 +9305,8 @@ main() {
         # Unreadable files are reported when they are analyzed.
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
+            # Yarn 6 writes yarn.lock as JSON, earlier versions do not.
+            yarn.lock) grep -m 1 '[^[:space:]]' "$project_input" | grep -q '^[[:space:]]*{' || continue ;;
             package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
@@ -9423,6 +9517,10 @@ main() {
                 report_unreadable_file "$lockfile"
                 continue
             fi
+            if [ -z "${SBOM_FILES[$lockfile]+x}" ] && ! lockfile_recognized "$lockfile"; then
+                report_unrecognized_file "$lockfile"
+                continue
+            fi
             lockname="${lockfile##*/}"
             local lock_parser="${LOCKFILE_PARSER[$lockname]:-}"
             local checked_before="${CHECKED_PACKAGE_COUNT:-0}"
@@ -9548,12 +9646,21 @@ main() {
 
     [ "$go_reachability" = false ] || go_reachability
 
+    # An unreadable or unsupported project file, or an organization
+    # repository that could not be fetched, makes the result incomplete.
+    [ "$UNREADABLE_FILE_COUNT" -eq 0 ] ||
+        INCOMPLETE_REASONS+=("$UNREADABLE_FILE_COUNT project file(s) could not be read")
+    [ "${GITHUB_FAILED_REPOS:-0}" -eq 0 ] ||
+        INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
+
     echo ""
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     echo -e "${BLUE}📊 SUMMARY${NC}"
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     
-    if [ $FOUND_VULNERABLE -eq 0 ]; then
+    if [ $FOUND_VULNERABLE -eq 0 ] && [ ${#INCOMPLETE_REASONS[@]} -gt 0 ]; then
+        echo -e "${YELLOW}⚠️  Nothing found in what could be checked, but the scan is incomplete${NC}"
+    elif [ $FOUND_VULNERABLE -eq 0 ]; then
         echo -e "${GREEN}✅ No vulnerable packages detected${NC}"
     else
         # Count unique vulnerable packages (unique eco:name@version identities)
@@ -9648,13 +9755,6 @@ main() {
     fi
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     echo ""
-
-    # An unreadable or unsupported project file, or an organization
-    # repository that could not be fetched, makes the result incomplete.
-    [ "$UNREADABLE_FILE_COUNT" -eq 0 ] ||
-        INCOMPLETE_REASONS+=("$UNREADABLE_FILE_COUNT project file(s) could not be read")
-    [ "${GITHUB_FAILED_REPOS:-0}" -eq 0 ] ||
-        INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
 
     # Export results if requested (also when empty: see export_vulnerabilities_json)
     write_reports

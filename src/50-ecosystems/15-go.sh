@@ -44,7 +44,7 @@ analyze_go_sum() {
         if ($0 ~ /^[[:space:]]*$/) next     # blank lines
         mod = $1
         ver = $2
-        if (mod == "" || ver == "") next
+        if (ver !~ /^v[0-9]/ || $3 !~ /^h1:/) next   # not a go.sum entry
         if (ver ~ /\/go\.mod$/) next        # skip duplicate /go.mod entries
         sub(/^v/, "", ver)                  # normalize to bare semver
         mod = decode_bang(mod)

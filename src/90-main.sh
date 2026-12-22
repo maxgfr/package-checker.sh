@@ -444,9 +444,9 @@ discover_project_files() {
     # (lodash ^4.17.0 would be checked as 4.17.0 while the lock has 4.18.1).
     # Skip a package.json whose directory holds an npm-family lockfile, or
     # whose ancestor (up to the scan root) is a workspace root with one. A
-    # lockfile that cannot be read (unreadable, or a bun.lockb bun could not
-    # print) covers nothing: the manifest is scanned instead, and the
-    # lockfile is still reported as not scanned.
+    # lockfile that cannot be read (unreadable, not a lockfile, or a bun.lockb
+    # bun could not print) covers nothing: the manifest is scanned instead, and
+    # the lockfile is still reported as not scanned. Nor does a blank one.
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()
@@ -457,6 +457,7 @@ discover_project_files() {
                 bun.lockb)
                     [ -z "${BUN_LOCKB_TEXT[$lf]+x}" ] || npm_lock_dirs["${lf%/*}"]=1 ;;
                 package-lock.json|npm-shrinkwrap.json|yarn.lock|pnpm-lock.yaml|bun.lock|deno.lock)
+                    lockfile_recognized "$lf" && grep -q '[^[:space:]]' "$lf" || continue
                     npm_lock_dirs["${lf%/*}"]=1 ;;
             esac
         done <<< "$LOCKFILES"
@@ -534,6 +535,15 @@ report_parser_failure() {
     LOCKFILE_SKIPPED=1
     UNREADABLE_FILES+=("$1")
     INCOMPLETE_REASONS+=("$1 could not be parsed: it was not scanned")
+}
+
+# A project file that is not what its name announces (see lockfile_recognized)
+# was not scanned either.
+report_unrecognized_file() {
+    local base="${1##*/}"
+    echo -e "${RED}❌ [$1] Not a readable $base (unknown format or later version): it was not scanned${NC}"
+    UNREADABLE_FILES+=("$1")
+    INCOMPLETE_REASONS+=("$1 is not a readable $base: it was not scanned")
 }
 
 # Print the merged advisories of one finding ("rec||rec", each record
@@ -1063,6 +1073,8 @@ main() {
         # Unreadable files are reported when they are analyzed.
         [ -r "$project_input" ] || continue
         case "${project_input##*/}" in
+            # Yarn 6 writes yarn.lock as JSON, earlier versions do not.
+            yarn.lock) grep -m 1 '[^[:space:]]' "$project_input" | grep -q '^[[:space:]]*{' || continue ;;
             package.json|package-lock.json|npm-shrinkwrap.json|Pipfile.lock|composer.lock|packages.lock.json|Package.resolved|deno.lock|*.deps.json) ;;
             *) [ -n "${SBOM_FILES[$project_input]+x}" ] || continue ;;
         esac
@@ -1273,6 +1285,10 @@ main() {
                 report_unreadable_file "$lockfile"
                 continue
             fi
+            if [ -z "${SBOM_FILES[$lockfile]+x}" ] && ! lockfile_recognized "$lockfile"; then
+                report_unrecognized_file "$lockfile"
+                continue
+            fi
             lockname="${lockfile##*/}"
             local lock_parser="${LOCKFILE_PARSER[$lockname]:-}"
             local checked_before="${CHECKED_PACKAGE_COUNT:-0}"
@@ -1398,12 +1414,21 @@ main() {
 
     [ "$go_reachability" = false ] || go_reachability
 
+    # An unreadable or unsupported project file, or an organization
+    # repository that could not be fetched, makes the result incomplete.
+    [ "$UNREADABLE_FILE_COUNT" -eq 0 ] ||
+        INCOMPLETE_REASONS+=("$UNREADABLE_FILE_COUNT project file(s) could not be read")
+    [ "${GITHUB_FAILED_REPOS:-0}" -eq 0 ] ||
+        INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
+
     echo ""
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     echo -e "${BLUE}📊 SUMMARY${NC}"
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     
-    if [ $FOUND_VULNERABLE -eq 0 ]; then
+    if [ $FOUND_VULNERABLE -eq 0 ] && [ ${#INCOMPLETE_REASONS[@]} -gt 0 ]; then
+        echo -e "${YELLOW}⚠️  Nothing found in what could be checked, but the scan is incomplete${NC}"
+    elif [ $FOUND_VULNERABLE -eq 0 ]; then
         echo -e "${GREEN}✅ No vulnerable packages detected${NC}"
     else
         # Count unique vulnerable packages (unique eco:name@version identities)
@@ -1498,13 +1523,6 @@ main() {
     fi
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     echo ""
-
-    # An unreadable or unsupported project file, or an organization
-    # repository that could not be fetched, makes the result incomplete.
-    [ "$UNREADABLE_FILE_COUNT" -eq 0 ] ||
-        INCOMPLETE_REASONS+=("$UNREADABLE_FILE_COUNT project file(s) could not be read")
-    [ "${GITHUB_FAILED_REPOS:-0}" -eq 0 ] ||
-        INCOMPLETE_REASONS+=("$GITHUB_FAILED_REPOS repository(ies) could not be fetched")
 
     # Export results if requested (also when empty: see export_vulnerabilities_json)
     write_reports

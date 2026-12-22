@@ -117,6 +117,42 @@ path_ecosystem_match() {
     return 1
 }
 
+# True when FILE looks like the lockfile its name announces: a saved error
+# page, a git-lfs pointer or a layout of a later version is not, and reading no
+# package from one must never pass for a clean project. Only the shape is
+# checked (a header or an entry), never the whole grammar, and a blank file is
+# accepted (`touch yarn.lock` is how a Yarn project is started).
+lockfile_recognized() {
+    local file="$1" pattern
+    case "${file##*/}" in
+        package-lock.json|npm-shrinkwrap.json)
+            pattern='"(packages|dependencies)"[[:space:]]*:|"lockfileVersion"[[:space:]]*:[[:space:]]*[1-3][^0-9]' ;;
+        # Yarn Classic, Yarn 2 to 4 (YAML), Yarn 6 (JSON)
+        yarn.lock) pattern='^# yarn lockfile|^__metadata:|^[[:space:]]+version:?[[:space:]]|"entries"[[:space:]]*:' ;;
+        pnpm-lock.yaml) pattern="^packages:|^(lockfileVersion|shrinkwrapVersion):[[:space:]]*['\"]?[1-9]([^0-9]|\$)" ;;
+        bun.lock) pattern='"(packages|workspaces|lockfileVersion)"[[:space:]]*:' ;;
+        deno.lock) pattern='"version"[[:space:]]*:' ;;
+        Cargo.lock|poetry.lock|uv.lock|pdm.lock|pylock.toml|pylock.*.toml)
+            pattern='^[[:space:]]*\[\[?(packages?|root|metadata)[].]|^(version|lock-version|package)[[:space:]]*=' ;;
+        go.sum) pattern='[[:space:]]h1:' ;;
+        go.mod) pattern='^(module|require)[[:space:]]' ;;
+        Pipfile.lock) pattern='"(_meta|default|develop)"[[:space:]]*:' ;;
+        Gemfile.lock|gems.locked) pattern='^(GEM|GIT|PATH|PLUGIN SOURCE|PLATFORMS|DEPENDENCIES)[[:space:]]*$' ;;
+        composer.lock) pattern='"packages(-dev)?"[[:space:]]*:' ;;
+        gradle.lockfile|*-gradle.lockfile) pattern='^#|^[^<=[:space:]]+=' ;;
+        pom.xml) pattern='<([A-Za-z0-9_.-]+:)?project([[:space:]>]|$)' ;;
+        packages.config) pattern='<packages([[:space:]/>]|$)' ;;
+        packages.lock.json) pattern='"dependencies"[[:space:]]*:' ;;
+        pubspec.lock) pattern='^(packages|sdks):' ;;
+        mix.lock) pattern='%\{' ;;
+        Package.resolved) pattern='"(pins|object)"[[:space:]]*:' ;;
+        *) return 0 ;;   # free-form (requirements.txt, workflows) or an SBOM
+    esac
+    # A UTF-8 byte order mark may precede the first header.
+    sed $'1s/^\357\273\277//' "$file" 2>/dev/null | grep -Eq -- "$pattern" && return 0
+    ! grep -q '[^[:space:]]' "$file" 2>/dev/null
+}
+
 # Derive the per-basename lookup tables from ECOSYSTEM_REGISTRY. Called once
 # near the top of main(). Fills LOCKFILE_PARSER / LOCKFILE_ECO
 # (keyed by basename) and KNOWN_LOCKFILE_ALIASES (space-separated unique list).

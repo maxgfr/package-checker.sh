@@ -81,9 +81,47 @@ analyze_package_lock() {
     fi
 }
 
+# "name|version" lines of a Yarn 6 lockfile: entries.<descriptors>.resolution
+# holds the installed package, "real@npm:1.2.3" for an alias of real, and its
+# version. Workspace members and links are local code, not releases.
+yarn_json_packages() {
+    set -o pipefail
+    json_structural_lines "$1" 2>/dev/null | awk '
+    function field(rec) {
+        sub(/^[^:]*:[[:space:]]*"/, "", rec)
+        sub(/"$/, "", rec)
+        return rec
+    }
+    {
+        rec = $0
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", rec)
+        last = substr(rec, length(rec))
+        if (rec == "}" || rec == "]") {
+            if (depth == 4 && installed) {
+                at = index(substr(resolution, 2), "@")
+                if (at > 0 && version != "" && substr(resolution, at + 2) !~ /^(workspace|link|portal|file|exec):/)
+                    print substr(resolution, 1, at) "|" version
+                installed = 0
+            }
+            depth--
+        } else if (last == "{" || last == "[") {
+            depth++
+            if (depth == 2) entries = (rec ~ /^"entries"[[:space:]]*:/)
+            if (depth == 4 && entries && rec ~ /^"resolution"[[:space:]]*:/) {
+                installed = 1
+                resolution = version = ""
+            }
+        } else if (depth == 4 && installed) {
+            if (rec ~ /^"resolution"[[:space:]]*:[[:space:]]*"/) resolution = field(rec)
+            else if (rec ~ /^"version"[[:space:]]*:[[:space:]]*"/) version = field(rec)
+        }
+    }' | sort -u
+}
+
 # Function to analyze a yarn.lock file
 # Optimized: uses awk for batch extraction (POSIX-compatible)
-# Supports both Yarn Classic (v1) and Yarn Berry (v2+) formats.
+# Supports Yarn Classic (v1), Yarn Berry (v2 to v4) and the JSON lockfile of
+# Yarn 6.
 # An optional third argument is the file to read, findings being reported
 # against the first (bun.lockb printed as a yarn v1 lockfile).
 analyze_yarn_lock() {
@@ -96,6 +134,9 @@ analyze_yarn_lock() {
 
     # Use awk to extract all packages in one pass (POSIX-compatible)
     local packages
+    if grep -m 1 '[^[:space:]]' "$lock_text" 2>/dev/null | grep -q '^[[:space:]]*{'; then
+        packages=$(yarn_json_packages "$lock_text") || { report_parser_failure "$lockfile"; return 0; }
+    else
     packages=$(set -o pipefail; awk '
     # Package name of one yarn descriptor ("name@range", "@scope/name@range").
     # An npm alias "alias@npm:real@^1" installs "real", so return that.
@@ -151,6 +192,7 @@ analyze_yarn_lock() {
     }
     END { flush() }
     ' "$lock_text" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
+    fi
 
     # Process extracted packages
     while IFS='|' read -r pkg_name version; do
@@ -325,10 +367,14 @@ analyze_bun_lock() {
     # Track vulnerabilities found in this file
     local vuln_count_before=${#VULNERABLE_PACKAGES[@]}
 
-    # Use awk to extract all packages in one pass (POSIX-compatible)
+    # Use awk to extract all packages in one pass (POSIX-compatible). bun.lock
+    # is JSON with trailing commas: one that does not end with the closing
+    # brace was cut, and the packages after the cut are unknown.
     local packages
     packages=$(set -o pipefail; awk '
     { sub(/\r$/, "") }
+    /[^[:space:]]/ { last_line = $0 }
+    END { if (last_line !~ /\}[[:space:]]*$/) exit 1 }
     # Top-level keys sit at a two-space indent; only "packages" holds
     # resolved versions ("workspaces" lists the requested specs, e.g. "2").
     /^  "[^"]+"[[:space:]]*:/ {

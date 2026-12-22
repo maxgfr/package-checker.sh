@@ -25,7 +25,7 @@ Lightweight Bash CLI · Docker · GitHub Actions · JSON/CSV · SARIF · Cyclone
 - **Extended coverage (opt-in)**: Conan/C++, Haskell, R, Maven transitives, container images and OS packages, license policies, and CycloneDX/SPDX inventory exports
 - **Supply-chain validation**: daily comparison against OSV Scanner and extended-coverage smoke tests
 - **Version Ranges**: Define ranges like `>=1.0.0 <2.0.0` instead of listing every version
-- **Multiple Package Managers**: Full support for npm, Yarn (Classic & Berry/v2+), pnpm, Bun, and Deno — plus one or more lockfiles for each of the other 11 ecosystems
+- **Multiple Package Managers**: Full support for npm, Yarn (Classic, Berry/v2 to v4 and v6), pnpm, Bun, and Deno — plus one or more lockfiles for each of the other 11 ecosystems
 - **GitHub Integration**: Scan entire organizations or individual repositories directly from GitHub
 - **Minimal native runtime**: `bash`, `awk`, and `curl`; no package-manager installation or language runtime
 - **Flexible Configuration**: Use CLI arguments or `.package-checker.config.json` file
@@ -391,12 +391,14 @@ For complete format specifications, see the [Data Formats documentation](docs/da
 
 **npm lockfiles** (exact version matching):
 - `package-lock.json`, `npm-shrinkwrap.json` (npm)
-- `yarn.lock` (Yarn Classic & Yarn Berry/v2+)
+- `yarn.lock` (Yarn Classic, Yarn Berry/v2 to v4, and the JSON lockfile of Yarn 6)
 - `pnpm-lock.yaml` (pnpm)
 - `bun.lock` (Bun)
 - `bun.lockb` (Bun's binary lockfile), read through `bun bun.lockb` (which prints it as a yarn v1 lockfile; run outside the project) when `bun` is installed; without it the file is reported as not scanned and the scan is incomplete (exit code 3), and the `package.json` beside it is scanned instead (a lockfile that cannot be read never covers its manifest). A `bun.lockb` beside a `bun.lock` is skipped: bun uses `bun.lock`
 - `deno.lock` (Deno)
 - packages installed from a tarball URL are checked too: at the version the lockfile records (npm, yarn, pnpm) or, for bun, the one in the archive name (`xlsx-0.19.3.tgz`)
+
+A lockfile that is not what its name announces (a saved error page, a git-lfs pointer, a truncated file, a layout of a later version) is reported as not scanned and the scan is incomplete (exit code 3). This applies to every ecosystem below.
 
 **package.json** (dependency checking):
 - `dependencies`, `devDependencies`, `optionalDependencies`, `peerDependencies`

@@ -51,6 +51,25 @@ class DiscoveryTests(AuditCase):
 
 
 class ParserTests(AuditCase):
+    def test_yarn_6_json_lockfile(self):
+        def entry(resolution, version, **more):
+            return {"checksum": "abc", "resolution": {"resolution": resolution, "version": version, **more}}
+        document = {"__metadata": {"version": 13}, "entries": {
+            "demo@npm:^1.0.0, demo@npm:~1.5.0": entry("demo@npm:1.5.0", "1.5.0", dependencies={"version": "9.9.9"}),
+            "@scope/pkg@npm:2.0.0": entry("@scope/pkg@npm:2.0.0", "2.0.0"),
+            "alias@npm:real@3.0.0": entry("real@npm:3.0.0", "3.0.0"),
+            "tarball@https://example.com/t.tgz": entry("tarball@https://example.com/t.tgz", "4.0.0"),
+            "patched@patch:patched%40npm%3A5.0.0#<builtin>": entry("patched@patch:patched%40npm%3A5.0.0#<builtin>", "5.0.0"),
+            "local@workspace:packages/local": entry("local@workspace:packages/local", "6.0.0"),
+        }}
+        purls = [f"pkg:npm/{name}@{version}" for name, version in (
+            ("demo", "1.5.0"), ("demo", "9.9.9"), ("@scope/pkg", "2.0.0"), ("real", "3.0.0"), ("alias", "3.0.0"),
+            ("tarball", "4.0.0"), ("patched", "5.0.0"), ("local", "6.0.0"))]
+        for indent in (2, None):
+            with self.subTest(indent=indent):
+                self.assertEqual(self.findings("yarn.lock", json.dumps(document, indent=indent), *purls),
+                                 {"demo@1.5.0", "@scope/pkg@2.0.0", "real@3.0.0", "tarball@4.0.0", "patched@5.0.0"})
+
     def test_requirements_bom_does_not_hide_the_first_pin(self):
         self.assertEqual(self.findings("requirements.txt", b"\xef\xbb\xbfdemo==1.5.0\r\nother==1.0\r\n",
                                        "pkg:pypi/demo@1.5.0"), {"demo@1.5.0"})
