@@ -292,11 +292,11 @@ feed_emit_raw() {
     fi
     # An advisory whose package name cannot be written as a purl is left out:
     # one such line would have the whole feed refused (see feed_install).
-    if ! cat "$parts_dir"/part.* | awk -v pattern="^$FEED_LINE_PATTERN" '
+    if ! (set -o pipefail; cat "$parts_dir"/part.* | awk -v pattern="^$FEED_LINE_PATTERN" '
         $0 ~ pattern { print; next }
         { dropped++ }
         END { if (dropped) print "⚠️  Dropped " dropped " line(s) that are not a versioned purl" > "/dev/stderr" }
-        ' > "$combined"; then
+        ' > "$combined"); then
         echo "Error: unable to write $combined; previous output preserved" >&2
         rm -rf "$parts_dir"
         return 1

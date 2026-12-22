@@ -228,6 +228,12 @@ class FeedTests(SafeCase):
         self.shell('feed_emit_raw advisories ghsa \'{"npm":"npm"}\' result.purl')
         self.assertEqual((self.root / "result.purl").read_text(), "pkg:npm/demo@1.0.0?severity=unknown&ghsa=GHSA-demo&source=ghsa\n")
 
+    def test_partly_read_advisories_never_make_a_feed(self):
+        self.write("advisories/1.json", json.dumps({"id": "GHSA-demo", "affected": [
+            {"package": {"ecosystem": "npm", "name": "demo"}, "versions": ["1.0.0"]}]}))
+        self.shell('cat() { command cat "$@"; case "$*" in *part.*) return 1 ;; esac; }; '
+                   'feed_emit_raw advisories ghsa \'{"npm":"npm"}\' result.purl && exit 9; exit 7', code=7)
+
     def test_source_without_a_usable_entry_is_an_error(self):
         self.write("package.json", VULNERABLE)
         self.assertIn("has no entry", self.scan("--source", self.feed("pkg:npm/lodash"), code=2))
