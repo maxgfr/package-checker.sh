@@ -1,3 +1,9 @@
+## [1.18.29](https://github.com/maxgfr/package-checker.sh/compare/v1.18.28...v1.18.29) (2026-12-23)
+
+### Bug Fixes
+
+* say what a --package-name lookup checked in each file ([49cbf83](https://github.com/maxgfr/package-checker.sh/commit/49cbf83c41ef1b49549f7f93cf0ca3105609e46d))
+
 ## [1.18.28](https://github.com/maxgfr/package-checker.sh/compare/v1.18.27...v1.18.28) (2026-12-23)
 
 ### Bug Fixes
