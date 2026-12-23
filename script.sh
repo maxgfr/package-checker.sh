@@ -2266,7 +2266,7 @@ analyze_cyclonedx_inventory() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -4132,6 +4132,51 @@ canonical_package_name() {
     esac
 }
 
+# With --package-name: the last file that holds the package, and its versions.
+LOOKUP_FILE="" LOOKUP_VERSIONS=""
+
+# True when FILE names the looked-up package as a whole word (in any case, with
+# - _ . alike): a manifest can list it without a version to check.
+lookup_name_in_file() {
+    local needle="${PACKAGE_FILTER#*:}"
+    # A pom.xml names the group and the artifact apart.
+    [ "${PACKAGE_FILTER%%:*}" != maven ] || needle="${needle##*:}"
+    LOOKUP_NEEDLE="$needle" LC_ALL=C awk '
+    BEGIN {
+        needle = tolower(ENVIRON["LOOKUP_NEEDLE"]); gsub(/[_.]/, "-", needle)
+        size = length(needle); path = index(needle, "/") > 0
+        if (!size) exit
+    }
+    {
+        line = tolower($0); gsub(/[.]git/, "", line); gsub(/[_.]/, "-", line)
+        while ((at = index(line, needle)) > 0) {
+            before = at > 1 ? substr(line, at - 1, 1) : ""
+            after = substr(line, at + size, 1)
+            if (before !~ /[a-z0-9@-]/ && (path || before != "/") && after !~ /[a-z0-9\/-]/) { found = 1; exit }
+            line = substr(line, at + size)
+        }
+    }
+    END { exit !found }' "$1" 2>/dev/null
+}
+
+# Say that a file has no finding. A --package-name lookup checked one package
+# only: name it, or say that the file does not hold it.
+report_no_finding() {
+    local file="$1" name="${PACKAGE_FILTER:-}"
+    if [ -z "$name" ]; then
+        echo -e "${GREEN}✓ [$file] No vulnerabilities found${NC}"
+        return 0
+    fi
+    name="${name#*:}"
+    if [ "$LOOKUP_FILE" = "$file" ]; then
+        echo -e "${GREEN}✓ [$file] $name@$LOOKUP_VERSIONS: no known vulnerability (only $name was checked)${NC}"
+    elif lookup_name_in_file "$file"; then
+        echo -e "${YELLOW}⚠️  [$file] $name is named in this file, but no ${PACKAGE_FILTER%%:*} version of it could be checked${NC}"
+    else
+        echo -e "${BLUE}ℹ️  [$file] $name not found in this file${NC}"
+    fi
+}
+
 # Probe ecosystem-specific and wildcard feeds without cross-ecosystem leakage.
 # Args: ecosystem package version source-file. With --package-name, only that
 # package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
@@ -4143,6 +4188,15 @@ check_vulnerability() {
     CHECKED_PACKAGE_COUNT=$(( ${CHECKED_PACKAGE_COUNT:-0} + 1 ))
     if [ -n "${PACKAGE_FILTER:-}" ] && [ "$eco:$name" != "$PACKAGE_FILTER" ]; then
         return 1
+    fi
+    if [ -n "${PACKAGE_FILTER:-}" ]; then
+        # What report_no_finding says of this file.
+        [ "$LOOKUP_FILE" = "$source" ] || LOOKUP_VERSIONS=""
+        LOOKUP_FILE="$source"
+        case ", $LOOKUP_VERSIONS, " in
+            *", $version, "*) ;;
+            *) LOOKUP_VERSIONS="${LOOKUP_VERSIONS:+$LOOKUP_VERSIONS, }$version" ;;
+        esac
     fi
     # Most installed packages have no advisory. Avoid allocating per-advisory
     # maps and parsing four empty lists for every such dependency in a lockfile.
@@ -4293,7 +4347,7 @@ analyze_npm_lock() {
     if npm_lock_damaged "$lockfile"; then
         report_damaged_lockfile "$lockfile"
     elif [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -5107,7 +5161,7 @@ analyze_requirements_txt() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -5154,7 +5208,7 @@ analyze_pipfile_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # Go module dependency parsers.
@@ -5191,7 +5245,7 @@ analyze_go_sum() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -5335,7 +5389,7 @@ analyze_go_mod() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -5514,7 +5568,7 @@ analyze_toml_pkg_lock() {
     # Check if vulnerabilities were found in this file
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # Ruby (Bundler) dependency parser.
@@ -5608,7 +5662,7 @@ analyze_gemfile_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # PHP (Composer) dependency parser.
@@ -5750,7 +5804,7 @@ analyze_composer_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # Maven (JVM) dependency parsers.
@@ -5808,7 +5862,7 @@ analyze_gradle_lockfile() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -5937,7 +5991,7 @@ analyze_pom_xml() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # NuGet dependency parser.
@@ -6107,7 +6161,7 @@ analyze_nuget_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -6298,7 +6352,7 @@ analyze_pubspec_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # Hex (Elixir/Erlang) dependency parser.
@@ -6377,7 +6431,7 @@ analyze_mix_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # Swift Package Manager dependency parser.
@@ -6575,7 +6629,7 @@ analyze_package_resolved() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # GitHub Actions workflow parser.
@@ -6721,7 +6775,7 @@ analyze_github_workflow() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 # ============================================================================
@@ -7194,7 +7248,7 @@ scan_runtimes() {
     done <<< "$RUNTIME_FILES"
 
     if [ "${#VULNERABLE_PACKAGES[@]}" -eq "$before" ] && [ "$warned" -eq 0 ]; then
-        echo -e "${GREEN}✓ Runtime versions: no known vulnerability${NC}"
+        echo -e "${GREEN}✓ Runtime versions: no known vulnerability${PACKAGE_FILTER:+ (only ${PACKAGE_FILTER#*:} was checked)}${NC}"
     fi
 }
 # Write a JSON string without a subshell or a runtime JSON dependency.
@@ -9972,7 +10026,7 @@ main() {
             # Check if vulnerabilities were found in this file
             local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
             if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-                echo -e "${GREEN}✓ [$package_file] No vulnerabilities found${NC}"
+                report_no_finding "$package_file"
             fi
         done <<< "$PACKAGE_JSON_FILES"
     fi
@@ -9997,7 +10051,7 @@ main() {
     if [ $FOUND_VULNERABLE -eq 0 ] && [ ${#INCOMPLETE_REASONS[@]} -gt 0 ]; then
         echo -e "${YELLOW}⚠️  Nothing found in what could be checked, but the scan is incomplete${NC}"
     elif [ $FOUND_VULNERABLE -eq 0 ]; then
-        echo -e "${GREEN}✅ No vulnerable packages detected${NC}"
+        echo -e "${GREEN}✅ No vulnerable packages detected${PACKAGE_FILTER:+ (only ${PACKAGE_FILTER#*:} was checked)}${NC}"
     else
         # Count unique vulnerable packages (unique eco:name@version identities)
         local unique_vulns=$(printf '%s\n' "${VULNERABLE_PACKAGES[@]}" | awk -F'|' '{print $2":"$3}' | sort -u | wc -l | tr -d ' ')

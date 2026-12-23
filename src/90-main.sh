@@ -1442,7 +1442,7 @@ main() {
             # Check if vulnerabilities were found in this file
             local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
             if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-                echo -e "${GREEN}✓ [$package_file] No vulnerabilities found${NC}"
+                report_no_finding "$package_file"
             fi
         done <<< "$PACKAGE_JSON_FILES"
     fi
@@ -1467,7 +1467,7 @@ main() {
     if [ $FOUND_VULNERABLE -eq 0 ] && [ ${#INCOMPLETE_REASONS[@]} -gt 0 ]; then
         echo -e "${YELLOW}⚠️  Nothing found in what could be checked, but the scan is incomplete${NC}"
     elif [ $FOUND_VULNERABLE -eq 0 ]; then
-        echo -e "${GREEN}✅ No vulnerable packages detected${NC}"
+        echo -e "${GREEN}✅ No vulnerable packages detected${PACKAGE_FILTER:+ (only ${PACKAGE_FILTER#*:} was checked)}${NC}"
     else
         # Count unique vulnerable packages (unique eco:name@version identities)
         local unique_vulns=$(printf '%s\n' "${VULNERABLE_PACKAGES[@]}" | awk -F'|' '{print $2":"$3}' | sort -u | wc -l | tr -d ' ')

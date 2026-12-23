@@ -121,6 +121,21 @@ class FeatureTests(CheckerCase):
         self.assertIn("demo@1.5.0", self.scan("--package-name", "demo"))
         self.scan("--package-name", "demo", "--package-version", "2.0.0", code=0)
 
+    def test_package_lookup_says_what_was_checked(self):
+        self.project("1.5.0", name="with/package.json")
+        self.write("without/requirements.txt", "demo_extra==1.0.0\nnot-demo==1.0.0\n")
+        self.write("unpinned/package.json", json.dumps({"dependencies": {"demo": "latest"}}))
+        feed = self.feed("pkg:npm/demo@>=3.0.0 <4.0.0", "pkg:pypi/not-demo@1.0.0")
+        output = self.scan("--source", feed, "--package-name", "demo", "--package-version", "2.0.0", code=0)
+        self.assertIn("[./with/package.json] demo@1.5.0: no known vulnerability (only demo was checked)", output)
+        self.assertIn("[./without/requirements.txt] demo not found in this file", output)
+        self.assertIn("[./unpinned/package.json] demo is named in this file, but no npm version of it could be checked", output)
+        self.assertIn("No vulnerable packages detected (only demo was checked)", output)
+        self.assertNotIn("No vulnerabilities found", output)
+        full = self.scan("--source", self.feed("pkg:npm/absent@1.0.0"), code=0)
+        self.assertIn("[./with/package.json] No vulnerabilities found", full)
+        self.assertNotIn("was checked)", full)
+
     def test_csv_custom_columns_and_crlf(self):
         self.project()
         source = self.write("feed.csv", 'ignored,package,affected\r\nvalue,demo,">=1.0.0 <2.0.0"\r\n')

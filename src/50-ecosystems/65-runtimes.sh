@@ -468,6 +468,6 @@ scan_runtimes() {
     done <<< "$RUNTIME_FILES"
 
     if [ "${#VULNERABLE_PACKAGES[@]}" -eq "$before" ] && [ "$warned" -eq 0 ]; then
-        echo -e "${GREEN}✓ Runtime versions: no known vulnerability${NC}"
+        echo -e "${GREEN}✓ Runtime versions: no known vulnerability${PACKAGE_FILTER:+ (only ${PACKAGE_FILTER#*:} was checked)}${NC}"
     fi
 }

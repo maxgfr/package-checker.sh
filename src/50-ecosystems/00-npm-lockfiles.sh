@@ -63,7 +63,7 @@ analyze_npm_lock() {
     if npm_lock_damaged "$lockfile"; then
         report_damaged_lockfile "$lockfile"
     elif [ "${#VULNERABLE_PACKAGES[@]}" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 

@@ -692,6 +692,8 @@ package-checker --package-name express
 
 The version or range is checked against the vulnerability feeds, and the project is scanned for the package. The exit code is 1 when either finds something. For a range, every advisory that affects at least one version of the range is reported, with the range as the version (`lodash@^4.17.0`).
 
+Each project file gets one line about that package only: the version found, or `<name> not found in this file`. The other packages of the project are not checked: run a scan without `--package-name` for that.
+
 **Use cases:**
 
 - Pre-installation checks: "Is this version safe before I `npm install`?"

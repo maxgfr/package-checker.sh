@@ -98,7 +98,7 @@ analyze_requirements_txt() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -145,6 +145,6 @@ analyze_pipfile_lock() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }

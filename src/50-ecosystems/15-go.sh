@@ -32,7 +32,7 @@ analyze_go_sum() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
@@ -176,7 +176,7 @@ analyze_go_mod() {
 
     local vuln_count_after=${#VULNERABLE_PACKAGES[@]}
     if [ "$vuln_count_after" -eq "$vuln_count_before" ]; then
-        echo -e "${GREEN}✓ [$lockfile] No vulnerabilities found${NC}"
+        report_no_finding "$lockfile"
     fi
 }
 
