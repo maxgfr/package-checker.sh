@@ -1,4 +1,4 @@
-# generated: 2026-12-23T04:42:25Z
+# generated: 2026-12-23T18:40:42Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=ghsa
@@ -133,6 +133,7 @@ pkg:golang/code.gitea.io/gitea@>=0 <1.6.3?severity=moderate&ghsa=GHSA-j99q-rwp6-
 pkg:golang/code.gitea.io/gitea@>=0 <1.7.1?severity=moderate&ghsa=GHSA-5rh7-6gfj-mc87&cve=CVE-2019-1010261&source=ghsa
 pkg:golang/code.gitea.io/gitea@>=0 <1.8.0?severity=critical&ghsa=GHSA-3393-r4p5-vhqh&cve=CVE-2019-11576&source=ghsa
 pkg:golang/code.gitea.io/gitea@>=1.1.0 <1.12.6?severity=high&ghsa=GHSA-3h6c-c475-jm7v&cve=CVE-2020-14144&source=ghsa
+pkg:golang/code.gitea.io/gitea@>=1.17.0 <1.27.1?severity=critical&ghsa=GHSA-rcr6-4jqh-j84m&cve=CVE-2026-60004&source=ghsa
 pkg:golang/code.gitea.io/gitea@>=1.22.0 <1.26.2?severity=critical&ghsa=GHSA-hg5r-vq93-9fv6&cve=CVE-2026-58426&source=ghsa
 pkg:golang/code.gitea.io/gitea@>=1.22.3 <1.26.2?severity=high&ghsa=GHSA-wrr5-99h5-gq57&cve=CVE-2026-24791&source=ghsa
 pkg:golang/code.gitea.io/gitea@>=1.23.0 <1.26.3?severity=high&ghsa=GHSA-7wvc-rvp7-w99x&cve=CVE-2026-58423&source=ghsa
@@ -3058,9 +3059,9 @@ pkg:golang/github.com/grafana/grafana-plugin-sdk-go@>=0 <0.250.0?severity=critic
 pkg:golang/github.com/grafana/grafana/pkg/web@>=3.0-beta1 <7.5.15?severity=moderate&ghsa=GHSA-cmf4-h3xc-jw8w&cve=CVE-2022-21703&source=ghsa
 pkg:golang/github.com/grafana/grafana/pkg/web@>=8.0.0 <8.3.5?severity=moderate&ghsa=GHSA-cmf4-h3xc-jw8w&cve=CVE-2022-21703&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <0.0.0-20250129224826-70073427041e?severity=moderate&ghsa=GHSA-wxcc-2f3q-4h58&cve=CVE-2024-11741&source=ghsa
-pkg:golang/github.com/grafana/grafana@>=0 <0.0.0-20250521183405-c7a690348df7?severity=high&ghsa=GHSA-q53q-gxq9-mgrj&cve=CVE-2025-4123&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <0.0.0-20250521211231-e0ba4b480954?severity=low&ghsa=GHSA-crvv-6w6h-cv34&cve=CVE-2025-1088&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <1.9.2-0.20250514160932-04111e9f2afd?severity=moderate&ghsa=GHSA-46m5-8hpj-p5p5&cve=CVE-2025-3415&source=ghsa
+pkg:golang/github.com/grafana/grafana@>=0 <1.9.2-0.20250521183405-c7a690348df7?severity=high&ghsa=GHSA-q53q-gxq9-mgrj&cve=CVE-2025-4123&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <1.9.2-0.20250521205822-0ba0b99665a9?severity=high&ghsa=GHSA-vqph-p5vc-g644&cve=CVE-2025-6023&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <1.9.2-0.20260127141016-e702db6096e0?severity=low&ghsa=GHSA-p5x9-j974-rpfp&cve=CVE-2026-21727&source=ghsa
 pkg:golang/github.com/grafana/grafana@>=0 <1.9.2-0.20260323180334-daffe750de85?severity=moderate&ghsa=GHSA-7g92-g4vh-hp84&cve=CVE-2026-21724&source=ghsa
@@ -5413,7 +5414,7 @@ pkg:golang/github.com/mindersec/minder@>=0.0.72 <0.0.84?severity=high&ghsa=GHSA-
 pkg:golang/github.com/mindoc-org/mindoc@>=0 <=2.1-beta.5?severity=high&ghsa=GHSA-f7ff-xf87-f22q&cve=CVE-2022-29637&source=ghsa
 pkg:golang/github.com/minio/console@>=0 <0.12.3?severity=high&ghsa=GHSA-4999-659w-mq36&cve=CVE-2021-41266&source=ghsa
 pkg:golang/github.com/minio/console@>=0 <0.28.0?severity=moderate&ghsa=GHSA-jv3f-7m33-qp65&cve=CVE-2023-33955&source=ghsa
-pkg:golang/github.com/minio/minio@>=0 <0.0.0-202303200415?severity=high&ghsa=GHSA-2pxw-r47w-4p8c&cve=CVE-2023-28434&source=ghsa
+pkg:golang/github.com/minio/minio@>=0 <0.0.0-20230320041520-67f4ba154a27?severity=high&ghsa=GHSA-2pxw-r47w-4p8c&cve=CVE-2023-28434&source=ghsa
 pkg:golang/github.com/minio/minio@>=0 <0.0.0-202303200735?severity=high&ghsa=GHSA-w23q-4hw3-2pp6&cve=CVE-2023-28433&source=ghsa
 pkg:golang/github.com/minio/minio@>=0 <0.0.0-20240131185645-0ae4915a9391?severity=high&ghsa=GHSA-xx8w-mq23-29g4&cve=CVE-2024-24747&source=ghsa
 pkg:golang/github.com/minio/minio@>=0 <0.0.0-20240527191746-e0fe7cc39172?severity=moderate&ghsa=GHSA-95fr-cm4m-q5p9&cve=CVE-2024-36107&source=ghsa
