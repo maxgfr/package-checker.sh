@@ -39,8 +39,9 @@ workflow YAML is also checked by the actionlint CI job.
 `Compare detection with OSV Scanner` runs daily and on workflow dispatch. It
 scans only our public fixtures with the pinned OSV Scanner action and both
 local feed families, compares normalized package/version identities and
-advisory aliases, and uploads the results. Missing OSV package versions fail
-the comparison. Advisory-level differences remain visible separately (live
+advisory aliases, and uploads the results. A package version that only OSV
+reports fails the comparison and is named, unless all its advisories were
+published in the last two days: our feeds are updated once a day. Advisory-level differences remain visible separately (live
 data and data snapshots may differ). The comparison disables online Maven
 resolution for comparability; it does not prove exhaustive recall.
 
