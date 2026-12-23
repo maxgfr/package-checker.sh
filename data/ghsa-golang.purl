@@ -1,4 +1,4 @@
-# generated: 2026-12-22T18:43:10Z
+# generated: 2026-12-23T04:42:25Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=ghsa
@@ -4017,7 +4017,9 @@ pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.2.2?severity=critical&ghsa=G
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.4.2?severity=high&ghsa=GHSA-6p54-fw2f-q7gf&cve=CVE-2026-48089&source=ghsa
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.8.0?severity=high&ghsa=GHSA-55x7-cxhh-m8j3&cve=CVE-2026-63480&source=ghsa
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.8.0?severity=moderate&ghsa=GHSA-2r59-v6hw-47v8&cve=CVE-2026-77562&source=ghsa
+pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.8.0?severity=moderate&ghsa=GHSA-rc2h-3q45-5h55&cve=CVE-2026-63479&source=ghsa
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.9.1?severity=high&ghsa=GHSA-gxhm-8569-26mq&cve=CVE-2026-77566&source=ghsa
+pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.9.1?severity=low&ghsa=GHSA-m62h-gqp7-9jrw&cve=CVE-2026-77565&source=ghsa
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.9.1?severity=moderate&ghsa=GHSA-479r-gv45-rqj9&cve=CVE-2026-77527&source=ghsa
 pkg:golang/github.com/l3montree-dev/devguard@>=0 <1.9.1?severity=moderate&ghsa=GHSA-pr5r-qq8m-ppjq&cve=CVE-2026-77563&source=ghsa
 pkg:golang/github.com/labring/sealos@>=0 <4.2.1-rc4?severity=critical&ghsa=GHSA-74j8-w7f9-pp62&cve=CVE-2023-33190&source=ghsa
@@ -5599,6 +5601,7 @@ pkg:golang/github.com/nektos/act@>=0 <0.2.86?severity=high&ghsa=GHSA-xmgr-9pqc-h
 pkg:golang/github.com/netbirdio/netbird@>=0 <0.57.0?severity=critical&ghsa=GHSA-g3j4-58mp-3x25&cve=CVE-2025-10678&source=ghsa
 pkg:golang/github.com/netbirdio/netbird@>=0 <0.65.3?severity=moderate&ghsa=GHSA-rxmp-8h9v-56cx&source=ghsa
 pkg:golang/github.com/netbirdio/netbird@>=0.23.2 <0.29.2?severity=high&ghsa=GHSA-9v35-4xcr-w9ph&cve=CVE-2024-41260&source=ghsa
+pkg:golang/github.com/netbirdio/netbird@>=0.75.0 <0.76.1?severity=moderate&ghsa=GHSA-28q5-j9qm-gx35&cve=CVE-2026-149154&source=ghsa
 pkg:golang/github.com/netlify/gotrue@>=0 <1.0.0?severity=critical&ghsa=GHSA-433w-mm6h-rv9p&source=ghsa
 pkg:golang/github.com/netlify/gotrue@>=0 <1.0.1?severity=moderate&ghsa=GHSA-wpfr-6297-9v57&source=ghsa
 pkg:golang/github.com/neuvector/neuvector@>=0 <0.0.0-20231003121714-be746957ee7c?severity=critical&ghsa=GHSA-622h-h2p8-743x&cve=CVE-2023-32188&source=ghsa
@@ -6821,9 +6824,11 @@ pkg:golang/github.com/snapcore/snapd@>=0 <2.62?severity=low&ghsa=GHSA-69p6-gp5x-
 pkg:golang/github.com/snapcore/snapd@>=0 <2.62?severity=moderate&ghsa=GHSA-4mh8-9689-38vr&cve=CVE-2024-1724&source=ghsa
 pkg:golang/github.com/snapcore/snapd@>=0 <2.62?severity=moderate&ghsa=GHSA-64jh-cjwc-w8q6&cve=CVE-2024-29068&source=ghsa
 pkg:golang/github.com/snapcore/snapd@>=2.51.6 <2.63.1?severity=moderate&ghsa=GHSA-p9v8-q5m4-pf46&cve=CVE-2024-5138&source=ghsa
+pkg:golang/github.com/snowflakedb/gosnowflake/v2@>=0 <2.2.0?severity=high&ghsa=GHSA-q57w-g8rw-8595&cve=CVE-2026-86600&source=ghsa
 pkg:golang/github.com/snowflakedb/gosnowflake/v2@>=0 <2.2.0?severity=moderate&ghsa=GHSA-qqj6-54q6-cxv6&cve=CVE-2026-86597&source=ghsa
 pkg:golang/github.com/snowflakedb/gosnowflake@>=0 <1.6.19?severity=high&ghsa=GHSA-fwv2-65wh-2w8c&cve=CVE-2023-34231&source=ghsa
 pkg:golang/github.com/snowflakedb/gosnowflake@>=0 <=1.19.1?severity=moderate&ghsa=GHSA-qqj6-54q6-cxv6&cve=CVE-2026-86597&source=ghsa
+pkg:golang/github.com/snowflakedb/gosnowflake@>=1.15.0 <=1.19.1?severity=high&ghsa=GHSA-q57w-g8rw-8595&cve=CVE-2026-86600&source=ghsa
 pkg:golang/github.com/snowflakedb/gosnowflake@>=1.7.0 <1.13.3?severity=low&ghsa=GHSA-6jgm-j7h2-2fqg&cve=CVE-2025-46327&source=ghsa
 pkg:golang/github.com/snyk/go-application-framework@>=0 <0.0.0-20250623124518-ca7ba7d72e68?severity=low&ghsa=GHSA-6hwc-9h8r-3vmf&cve=CVE-2025-6624&source=ghsa&fixed=
 pkg:golang/github.com/songquanpeng/one-api@>=0 <=0.6.10?severity=moderate&ghsa=GHSA-wvcx-j62q-45qw&cve=CVE-2025-3801&source=ghsa

@@ -1,4 +1,4 @@
-# generated: 2026-12-22T18:43:10Z
+# generated: 2026-12-23T04:42:25Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=osv
@@ -3608,13 +3608,16 @@ pkg:maven/net.sf.robocode/robocode.core@>=0 <1.9.5.6?severity=critical&ghsa=GHSA
 pkg:maven/net.sf.robocode/robocode.host@>=0 <1.9.3.7?severity=critical&ghsa=GHSA-q2xp-75m7-gv52&cve=CVE-2019-10648&source=osv
 pkg:maven/net.sf.sojo/sojo@>=0 <=1.1.1?severity=high&ghsa=GHSA-75r3-38rh-pmxv&cve=CVE-2023-34613&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc-fips@>=0 <4.3.4?severity=moderate&ghsa=GHSA-qqj6-54q6-cxv6&cve=CVE-2026-86597&source=osv
+pkg:maven/net.snowflake/snowflake-jdbc-fips@>=3.24.0 <4.3.4?severity=high&ghsa=GHSA-q57w-g8rw-8595&cve=CVE-2026-86600&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc-thin@>=0 <4.3.4?severity=moderate&ghsa=GHSA-qqj6-54q6-cxv6&cve=CVE-2026-86597&source=osv
+pkg:maven/net.snowflake/snowflake-jdbc-thin@>=3.24.0 <4.3.4?severity=high&ghsa=GHSA-q57w-g8rw-8595&cve=CVE-2026-86600&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=0 <3.13.29?severity=high&ghsa=GHSA-4g3j-c4wg-6j7x&cve=CVE-2023-30535&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=0 <4.3.4?severity=moderate&ghsa=GHSA-qqj6-54q6-cxv6&cve=CVE-2026-86597&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=0 <=4.0.1?severity=low&ghsa=GHSA-gx6c-pv62-9mcf&cve=CVE-2026-3293&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=3.0.13 <3.23.1?severity=low&ghsa=GHSA-q298-375f-5q63&cve=CVE-2025-27496&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=3.2.3 <3.22.0?severity=high&ghsa=GHSA-7hpq-3g6w-pvhf&cve=CVE-2025-24789&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=3.2.6 <3.20.0?severity=moderate&ghsa=GHSA-f686-hw9c-xw9c&cve=CVE-2024-43382&source=osv
+pkg:maven/net.snowflake/snowflake-jdbc@>=3.24.0 <4.3.4?severity=high&ghsa=GHSA-q57w-g8rw-8595&cve=CVE-2026-86600&source=osv
 pkg:maven/net.snowflake/snowflake-jdbc@>=3.6.8 <3.22.0?severity=moderate&ghsa=GHSA-33g6-495w-v8j2&cve=CVE-2025-24790&source=osv
 pkg:maven/net.sourceforge.collections/collections-generic@4.01?severity=critical&ghsa=GHSA-fjq5-5j5f-mvxh&cve=CVE-2015-7501&source=osv
 pkg:maven/net.sourceforge.collections/collections-generic@>=0 <=4.0.1?severity=high&ghsa=GHSA-6hgm-866r-3cjv&cve=CVE-2015-6420&source=osv
@@ -7550,6 +7553,7 @@ pkg:maven/org.bouncycastle/bcprov-jdk14@>=0 <1.66?severity=moderate&ghsa=GHSA-6x
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=0 <1.73?severity=moderate&ghsa=GHSA-wjxj-5m7g-mg7q&cve=CVE-2023-33202&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=0 <1.78?severity=moderate&ghsa=GHSA-8xfc-gm6g-vgpv&cve=CVE-2024-29857&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=0 <1.78?severity=moderate&ghsa=GHSA-v435-xc8x-wvr9&cve=CVE-2024-30171&source=osv
+pkg:maven/org.bouncycastle/bcprov-jdk14@>=0 <1.85?severity=high&ghsa=GHSA-cggx-vw4r-j93f&cve=CVE-2026-12860&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=1.0 <1.78?severity=moderate&ghsa=GHSA-67mf-3cr5-8w23&cve=CVE-2025-8885&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=1.38 <1.56?severity=high&ghsa=GHSA-4vhj-98r6-424h&cve=CVE-2016-1000338&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk14@>=1.49 <1.74?severity=moderate&ghsa=GHSA-hr8g-6v94-x4m9&cve=CVE-2023-33201&source=osv
@@ -7613,6 +7617,7 @@ pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.74?severity=moderate&ghsa=GHS
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.78?severity=moderate&ghsa=GHSA-8xfc-gm6g-vgpv&cve=CVE-2024-29857&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.78?severity=moderate&ghsa=GHSA-v435-xc8x-wvr9&cve=CVE-2024-30171&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.85?severity=critical&ghsa=GHSA-9pwp-9qqc-pr26&cve=CVE-2026-8763&source=osv
+pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.85?severity=high&ghsa=GHSA-cggx-vw4r-j93f&cve=CVE-2026-12860&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=0 <1.85?severity=high&ghsa=GHSA-qp49-qgx5-5m26&cve=CVE-2026-13506&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=1.0 <1.78?severity=moderate&ghsa=GHSA-67mf-3cr5-8w23&cve=CVE-2025-8885&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk15to18@>=1.59 <=1.80.1?severity=critical&ghsa=GHSA-574f-3g2m-x479&cve=CVE-2025-14813&source=osv
@@ -7633,6 +7638,7 @@ pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.74?severity=moderate&ghsa=GHSA-
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.78?severity=moderate&ghsa=GHSA-8xfc-gm6g-vgpv&cve=CVE-2024-29857&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.78?severity=moderate&ghsa=GHSA-v435-xc8x-wvr9&cve=CVE-2024-30171&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.85?severity=critical&ghsa=GHSA-9pwp-9qqc-pr26&cve=CVE-2026-8763&source=osv
+pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.85?severity=high&ghsa=GHSA-cggx-vw4r-j93f&cve=CVE-2026-12860&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=0 <1.85?severity=high&ghsa=GHSA-qp49-qgx5-5m26&cve=CVE-2026-13506&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=1.0 <1.78?severity=moderate&ghsa=GHSA-67mf-3cr5-8w23&cve=CVE-2025-8885&source=osv
 pkg:maven/org.bouncycastle/bcprov-jdk18on@>=1.59 <1.80.2?severity=critical&ghsa=GHSA-574f-3g2m-x479&cve=CVE-2025-14813&source=osv
@@ -11390,28 +11396,43 @@ pkg:maven/org.openidentityplatform.openam/openam-auth-msisdn@>=0 <16.1.1?severit
 pkg:maven/org.openidentityplatform.openam/openam-auth-oauth2@>=0 <16.1.1?severity=high&ghsa=GHSA-gf57-4mp6-m85x&cve=CVE-2026-46623&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-auth-webauthn@>=0 <16.1.1?severity=critical&ghsa=GHSA-6c99-87fr-6q7r&cve=CVE-2026-45051&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-auth-webauthn@>=0 <16.1.2?severity=critical&ghsa=GHSA-gf8h-gq53-288j&cve=CVE-2026-62263&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-certs@>=0 <16.1.2?severity=moderate&ghsa=GHSA-4cw7-9wf6-5536&cve=CVE-2026-63485&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core-rest@>=0 <16.1.1?severity=high&ghsa=GHSA-2vg8-q4c2-5cw3&cve=CVE-2026-41573&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <14.6.6?severity=moderate&ghsa=GHSA-px3r-27qc-hx5g&cve=CVE-2022-34298&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.1?severity=high&ghsa=GHSA-fpmh-vx4h-xc33&cve=CVE-2026-53660&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.1?severity=high&ghsa=GHSA-vvhj-w2jq-263q&cve=CVE-2026-45048&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.1?severity=moderate&ghsa=GHSA-c556-q2mh-477v&cve=CVE-2026-44202&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.2?severity=critical&ghsa=GHSA-wg5r-wc3x-39vc&cve=CVE-2026-62379&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.2?severity=high&ghsa=GHSA-q49f-qmq2-hgc9&cve=CVE-2026-63488&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-core@>=0 <16.1.2?severity=high&ghsa=GHSA-w858-46wv-v45w&cve=CVE-2026-63463&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-entitlements@>=0 <16.1.2?severity=critical&ghsa=GHSA-f4gj-9m66-8rcx&cve=CVE-2026-63468&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-entitlements@>=0 <16.1.2?severity=high&ghsa=GHSA-vm58-h4v3-qw6w&cve=CVE-2026-63487&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-entitlements@>=0 <16.1.3?severity=moderate&ghsa=GHSA-6jpj-522x-53vv&cve=CVE-2026-104197&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-federation-library@>=0 <14.7.3?severity=critical&ghsa=GHSA-4mh8-9wq6-rjxg&cve=CVE-2023-37471&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-federation-library@>=0 <16.1.1?severity=critical&ghsa=GHSA-p462-xxwx-pqf4&cve=CVE-2026-45052&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-federation-library@>=0 <16.1.1?severity=low&ghsa=GHSA-fhrq-3gmx-p879&cve=CVE-2026-44793&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-federation-library@>=0 <16.1.3?severity=high&ghsa=GHSA-qcqm-7432-wg7r&cve=CVE-2026-104878&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-federation@>=0 <16.1.1?severity=high&ghsa=GHSA-r9pv-5rpp-vm8g&cve=CVE-2026-45049&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-idpdiscovery@>=0 <16.1.2?severity=moderate&ghsa=GHSA-2pf8-52jh-5x3m&cve=CVE-2026-61787&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <15.0.4?severity=high&ghsa=GHSA-7726-43hg-m23v&cve=CVE-2024-41667&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <16.0.3?severity=high&ghsa=GHSA-39hr-239p-fhqc&cve=CVE-2025-64099&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <16.1.1?severity=high&ghsa=GHSA-cj8f-2fhf-826r&cve=CVE-2026-46498&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <16.1.1?severity=high&ghsa=GHSA-f2cx-463q-7m2c&cve=CVE-2026-47426&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <16.1.1?severity=moderate&ghsa=GHSA-4v2w-2wqp-mc85&cve=CVE-2026-48717&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=0 <16.1.2?severity=moderate&ghsa=GHSA-7c7p-4mff-c9vg&cve=CVE-2026-63467&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=13.0.0 <16.1.1?severity=high&ghsa=GHSA-fq9h-c788-fx73&cve=CVE-2026-44203&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=13.0.0 <16.1.2?severity=moderate&ghsa=GHSA-vqxv-6xrh-49cp&cve=CVE-2026-62280&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-oauth2@>=16.1.2 <16.1.3?severity=moderate&ghsa=GHSA-xq25-2x9w-94w9&cve=CVE-2026-102689&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-push-notification@>=0 <16.1.1?severity=high&ghsa=GHSA-pp89-732f-3g8q&cve=CVE-2026-45794&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-radius@>=0 <16.1.1?severity=high&ghsa=GHSA-386j-6m86-78f9&cve=CVE-2026-46560&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-rest@>=0 <16.1.2?severity=moderate&ghsa=GHSA-g499-5qm8-4grm&cve=CVE-2026-63484&source=osv
 pkg:maven/org.openidentityplatform.openam/openam-scripting@>=0 <16.1.1?severity=high&ghsa=GHSA-69j4-qvqr-hpw3&cve=CVE-2026-47424&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-scripting@>=0 <16.1.2?severity=critical&ghsa=GHSA-5hgj-6j53-p729&cve=CVE-2026-62261&source=osv
+pkg:maven/org.openidentityplatform.openam/openam-shared@>=16.1.2 <16.1.3?severity=moderate&ghsa=GHSA-xq25-2x9w-94w9&cve=CVE-2026-102689&source=osv
 pkg:maven/org.openidentityplatform.openam/openam@>=0 <16.0.6?severity=critical&ghsa=GHSA-2cqq-rpvq-g5qj&cve=CVE-2026-33439&source=osv
+pkg:maven/org.openidentityplatform.opendj/opendj-core@>=0 <5.1.2?severity=high&ghsa=GHSA-rv4q-c6mr-wxp7&cve=CVE-2026-62366&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-dsml-servlet@>=0 <5.1.2?severity=critical&ghsa=GHSA-68r5-9hpg-7qw9&cve=CVE-2026-77279&source=osv
+pkg:maven/org.openidentityplatform.opendj/opendj-dsml-servlet@>=5.1.2 <5.2.0?severity=moderate&ghsa=GHSA-97x5-8pm7-xfp7&cve=CVE-2026-102648&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <4.9.3?severity=high&ghsa=GHSA-93qr-h8pr-4593&cve=CVE-2025-27497&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <5.1.1?severity=critical&ghsa=GHSA-43x2-g84q-fmqx&cve=CVE-2026-46495&source=osv
 pkg:maven/org.openidentityplatform.opendj/opendj-server-legacy@>=0 <5.1.2?severity=critical&ghsa=GHSA-p279-2cqp-84jg&cve=CVE-2026-73644&source=osv
@@ -11765,20 +11786,26 @@ pkg:maven/org.springframework.batch/spring-batch-core@>=4.0.0 <4.2.3?severity=hi
 pkg:maven/org.springframework.batch/spring-batch-core@>=4.0.0.RELEASE <4.0.2.RELEASE?severity=low&ghsa=GHSA-3wc8-659g-r88q&cve=CVE-2019-3774&source=osv
 pkg:maven/org.springframework.batch/spring-batch-core@>=4.1.0.RELEASE <4.1.1.RELEASE?severity=low&ghsa=GHSA-3wc8-659g-r88q&cve=CVE-2019-3774&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=0 <2.5.15?severity=critical&ghsa=GHSA-g5h3-w546-pj7f&cve=CVE-2023-20873&source=osv
+pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=0 <=2.7.18?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=2.6.0 <2.6.15?severity=critical&ghsa=GHSA-g5h3-w546-pj7f&cve=CVE-2023-20873&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=2.7.0 <2.7.11?severity=critical&ghsa=GHSA-g5h3-w546-pj7f&cve=CVE-2023-20873&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=3.0.0 <3.0.6?severity=critical&ghsa=GHSA-g5h3-w546-pj7f&cve=CVE-2023-20873&source=osv
+pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=3.0.0 <=3.4.13?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
+pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@>=3.5.0 <=3.5.16?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator@>=0 <2.7.18?severity=moderate&ghsa=GHSA-jjfh-589g-3hjx&cve=CVE-2023-34055&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator@>=3.0.0 <3.0.13?severity=moderate&ghsa=GHSA-jjfh-589g-3hjx&cve=CVE-2023-34055&source=osv
 pkg:maven/org.springframework.boot/spring-boot-actuator@>=3.1.0 <3.1.6?severity=moderate&ghsa=GHSA-jjfh-589g-3hjx&cve=CVE-2023-34055&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=0 <2.5.15?severity=high&ghsa=GHSA-xf96-w227-r7c4&cve=CVE-2023-20883&source=osv
+pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=0 <=2.7.18?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=2.6.0 <2.6.15?severity=high&ghsa=GHSA-xf96-w227-r7c4&cve=CVE-2023-20883&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=2.7.0 <2.7.12?severity=high&ghsa=GHSA-xf96-w227-r7c4&cve=CVE-2023-20883&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=2.7.0 <=2.7.33?severity=moderate&ghsa=GHSA-ggg2-9786-hwc8&cve=CVE-2026-41001&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.0.0 <3.0.7?severity=high&ghsa=GHSA-xf96-w227-r7c4&cve=CVE-2023-20883&source=osv
+pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.0.0 <=3.4.13?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.3.0 <=3.3.19?severity=moderate&ghsa=GHSA-ggg2-9786-hwc8&cve=CVE-2026-41001&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.4.0 <=3.4.16?severity=moderate&ghsa=GHSA-ggg2-9786-hwc8&cve=CVE-2026-41001&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.5.0 <3.5.15?severity=moderate&ghsa=GHSA-ggg2-9786-hwc8&cve=CVE-2026-41001&source=osv
+pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=3.5.0 <=3.5.16?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-autoconfigure@>=4.0.0 <4.0.7?severity=moderate&ghsa=GHSA-ggg2-9786-hwc8&cve=CVE-2026-41001&source=osv
 pkg:maven/org.springframework.boot/spring-boot-cassandra@>=0 <=2.7.32?severity=moderate&ghsa=GHSA-5368-6h4h-gr29&cve=CVE-2026-40977&source=osv
 pkg:maven/org.springframework.boot/spring-boot-cassandra@>=0 <=2.7.32?severity=moderate&ghsa=GHSA-m4x9-hx6x-2c43&cve=CVE-2026-40975&source=osv
@@ -11813,6 +11840,8 @@ pkg:maven/org.springframework.boot/spring-boot-loader@>=3.2.0 <3.2.9?severity=hi
 pkg:maven/org.springframework.boot/spring-boot-loader@>=3.3.0 <3.3.3?severity=high&ghsa=GHSA-7cj3-x93g-gj76&cve=CVE-2024-38807&source=osv
 pkg:maven/org.springframework.boot/spring-boot-rabbitmq@>=3.5.0 <3.5.14?severity=moderate&ghsa=GHSA-9vc8-qppq-wvxc&cve=CVE-2026-40971&source=osv
 pkg:maven/org.springframework.boot/spring-boot-rabbitmq@>=4.0.0 <4.0.6?severity=moderate&ghsa=GHSA-9vc8-qppq-wvxc&cve=CVE-2026-40971&source=osv
+pkg:maven/org.springframework.boot/spring-boot-security@>=4.0.0 <4.0.10?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
+pkg:maven/org.springframework.boot/spring-boot-security@>=4.1.0 <4.1.3?severity=critical&ghsa=GHSA-qrf8-rpgm-gx6r&cve=CVE-2026-59414&source=osv
 pkg:maven/org.springframework.boot/spring-boot-starter-actuator@>=0 <=2.7.18?severity=high&ghsa=GHSA-mgvc-8q2h-5pgc&cve=CVE-2026-22733&source=osv
 pkg:maven/org.springframework.boot/spring-boot-starter-actuator@>=3.0.0 <=3.3.13?severity=high&ghsa=GHSA-mgvc-8q2h-5pgc&cve=CVE-2026-22733&source=osv
 pkg:maven/org.springframework.boot/spring-boot-starter-actuator@>=3.4.0 <=3.4.13?severity=high&ghsa=GHSA-8hfc-fq58-r658&cve=CVE-2026-22731&source=osv
@@ -11875,6 +11904,10 @@ pkg:maven/org.springframework.cloud/spring-cloud-config-server@>=5.0.0 <5.0.3?se
 pkg:maven/org.springframework.cloud/spring-cloud-config-server@>=5.0.0 <5.0.3?severity=high&ghsa=GHSA-86wq-234q-r6wg&cve=CVE-2026-41002&source=osv
 pkg:maven/org.springframework.cloud/spring-cloud-config-server@>=5.0.0 <5.0.3?severity=moderate&ghsa=GHSA-j6hh-h3cf-c2hf&cve=CVE-2026-41004&source=osv
 pkg:maven/org.springframework.cloud/spring-cloud-config-server@>=5.0.0-M1 <5.0.2?severity=high&ghsa=GHSA-3qwq-q9vm-5j42&cve=CVE-2026-22739&source=osv
+pkg:maven/org.springframework.cloud/spring-cloud-context@>=0 <=3.1.10?severity=high&ghsa=GHSA-9w5v-hq8q-c6h7&cve=CVE-2026-59284&source=osv
+pkg:maven/org.springframework.cloud/spring-cloud-context@>=4.0.0 <=4.2.6?severity=high&ghsa=GHSA-9w5v-hq8q-c6h7&cve=CVE-2026-59284&source=osv
+pkg:maven/org.springframework.cloud/spring-cloud-context@>=4.3.0 <=4.3.3?severity=high&ghsa=GHSA-9w5v-hq8q-c6h7&cve=CVE-2026-59284&source=osv
+pkg:maven/org.springframework.cloud/spring-cloud-context@>=5.0.0 <5.0.3?severity=high&ghsa=GHSA-9w5v-hq8q-c6h7&cve=CVE-2026-59284&source=osv
 pkg:maven/org.springframework.cloud/spring-cloud-contract-shade@>=3.1.0 <3.1.10?severity=low&ghsa=GHSA-p6rp-mx85-m459&cve=CVE-2024-22236&source=osv
 pkg:maven/org.springframework.cloud/spring-cloud-contract-shade@>=4.0.0 <4.0.5?severity=low&ghsa=GHSA-p6rp-mx85-m459&cve=CVE-2024-22236&source=osv
 pkg:maven/org.springframework.cloud/spring-cloud-contract-shade@>=4.1.0 <4.1.1?severity=low&ghsa=GHSA-p6rp-mx85-m459&cve=CVE-2024-22236&source=osv
@@ -12445,8 +12478,10 @@ pkg:maven/org.springframework/spring-web@>=6.1.0 <6.1.6?severity=high&ghsa=GHSA-
 pkg:maven/org.springframework/spring-web@>=6.1.0 <=6.1.21?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=osv
 pkg:maven/org.springframework/spring-web@>=6.2.0 <6.2.19?severity=moderate&ghsa=GHSA-7m2p-62gw-p8qq&cve=CVE-2026-41854&source=osv
 pkg:maven/org.springframework/spring-web@>=6.2.0 <6.2.8?severity=moderate&ghsa=GHSA-6r3c-xf4w-jxjm&cve=CVE-2025-41234&source=osv
+pkg:maven/org.springframework/spring-web@>=6.2.0 <=6.2.19?severity=high&ghsa=GHSA-53cv-4frm-9p27&cve=CVE-2026-47889&source=osv
 pkg:maven/org.springframework/spring-web@>=6.2.0 <=6.2.19?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=osv
 pkg:maven/org.springframework/spring-web@>=7.0.0 <7.0.8?severity=moderate&ghsa=GHSA-7m2p-62gw-p8qq&cve=CVE-2026-41854&source=osv
+pkg:maven/org.springframework/spring-web@>=7.0.0 <7.0.9?severity=high&ghsa=GHSA-53cv-4frm-9p27&cve=CVE-2026-47889&source=osv
 pkg:maven/org.springframework/spring-web@>=7.0.0-M1 <7.0.9?severity=moderate&ghsa=GHSA-549f-4rpc-3rw9&cve=CVE-2026-59281&source=osv
 pkg:maven/org.springframework/spring-webflux@>=0 <5.2.20.RELEASE?severity=critical&ghsa=GHSA-36p3-wjmg-h94x&cve=CVE-2022-22965&source=osv
 pkg:maven/org.springframework/spring-webflux@>=0 <=5.3.39?severity=high&ghsa=GHSA-x23c-287f-qqv5&cve=CVE-2026-41842&source=osv
