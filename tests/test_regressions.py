@@ -88,6 +88,17 @@ class CheckerTests(CheckerCase):
                 self.assertEqual(row["fixed_in"], "10.0.0")
                 self.assertEqual([advisory["fix"] for advisory in row["advisories"]], ["10.0.0"])
 
+    def test_no_fixed_version_while_an_advisory_has_no_fix(self):
+        # fixed_in is the version that fixes all the advisories of a package.
+        self.project()
+        purls = ["pkg:npm/demo@<2.0.0?ghsa=GHSA-a&severity=low", "pkg:npm/demo@>=1.0.0?ghsa=GHSA-b&severity=high"]
+        for order in (purls, purls[::-1]):
+            with self.subTest(order=order):
+                self.scan("--source", self.feed(*order), "--export-json", "out.json")
+                row = json.loads((self.root / "out.json").read_text())["vulnerabilities"][0]
+                self.assertFalse(row.get("fixed_in"))
+                self.assertEqual({a["ghsa"]: a.get("fix") for a in row["advisories"]}["GHSA-a"], "2.0.0")
+
     def test_cve_only_advisories_are_preserved(self):
         self.project()
         feed = self.feed(

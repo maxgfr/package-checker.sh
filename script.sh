@@ -4152,9 +4152,10 @@ record_matching_advisories() {
 
 # Store the merged advisories of one finding. VULN_ADVISORIES keeps them all
 # ("rec||rec"); the VULN_METADATA_* summary uses the most severe advisory and
-# VULN_METADATA_FIX the highest fixed version (the one that fixes them all).
+# VULN_METADATA_FIX the highest fixed version (the one that fixes them all),
+# empty when an advisory has no known fix.
 finalize_advisories() {
-    local result_key="$1" rec joined="" best="" best_rank=-1 fixed=""
+    local result_key="$1" rec joined="" best="" best_rank=-1 fixed="" unfixed=false
     local severity ghsa cve source fix id
     for rec in "${adv_list[@]}"; do
         joined+="${joined:+||}$rec"
@@ -4168,8 +4169,11 @@ finalize_advisories() {
                 compare_versions_eco "$CHECK_ECO" "$fix" "$fixed"
                 [ "$COMPARE_RESULT" != 1 ] || fixed="$fix"
             fi
+        else
+            unfixed=true
         fi
     done
+    [ "$unfixed" = false ] || fixed=""
     VULN_ADVISORIES["$result_key"]="$joined"
     IFS=';' read -r severity ghsa cve source fix id <<< "$best"
     VULN_METADATA_SEVERITY["$result_key"]="$severity"
