@@ -710,7 +710,7 @@ Each project file gets one line about that package only: the version found and w
 - Caret ranges: `^1.2.3` (equivalent to `>=1.2.3 <2.0.0`)
 - Wildcard: `*` (matches any version)
 
-A range that cannot be read is an error (exit 2), never "not vulnerable".
+A range that cannot be read, or a word such as `latest`, is an error (exit 2), never "not vulnerable".
 
 ---
 
