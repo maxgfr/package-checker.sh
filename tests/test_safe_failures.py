@@ -279,6 +279,18 @@ class DamagedLockfileTests(SafeCase):
         lock = "# yarn lockfile v1\n\nlodash@4.17.20:\n\nother@^1.0.0:\n  version \"1.0.0\"\n"
         self.assertEqual(self.incomplete("yarn.lock", lock), {"yarn.lock"})
 
+    def test_one_npm_entry_without_its_version_is_not_hidden_by_the_others(self):
+        ok = {"version": "1.0.0", "resolved": "https://registry.npmjs.org/ok/-/ok-1.0.0.tgz"}
+        self.write("package.json", json.dumps({"dependencies": {"ok": "1.0.0", "lodash": "4.17.20"}}))
+        for entry, code in {"https://registry.npmjs.org/lodash/-/lodash-4.17.20.tgz": 1, "": 1,
+                            "git+ssh://git@github.com/lodash/lodash.git#abc": 0, "file:../lodash": 0}.items():
+            with self.subTest(resolved=entry):
+                damaged = {"resolved": entry} if entry else {"optional": True}
+                self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {
+                    "": {}, "node_modules/lodash": damaged, "node_modules/ok": ok}}))
+                self.scan("--source", self.feed(LODASH), "--export-json", "out.json", code=code)
+                self.assertEqual(self.report()["incomplete"], code == 1)
+
     def test_lockfiles_without_dependency_or_with_local_ones_are_complete(self):
         self.write("package.json", "{}")
         cases = {

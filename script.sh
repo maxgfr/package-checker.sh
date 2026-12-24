@@ -4396,13 +4396,14 @@ read_npm_lock() {
 }
 
 # True when entries of FILE lack the version they should have: the packages
-# they stand for are unknown. Yarn always writes one. The other formats may
-# leave it out of an odd entry (a git dependency whose package.json has none),
-# so there only a file without a single version is damaged.
+# they stand for are unknown. Yarn always writes one, and so does npm but for
+# the git and local packages package_lock_packages leaves out. The other formats
+# may leave it out of an odd entry (a git dependency whose package.json has
+# none), so there only a file without a single version is damaged.
 npm_lock_damaged() {
     local packages="${NPM_LOCK_PACKAGES[$1]:-}"$'\n'
     [[ "$packages" == *"|"$'\n'* ]] || return 1
-    [ "${1##*/}" != yarn.lock ] || return 0
+    case "${1##*/}" in yarn.lock|package-lock.json|npm-shrinkwrap.json) return 0 ;; esac
     ! [[ "$packages" =~ \|[^$'\n'] ]]
 }
 
@@ -4469,7 +4470,7 @@ package_lock_packages() {
             parent = kind[depth]
             depth++
             kind[depth] = "other"
-            names[depth] = versions[depth] = ""
+            names[depth] = versions[depth] = origins[depth] = ""
             linked[depth] = 0
             if (depth == 2 && field == "packages") {
                 kind[depth] = "packages"
@@ -4487,6 +4488,9 @@ package_lock_packages() {
             next
         }
         if (line == "}" || line == "]") {
+            # A git or local package whose package.json has no version is no
+            # release to check.
+            if (versions[depth] == "" && origins[depth] ~ /^(git|github|file):|^git\+/) names[depth] = ""
             if (names[depth] != "" && !linked[depth]) {
                 name = names[depth]; ver = versions[depth]
                 if (ver ~ /^npm:/) {
@@ -4505,6 +4509,7 @@ package_lock_packages() {
         if (kind[depth] == "modern" || kind[depth] == "legacy") {
             if (line ~ /^"version"[[:space:]]*:[[:space:]]*"/) versions[depth] = value(line)
             else if (line ~ /^"name"[[:space:]]*:[[:space:]]*"/) names[depth] = value(line)
+            else if (line ~ /^"resolved"[[:space:]]*:[[:space:]]*"/) origins[depth] = value(line)
             else if (line ~ /^"link"[[:space:]]*:[[:space:]]*true/) linked[depth] = 1
         }
     }
