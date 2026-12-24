@@ -1,3 +1,20 @@
+## [1.18.33](https://github.com/maxgfr/package-checker.sh/compare/v1.18.32...v1.18.33) (2026-12-24)
+
+### Bug Fixes
+
+* **discovery:** scan a package.json that is no member of the workspace above it ([3cfc857](https://github.com/maxgfr/package-checker.sh/commit/3cfc8576c5c5ab19ed82c612c3f098d03766b91c))
+* **github:** do not take a failed branch request for an empty repository ([95b788b](https://github.com/maxgfr/package-checker.sh/commit/95b788b108766b8d96b9c909b7777a994dbe3e92))
+* **github:** keep a file added to a fetched copy during its refresh ([59cd3cc](https://github.com/maxgfr/package-checker.sh/commit/59cd3ccb97ec1e45e0ff5c2e06771475f7fc7b7e))
+* **lookup:** find the pre-releases above the bound of a range ([cd70740](https://github.com/maxgfr/package-checker.sh/commit/cd70740f4f59059bd469f0cc5276af648bea2c5d))
+* **lookup:** refuse a range whose bound is not a version ([b328d25](https://github.com/maxgfr/package-checker.sh/commit/b328d25d62813a0d593f8966b8c8dab7bde1ec6c))
+* **matching:** match Go modules whatever the case of their purl ([db980fc](https://github.com/maxgfr/package-checker.sh/commit/db980fc70931927e6e496c6d8e0ef18bc9daf6a4))
+* **matching:** recommend the highest fix of an advisory listed twice ([acfad44](https://github.com/maxgfr/package-checker.sh/commit/acfad44d97d5f0990548c7f4d89c78f2c12cbc28))
+* **npm:** check a package.json range at the lowest version it allows ([5ac7774](https://github.com/maxgfr/package-checker.sh/commit/5ac77748f9c41343f242ae1a9eab6699b3a3f643))
+* **npm:** report every package a lockfile lists without its version ([31e2497](https://github.com/maxgfr/package-checker.sh/commit/31e2497d27a4967eff1c4c0dacaceb86db12a515))
+* **pnpm:** read the packages whose key is longer than 1024 characters ([70334a9](https://github.com/maxgfr/package-checker.sh/commit/70334a962db23f0cc28d4965aa8178d85e4d5e3b))
+* **sources:** read the unicode escapes of a JSON source ([e7303bb](https://github.com/maxgfr/package-checker.sh/commit/e7303bbcee914686bf7774e793c44c2d5523d39e))
+* **yarn:** read the entries whose key is longer than 1024 characters ([ee6a3e1](https://github.com/maxgfr/package-checker.sh/commit/ee6a3e1a1ecf77d1824b78f4f3dd89c1927298f8))
+
 ## [1.18.32](https://github.com/maxgfr/package-checker.sh/compare/v1.18.31...v1.18.32) (2026-12-24)
 
 ### Bug Fixes
