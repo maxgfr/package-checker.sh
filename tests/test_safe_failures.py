@@ -291,6 +291,22 @@ class DamagedLockfileTests(SafeCase):
                 self.scan("--source", self.feed(LODASH), "--export-json", "out.json", code=code)
                 self.assertEqual(self.report()["incomplete"], code == 1)
 
+    def test_a_lockfile_without_a_package_does_not_hide_the_manifest(self):
+        cases = {
+            "yarn.lock": ["# yarn lockfile v1\n", "__metadata:\n  version: 8\n", '{"__metadata":{"version":13},"entries":{}}'],
+            "package-lock.json": ['{"lockfileVersion":3,"packages":{}}'],
+            "pnpm-lock.yaml": ["lockfileVersion: '9.0'\n"],
+        }
+        for name, contents in cases.items():
+            for content in contents:
+                with self.subTest(name=name, content=content):
+                    self.write("package.json", VULNERABLE)
+                    self.assertEqual(self.incomplete(name, content, code=1), {"package.json"})
+                    # A project that has no dependency, or only members of its own, stays clean.
+                    for manifest in ("{}", '{"dependencies":{"lodash":"workspace:*"}}'):
+                        self.write("package.json", manifest)
+                        self.assertEqual(self.incomplete(name, content, code=0), set())
+
     def test_lockfiles_without_dependency_or_with_local_ones_are_complete(self):
         self.write("package.json", "{}")
         cases = {

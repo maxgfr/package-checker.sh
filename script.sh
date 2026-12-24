@@ -4408,12 +4408,14 @@ npm_lock_damaged() {
 }
 
 # True when FILE pins the packages of the package.json beside it. A lockfile
-# that is blank, not a lockfile, unreadable or damaged covers nothing.
+# that is blank, not a lockfile, unreadable or damaged covers nothing, and
+# neither does one that names no package (its header alone): the manifest then
+# says whether the project has dependencies.
 npm_lock_covers() {
     [ "${1##*/}" != bun.lockb ] || [ -n "${BUN_LOCKB_TEXT[$1]+x}" ] || return 1
     [ "${1##*/}" = bun.lockb ] || { lockfile_recognized "$1" && grep -q '[^[:space:]]' "$1"; } || return 1
     read_npm_lock "$1"
-    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && ! npm_lock_damaged "$1"
+    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && [ -n "${NPM_LOCK_PACKAGES[$1]}" ] && ! npm_lock_damaged "$1"
 }
 
 # Check every package of an npm-family lockfile.
@@ -9225,7 +9227,8 @@ discover_project_files() {
     # lockfile that cannot be read (unreadable, not a lockfile, entries without
     # their version, or a bun.lockb bun could not print) covers nothing: the
     # manifest is scanned instead, and the lockfile is still reported as not
-    # scanned. Nor does a blank one (see npm_lock_covers).
+    # scanned. Nor does one that is blank or names no package (see
+    # npm_lock_covers).
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()

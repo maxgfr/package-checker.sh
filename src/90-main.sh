@@ -544,7 +544,8 @@ discover_project_files() {
     # lockfile that cannot be read (unreadable, not a lockfile, entries without
     # their version, or a bun.lockb bun could not print) covers nothing: the
     # manifest is scanned instead, and the lockfile is still reported as not
-    # scanned. Nor does a blank one (see npm_lock_covers).
+    # scanned. Nor does one that is blank or names no package (see
+    # npm_lock_covers).
     SKIPPED_PACKAGE_JSON_COUNT=0
     if [ -n "$PACKAGE_JSON_FILES" ] && [ -n "$LOCKFILES" ]; then
         local -A npm_lock_dirs=()

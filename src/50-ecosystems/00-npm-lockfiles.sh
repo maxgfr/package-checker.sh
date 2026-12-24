@@ -38,12 +38,14 @@ npm_lock_damaged() {
 }
 
 # True when FILE pins the packages of the package.json beside it. A lockfile
-# that is blank, not a lockfile, unreadable or damaged covers nothing.
+# that is blank, not a lockfile, unreadable or damaged covers nothing, and
+# neither does one that names no package (its header alone): the manifest then
+# says whether the project has dependencies.
 npm_lock_covers() {
     [ "${1##*/}" != bun.lockb ] || [ -n "${BUN_LOCKB_TEXT[$1]+x}" ] || return 1
     [ "${1##*/}" = bun.lockb ] || { lockfile_recognized "$1" && grep -q '[^[:space:]]' "$1"; } || return 1
     read_npm_lock "$1"
-    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && ! npm_lock_damaged "$1"
+    [ -z "${NPM_LOCK_FAILED[$1]+x}" ] && [ -n "${NPM_LOCK_PACKAGES[$1]}" ] && ! npm_lock_damaged "$1"
 }
 
 # Check every package of an npm-family lockfile.

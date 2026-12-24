@@ -404,7 +404,7 @@ A lockfile that is not what its name announces (a saved error page, a git-lfs po
 
 **package.json** (dependency checking):
 - `dependencies`, `devDependencies`, `optionalDependencies`, `peerDependencies`
-- skipped when a lockfile covers it (an npm, yarn, pnpm, bun or deno lockfile in the same directory, or in the workspace root it is a member of): the lockfile pins what is installed, while the manifest only declares ranges
+- skipped when a lockfile covers it (an npm, yarn, pnpm, bun or deno lockfile in the same directory, or in the workspace root it is a member of): the lockfile pins what is installed, while the manifest only declares ranges. A lockfile that names no package, its header alone for instance, covers nothing
 - otherwise checked as **declared versions** (the lowest version each range allows); `git+`, `github:`, `catalog:`, `file:`, `patch:` specs and dist-tags such as `latest` are skipped
 
 **Other ecosystems' lockfiles/manifests** (see the [ecosystems table](#-supported-ecosystems) for the full list):

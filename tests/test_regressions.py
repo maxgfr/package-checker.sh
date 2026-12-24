@@ -467,15 +467,15 @@ class ScanRegressionTests(CheckerCase):
         # The lockfile of a workspace root says nothing of an example or a
         # template that is not one of its members.
         dep = json.dumps({"dependencies": {"demo": "1.5.0"}})
-        npm = {"package-lock.json": json.dumps({"lockfileVersion": 3, "packages": {}})}
+        npm = {"package-lock.json": json.dumps({"lockfileVersion": 3, "packages": {"node_modules/x": {"version": "1.0.0"}}})}
         roots = {
             "npm": {**npm, "package.json": json.dumps({"workspaces": ["packages/*", "./tools/cli/", "!packages/skipped"]})},
             "yarn": {"yarn.lock": "# yarn lockfile v1\n\n\nx@1:\n  version \"1.0.0\"\n",
                      "package.json": json.dumps({"workspaces": {"packages": ["{packages,libs}/*", "tools/**", "!**/skipped"]}})},
-            "pnpm": {"pnpm-lock.yaml": "lockfileVersion: '9.0'\n", "package.json": "{}",
+            "pnpm": {"pnpm-lock.yaml": "lockfileVersion: '9.0'\n\npackages:\n\n  x@1.0.0:\n    resolution: {}\n", "package.json": "{}",
                      "pnpm-workspace.yaml": "packages:\n  # comment\n  - 'packages/*'\n  - tools/cli # why\n"
                                             "  - '!packages/skipped'\nonlyBuiltDependencies:\n  - examples/*\n"},
-            "deno": {"deno.lock": '{"version": "5"}', "deno.jsonc": '{\n  // members\n  "workspace": ["./packages/a", "tools/cli"]\n}'},
+            "deno": {"deno.lock": '{"version": "5", "npm": {"x@1.0.0": {}}}', "deno.jsonc": '{\n  // members\n  "workspace": ["./packages/a", "tools/cli"]\n}'},
         }
         feed = self.feed("pkg:npm/demo@1.5.0")
         for name, files in roots.items():
@@ -489,7 +489,7 @@ class ScanRegressionTests(CheckerCase):
 
     def test_workspace_whose_members_cannot_be_told_is_covered(self):
         self.write("package.json", "{}")
-        self.write("pnpm-lock.yaml", "lockfileVersion: '9.0'\n")
+        self.write("pnpm-lock.yaml", "lockfileVersion: '9.0'\n\npackages:\n\n  x@1.0.0:\n    resolution: {}\n")
         self.write("packages/app/package.json", json.dumps({"dependencies": {"demo": "1.5.0"}}))
         for workspace in ["", "packages:\n  - '@(packages|libs)/*'\n"]:
             with self.subTest(workspace=workspace):
