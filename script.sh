@@ -5640,6 +5640,15 @@ analyze_toml_pkg_lock() {
     # Use awk to extract all packages in one pass (POSIX-compatible)
     local packages
     packages=$(set -o pipefail; awk '
+    # The value of a "key = value" line: a basic ("x") or literal string.
+    function toml_string(line,   quote, end) {
+        sub(/^[^=]*=[[:space:]]*/, "", line)
+        quote = substr(line, 1, 1)
+        if (quote != "\"" && quote != "\047") return ""
+        line = substr(line, 2)
+        end = index(line, quote)
+        return end ? substr(line, 1, end - 1) : ""
+    }
     function emit_pkg() {
         if (pkg_name != "" && pkg_version != "" && !local_pkg) {
             print pkg_name "|" pkg_version
@@ -5664,13 +5673,7 @@ analyze_toml_pkg_lock() {
         next
     }
     in_pkg && /^[[:space:]]*name[[:space:]]*=/ {
-        line = $0
-        sub(/^[[:space:]]*name[[:space:]]*=[[:space:]]*/, "", line)
-        gsub(/^[[:space:]]+/, "", line)
-        gsub(/[[:space:]]+$/, "", line)
-        gsub(/^"/, "", line)
-        gsub(/"$/, "", line)
-        pkg_name = line
+        pkg_name = toml_string($0)
         next
     }
     # uv.lock records the project itself (and workspace members) with an
@@ -5680,13 +5683,7 @@ analyze_toml_pkg_lock() {
         next
     }
     in_pkg && /^[[:space:]]*version[[:space:]]*=/ {
-        line = $0
-        sub(/^[[:space:]]*version[[:space:]]*=[[:space:]]*/, "", line)
-        gsub(/^[[:space:]]+/, "", line)
-        gsub(/[[:space:]]+$/, "", line)
-        gsub(/^"/, "", line)
-        gsub(/"$/, "", line)
-        pkg_version = line
+        pkg_version = toml_string($0)
         next
     }
     END { emit_pkg() }

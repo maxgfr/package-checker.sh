@@ -176,6 +176,15 @@ jobs:
                                        "pkg:npm/%40std/path@1.0.8"), {"demo@1.5.0"})
 
 
+    def test_toml_literal_strings_and_comments(self):
+        for name, table in (("poetry.lock", "package"), ("uv.lock", "package"), ("pylock.toml", "packages")):
+            for quote in "\"'":
+                with self.subTest(name=name, quote=quote):
+                    text = f"[[{table}]]\nname = {quote}Demo{quote} # c\nversion = {quote}1.5.0{quote} # 'c'\n"
+                    self.assertEqual(self.findings(name, text, "pkg:pypi/demo@1.5.0"), {"demo@1.5.0"})
+                    (self.root / name).unlink()
+
+
 class JsonAccessorTests(AuditCase):
     def accessor(self, function, document, *args):
         self.write("doc.json", document)
