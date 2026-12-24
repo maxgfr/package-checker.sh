@@ -144,14 +144,15 @@ expand_semver_range() {
 # Sets EXPANDED_RANGE ("!" when the version has no numeric part).
 expand_pessimistic_range() {
     local ver="$1"
-    [[ "$ver" =~ ^[vV]?([0-9]+(\.[0-9]+)*) ]] || { EXPANDED_RANGE="!"; return 0; }
+    [[ "$ver" =~ ^[vV]?([0-9]+!)?([0-9]+(\.[0-9]+)*) ]] || { EXPANDED_RANGE="!"; return 0; }
+    local epoch="${BASH_REMATCH[1]}"   # PEP 440: "1!2.3" is of epoch 1
     local -a parts
-    IFS='.' read -ra parts <<< "${BASH_REMATCH[1]}"
+    IFS='.' read -ra parts <<< "${BASH_REMATCH[2]}"
     local last=$(( ${#parts[@]} - 1 ))
     [ "$last" -eq 0 ] || { unset 'parts[last]'; last=$((last - 1)); }
     parts[last]=$(( 10#${parts[last]} + 1 ))
     local IFS='.'
-    EXPANDED_RANGE=">=$ver <${parts[*]}${RANGE_BOUND_SUFFIX:-}"
+    EXPANDED_RANGE=">=$ver <$epoch${parts[*]}${RANGE_BOUND_SUFFIX:-}"
 }
 
 # X-range token: an operator and a version ending in a wildcard (1.x, 1.2.*,
@@ -163,13 +164,14 @@ expand_pessimistic_range() {
 # the next release, as PEP 440 prefix matching does (==1.0.* has 1.0rc1).
 # Sets EXPANDED_RANGE ("!" when it cannot be expressed as one AND list).
 expand_x_range() {
-    local op="$1" base="$2" next
+    local op="$1" base="$2" next epoch=""
+    [[ "$base" != *"!"* ]] || epoch="${base%%!*}!"
     local -a parts
-    IFS='.' read -ra parts <<< "$base"
+    IFS='.' read -ra parts <<< "${base#"$epoch"}"
     local last=$(( ${#parts[@]} - 1 ))
     parts[last]=$(( 10#${parts[last]} + 1 ))
     next="${parts[*]}"
-    next="${next// /.}"
+    next="$epoch${next// /.}"
     local sfx="${RANGE_BOUND_SUFFIX:-}"
     case "$op" in
         ""|=|==) EXPANDED_RANGE=">=$base$sfx <$next$sfx" ;;
@@ -255,7 +257,7 @@ _prepare_range() {
             # A lone wildcard admits everything: it adds no constraint.
             "*"|x|X) continue ;;
         esac
-        if [[ "$token" =~ ^(\>=|\<=|==|!=|\>|\<|=|\^|~)?[vV]?([0-9]+(\.[0-9]+)*)\.[xX*](\.[xX*])*$ ]]; then
+        if [[ "$token" =~ ^(\>=|\<=|==|!=|\>|\<|=|\^|~)?[vV]?(([0-9]+!)?[0-9]+(\.[0-9]+)*)\.[xX*](\.[xX*])*$ ]]; then
             op="${BASH_REMATCH[1]}" ver="${BASH_REMATCH[2]}"
             case "$op" in
                 "^"|"~") expand_semver_range "$op$ver" ;;
