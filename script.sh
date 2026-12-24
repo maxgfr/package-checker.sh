@@ -2344,7 +2344,9 @@ parse_json_to_lookup_eval() {
     {
         jp_step($0)
         if (JP_EVENT == "open" && jp_depth == 2) {
-            pkg = jp_stack[2]; nv = 0; sev = ghsa = cve = src = ""
+            # "#" is an element of a list, which names no package.
+            pkg = jp_stack[2] == "#" ? "" : jp_stack[2]
+            nv = 0; sev = ghsa = cve = src = ""
         } else if (JP_EVENT == "scalar" && jp_depth == 2 && pkg != "") {
             if (JP_KEY == "severity") sev = JP_VAL
             else if (JP_KEY == "ghsa") ghsa = JP_VAL

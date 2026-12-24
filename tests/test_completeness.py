@@ -595,7 +595,9 @@ class EmptySourceTests(CompletenessCase):
     def test_a_source_list_with_no_entry_is_an_error(self):
         self.lockfile()
         cases = {"empty.purl": "", "blank.purl": "\n\n", "html.purl": "<html></html>\n", "empty.csv": "",
-                 "header-only.csv": "name,version\n", "empty.json": "{}\n"}
+                 "header-only.csv": "name,version\n", "empty.json": "{}\n",
+                 # Packages are the keys of an object: a list names none.
+                 "list.json": '[{"name": "lodash", "versions": ["4.17.20"]}]\n'}
         for name, content in cases.items():
             with self.subTest(source=name):
                 self.write(name, content)
