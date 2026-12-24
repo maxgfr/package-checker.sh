@@ -1,3 +1,27 @@
+## [1.18.37](https://github.com/maxgfr/package-checker.sh/compare/v1.18.36...v1.18.37) (2026-12-24)
+
+### Bug Fixes
+
+* **composer:** order the branch versions of composer.lock after their releases ([4b4d86f](https://github.com/maxgfr/package-checker.sh/commit/4b4d86ff4d678552fbfc7feff244724be7277263))
+* **discovery:** scan a relative directory like its dotted form ([cc91f27](https://github.com/maxgfr/package-checker.sh/commit/cc91f2729239a0d404c0e6b23d2733e5a7a547a9))
+* **feeds:** keep the advisories of repositories named like SQLite.swift ([713f449](https://github.com/maxgfr/package-checker.sh/commit/713f4495ff67bee3ddc17e55e45967109161b5c8))
+* **feeds:** report packages whose name holds letters outside of ASCII ([bcfbbe3](https://github.com/maxgfr/package-checker.sh/commit/bcfbbe38a20b596b810541b76cb1583810470c0d))
+* **github:** fetch the files whose path holds brackets, braces or a sharp sign ([fa88879](https://github.com/maxgfr/package-checker.sh/commit/fa88879cac79c0c721d75ccccb5e12127423fbbf))
+* **maven:** compare every item of a sublist with nothing ([b4e0095](https://github.com/maxgfr/package-checker.sh/commit/b4e0095b5dce3762ffbfd47687001d5b9809fe61))
+* **npm:** check >1.2.3 of a package.json at 1.2.4 ([c7395fa](https://github.com/maxgfr/package-checker.sh/commit/c7395fad4944db33aa733b9b1e2da9d94ee79bd2))
+* **npm:** read pnpm packages installed from a tarball named by its version ([2b573e1](https://github.com/maxgfr/package-checker.sh/commit/2b573e16ee879a1eb76decce10cc3baeb9e130d5))
+* **python:** read the pins ===3.2 and ==3.2,<4 of a requirements file ([edbf647](https://github.com/maxgfr/package-checker.sh/commit/edbf647054bd7311e9aac6019ed2d5c87b19d01c))
+* **ranges:** keep the epoch of ~=1!2.3 and ==1!2.* ([4f92a7a](https://github.com/maxgfr/package-checker.sh/commit/4f92a7a6bc503142d1cd36146dc46d9025fa1a0e))
+* **ranges:** read ~2024.08.1 and ^0.09.1 instead of stopping the scan ([0e82b66](https://github.com/maxgfr/package-checker.sh/commit/0e82b6678cd4a068c98d3a46299d2ba1dd055bd5))
+* **report:** name no fixed version while an advisory has no fix ([8fcfdb6](https://github.com/maxgfr/package-checker.sh/commit/8fcfdb64e0e6cf99dcf18574b78424555bf9487a))
+* **sources:** refuse a JSON source that is a list ([348cfee](https://github.com/maxgfr/package-checker.sh/commit/348cfeeffd6fe7671be1b81d52f7e10c501b0eee))
+* **toml:** read the names and versions in single quotes or before a comment ([e82725e](https://github.com/maxgfr/package-checker.sh/commit/e82725e8e477ea682c1f568222dc343c565870b1))
+
+### Performance Improvements
+
+* **github:** do not pause for an issue that is already open ([bdd8ebd](https://github.com/maxgfr/package-checker.sh/commit/bdd8ebd1b36dd57910c5a496e3a2c5c6f2bb51c1))
+* **lookup:** compare each version of a package once ([2e63b7b](https://github.com/maxgfr/package-checker.sh/commit/2e63b7be04f32cad6eccf721cf47e6be26d9539b))
+
 ## [1.18.36](https://github.com/maxgfr/package-checker.sh/compare/v1.18.35...v1.18.36) (2026-12-24)
 
 ### Bug Fixes
