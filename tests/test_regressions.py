@@ -430,6 +430,18 @@ class ScanRegressionTests(CheckerCase):
                 feed = self.feed("pkg:npm/demo@1.5.0", "pkg:npm/%40scope/demo@1.5.0")
                 self.assertIn("demo@1.5.0 (vulnerable)", self.scan(name, "--source", feed))
 
+    def test_go_modules_match_whatever_the_case_of_their_purl(self):
+        # The purl specification, and Trivy, write Go module paths in lowercase.
+        purl = "pkg:golang/github.com/burntsushi/toml@v1.0.0"
+        sbom = self.write("bom.json", json.dumps({"bomFormat": "CycloneDX", "components": [
+            {"type": "library", "name": "github.com/BurntSushi/toml", "purl": purl}]}))
+        output = self.scan("--sbom", sbom, "--source", self.feed("pkg:golang/github.com/BurntSushi/toml@<1.2.0"))
+        self.assertIn("toml@1.0.0", output)
+        self.scan("--sbom", sbom, "--source", self.feed("pkg:golang/github.com/BurntSushi/toml@<1.0.0"), code=0)
+        # The same, the other way round: a lowercase report against a go.sum.
+        self.write("go/go.sum", "github.com/!burnt!sushi/toml v1.0.0 h1:abc=\n")
+        self.assertIn("BurntSushi/toml@1.0.0", self.scan("go", "--source", self.feed(purl)))
+
     def test_package_json_without_lockfile_uses_declared_versions(self):
         self.write("sub/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {}}))

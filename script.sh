@@ -4196,6 +4196,27 @@ report_no_finding() {
     fi
 }
 
+# Go module paths of the loaded advisories, by lowercase form: the purl
+# specification lowercases them, so an SBOM or a Trivy report names
+# github.com/burntsushi/toml what advisories and go.sum call
+# github.com/BurntSushi/toml. Rebuilt when a source was loaded since.
+declare -A GO_ADVISORY_PATHS=()
+GO_ADVISORY_TABLES=""
+index_go_advisory_paths() {
+    local tables="${#VULN_EXACT_LOOKUP[@]}:${#VULN_RANGE_LOOKUP[@]}" key path
+    [ "$tables" != "$GO_ADVISORY_TABLES" ] || return 0
+    GO_ADVISORY_TABLES="$tables"
+    GO_ADVISORY_PATHS=()
+    for key in "${!VULN_EXACT_LOOKUP[@]}" "${!VULN_RANGE_LOOKUP[@]}"; do
+        [[ "$key" == golang:* ]] || continue
+        path="${key#golang:}"
+        case " ${GO_ADVISORY_PATHS[${path,,}]:-} " in
+            *" $path "*) ;;
+            *) GO_ADVISORY_PATHS["${path,,}"]+=" $path" ;;
+        esac
+    done
+}
+
 # Probe ecosystem-specific and wildcard feeds without cross-ecosystem leakage.
 # Args: ecosystem package version source-file. With --package-name, only that
 # package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
@@ -4226,7 +4247,13 @@ check_vulnerability() {
     local loose="${name,,}"
     loose="${loose//[_.]/-}"
     while [[ "$loose" == *--* ]]; do loose="${loose//--/-}"; done
-    if [ -z "${VULN_EXACT_LOOKUP[$eco:$name]+x}" ] &&
+    local -a go_paths=()
+    if [ "$eco" = golang ]; then
+        index_go_advisory_paths
+        read -ra go_paths <<< "${GO_ADVISORY_PATHS[${name,,}]:-}"
+    fi
+    if [ ${#go_paths[@]} -eq 0 ] &&
+        [ -z "${VULN_EXACT_LOOKUP[$eco:$name]+x}" ] &&
         [ -z "${VULN_RANGE_LOOKUP[$eco:$name]+x}" ] &&
         [ -z "${VULN_EXACT_LOOKUP[*:$loose]+x}" ] &&
         [ -z "${VULN_RANGE_LOOKUP[*:$loose]+x}" ]; then
@@ -4236,7 +4263,11 @@ check_vulnerability() {
     local result_key="${eco}:${name}@${version}"
     local -a probe_keys=("${eco}:${name}")
     [ "$eco" = "*" ] || probe_keys+=("*:${loose}")
-    local pk candidate lookup_key message="" found=false
+    local pk
+    for pk in "${go_paths[@]}"; do
+        [ "$pk" = "$name" ] || probe_keys+=("golang:$pk")
+    done
+    local candidate lookup_key message="" found=false
     local -a candidates
     local -A seen_candidates=() adv_ids=()
     local -a adv_list=()
