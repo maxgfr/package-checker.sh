@@ -1,3 +1,9 @@
+## [1.18.32](https://github.com/maxgfr/package-checker.sh/compare/v1.18.31...v1.18.32) (2026-12-24)
+
+### Bug Fixes
+
+* **lookup:** do not call a package vulnerable because it was searched for ([d12b6fe](https://github.com/maxgfr/package-checker.sh/commit/d12b6fe1b51ebc47dcc4a4a2b775149cb4e2f386))
+
 ## [1.18.31](https://github.com/maxgfr/package-checker.sh/compare/v1.18.30...v1.18.31) (2026-12-24)
 
 ### Bug Fixes
