@@ -222,7 +222,13 @@ _mv_compare() {
                    _MV_CMP=0
                else
                    # shellcheck disable=SC2206 # node ids: digits only
-                   local -a lk=(${_MV_KIDS[$l]}); _mv_compare "${lk[0]}" ""
+                   local -a lk=(${_MV_KIDS[$l]})
+                   local kid
+                   # Every item, not the first one only: 1-0.1 is not 1 (MNG-6964).
+                   for kid in "${lk[@]}"; do
+                       _mv_compare "$kid" ""
+                       [ "$_MV_CMP" -eq 0 ] || break
+                   done
                fi ;;
         esac
         return
