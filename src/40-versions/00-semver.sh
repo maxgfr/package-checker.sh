@@ -473,7 +473,11 @@ range_bounds() {
             parsed="${RANGE_CACHE[$key]} ${RANGE_EXCLUDES[$key]:-}"
             [ "${parsed%% *}" != "!" ] || return 1
             for token in ${parsed//:/ }; do
-                [[ "$token" != *[0-9]* ]] || RANGE_BOUNDS+=("$token")
+                case "$token" in
+                    *[0-9]*) RANGE_BOUNDS+=("$token") ;;
+                    # A bound without a digit (">=oops") is no version.
+                    [A-Za-z]*) [ "$token" = anyof ] || return 1 ;;
+                esac
             done
         fi
         [[ "$range" == *"|"* ]] || break

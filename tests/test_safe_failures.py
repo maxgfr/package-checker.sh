@@ -423,7 +423,7 @@ class PackageRangeTests(SafeCase):
         self.lookup("~=1.4.0", "pkg:pypi/demo@>=1.9 <2.0", name="demo", ecosystem="pypi", code=0)
 
     def test_unreadable_range_is_refused(self):
-        for version in ("^latest", ">=1.0.0 && <2.0.0", ">="):
+        for version in ("^latest", ">=1.0.0 && <2.0.0", ">=", ">=oops <2.0.0", "[1.0,oops)"):
             with self.subTest(version=version):
                 output = self.scan("--package-name", "lodash", "--package-version", version, "--source", self.feed(LODASH), code=2)
                 self.assertIn("is not a version range", output)
