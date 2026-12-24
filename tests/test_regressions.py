@@ -414,6 +414,22 @@ class ScanRegressionTests(CheckerCase):
         rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
         self.assertEqual({row["package"] for row in rows}, {"before@1.0.0", "demo@1.80.0"})
 
+    def test_pnpm_explicit_key_is_read(self):
+        # YAML writes a key longer than 1024 characters as "? key", then ":".
+        for name, key in {
+            "v6": "/demo@1.5.0" + "".join(f"(peer-package-{n}@1.0.{n})" for n in range(60)),
+            "v5": "/demo/1.5.0_" + "+".join(f"peer-package-{n}@1.0.{n}" for n in range(60)),
+            "quoted": "'@scope/demo@1.5.0" + "".join(f"(peer-package-{n}@1.0.{n})" for n in range(60)) + "'",
+        }.items():
+            with self.subTest(layout=name):
+                self.assertGreater(len(key), 1024)
+                self.write(f"{name}/pnpm-lock.yaml", "lockfileVersion: '6.0'\n\npackages:\n\n"
+                           "  /before@1.0.0:\n    resolution: {integrity: sha512-a}\n    dev: false\n\n"
+                           f"  ? {key}\n  : resolution: {{integrity: sha512-b}}\n    dev: false\n\n"
+                           "  /after@1.0.0:\n    resolution: {integrity: sha512-c}\n")
+                feed = self.feed("pkg:npm/demo@1.5.0", "pkg:npm/%40scope/demo@1.5.0")
+                self.assertIn("demo@1.5.0 (vulnerable)", self.scan(name, "--source", feed))
+
     def test_package_json_without_lockfile_uses_declared_versions(self):
         self.write("sub/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {}}))

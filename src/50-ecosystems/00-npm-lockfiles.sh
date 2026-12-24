@@ -288,10 +288,13 @@ pnpm_lock_packages() {
             }
             next
         }
-        # Only package-map keys, never nested dependency metadata.
-        if (line !~ /^  [^[:space:]].*:[[:space:]]*$/) next
+        # Only package-map keys, never nested dependency metadata. A key longer
+        # than 1024 characters (pnpm 6 to 8 list the peers in it) is written as
+        # an explicit one, "? key", with its fields after ":" on the next line.
+        if (line !~ /^  [^[:space:]].*:[[:space:]]*$/ && line !~ /^  \? /) next
         missing(); field_name = ""; field_version = ""
         # Remove leading whitespace
+        sub(/^  \? /, "", line)
         gsub(/^[[:space:]]+/, "", line)
         # Remove trailing colon
         gsub(/:[[:space:]]*$/, "", line)
