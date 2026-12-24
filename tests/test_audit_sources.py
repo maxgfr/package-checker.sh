@@ -84,6 +84,18 @@ class RangeTests(AuditCase):
                 self.assertEqual(result, "IN" if case[3] else "out")
 
 
+    def test_calendar_versions_with_a_leading_zero_expand(self):
+        # "08" is no octal number: the scan stopped there with exit code 1.
+        for constraint, matching, other in (("~2024.08.1", "2024.8.5", "2024.9.0"), ("^0.09.1", "0.9.5", "0.10.0"),
+                                            ("^08.1", "8.5.0", "9.0.0"), ("^0.0.09", "0.0.9", "0.0.10")):
+            with self.subTest(constraint=constraint):
+                feed = self.feed("pkg:npm/demo@" + constraint)
+                self.project(matching)
+                self.assertIn("demo@" + matching, self.scan("--source", feed))
+                self.project(other)
+                self.scan("--source", feed, code=0)
+
+
 class ComparatorTests(AuditCase):
     CASES = [
         ("pypi", "2023.18446744073709551617", "2023.2", "1"), ("pypi", "1!1.0", "2.0", "1"),

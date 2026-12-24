@@ -2810,16 +2810,16 @@ expand_semver_range() {
 
     if [ "$op" = "~" ]; then
         if [ -z "$minor" ]; then
-            EXPANDED_RANGE=">=$lower <$((major + 1)).0.0"
+            EXPANDED_RANGE=">=$lower <$((10#$major + 1)).0.0"
         else
-            EXPANDED_RANGE=">=$lower <$major.$((minor + 1)).0"
+            EXPANDED_RANGE=">=$lower <$major.$((10#$minor + 1)).0"
         fi
     elif [ "$major" != 0 ] || [ -z "$minor" ]; then
-        EXPANDED_RANGE=">=$lower <$((major + 1)).0.0"
+        EXPANDED_RANGE=">=$lower <$((10#$major + 1)).0.0"
     elif [ "$minor" != 0 ] || [ -z "$patch" ]; then
-        EXPANDED_RANGE=">=$lower <0.$((minor + 1)).0"
+        EXPANDED_RANGE=">=$lower <0.$((10#$minor + 1)).0"
     else
-        EXPANDED_RANGE=">=$lower <0.0.$((patch + 1))"
+        EXPANDED_RANGE=">=$lower <0.0.$((10#$patch + 1))"
     fi
 }
 
