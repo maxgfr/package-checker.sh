@@ -4522,10 +4522,13 @@ yarn_lock_packages() {
     { sub(/\r$/, "") }
     # A UTF-8 byte order mark is an encoding marker, not lockfile text.
     NR == 1 && substr($0, 1, 3) == "\357\273\277" { $0 = substr($0, 4) }
-    # Block header: one or more comma-separated descriptors ending in ":".
-    /^[^[:space:]#].*:$/ {
+    # Block header: one or more comma-separated descriptors ending in ":". Berry
+    # writes one longer than 1024 characters as an explicit key: ? "a@1, a@2",
+    # with the ":" alone on the next line.
+    /^[^[:space:]#].*:$/ || /^\? / {
         flush()
         line = $0
+        sub(/^\? /, "", line)
         sub(/:$/, "", line)
         gsub(/"/, "", line)
         sub(/,.*/, "", line)

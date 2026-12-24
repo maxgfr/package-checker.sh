@@ -401,6 +401,19 @@ class ScanRegressionTests(CheckerCase):
         self.write("packages/app/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.scan("--source", self.feed("pkg:npm/lodash@<4.17.21"), code=0)
 
+    def test_yarn_berry_explicit_key_is_read(self):
+        # Yarn writes a key longer than 1024 characters as "? key", then ":".
+        descriptors = ", ".join(f"demo@npm:^1.{minor}.0" for minor in range(80))
+        self.assertGreater(len(descriptors), 1024)
+        self.write("yarn.lock", '__metadata:\n  version: 8\n\n'
+                   '"before@npm:^1.0.0":\n  version: 1.0.0\n  resolution: "before@npm:1.0.0"\n\n'
+                   f'? "{descriptors}"\n:\n  version: 1.80.0\n  resolution: "demo@npm:1.80.0"\n\n'
+                   '"zlast@npm:^1.0.0":\n  version: 1.0.0\n  resolution: "zlast@npm:1.0.0"\n')
+        feed = self.feed("pkg:npm/demo@<=1.80.0", "pkg:npm/before@1.0.0")
+        self.scan("--source", feed, "--export-json", "out.json")
+        rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
+        self.assertEqual({row["package"] for row in rows}, {"before@1.0.0", "demo@1.80.0"})
+
     def test_package_json_without_lockfile_uses_declared_versions(self):
         self.write("sub/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {}}))
