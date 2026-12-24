@@ -81,6 +81,8 @@ build_project_tokens() {
     function add(t,   n, parts, cnt, i) {
         if (t == "" || length(t) > 214) return
         n = tolower(t)
+        # A repository URL: the feeds name it without ".git".
+        if (n ~ /[^.]\.git$/) add(substr(t, 1, length(t) - 4))
         gsub(/[-_.]+/, "-", n)
         seen[n] = 1
         if (index(t, ".")) {

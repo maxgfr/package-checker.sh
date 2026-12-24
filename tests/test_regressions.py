@@ -926,6 +926,14 @@ class PrefilterRegressionTests(CheckerCase):
         output = self.scan("--source", self.feed("pkg:nuget/%s@6.0.0?id=MAL-1" % name))
         self.assertIn(name + "@6.0.0", output)
 
+    def test_dotted_repository_names_are_not_filtered_out(self):
+        # Version 1 of Package.resolved holds this name in the URL only.
+        self.write("Package.resolved", json.dumps({"object": {"pins": [{
+            "package": "SQLite", "repositoryURL": "https://github.com/stephencelis/SQLite.swift.git",
+            "state": {"version": "0.11.0"}}]}, "version": 1}))
+        output = self.scan("--source", self.feed("pkg:swift/github.com/stephencelis/sqlite.swift@<0.12.0"))
+        self.assertIn("github.com/stephencelis/sqlite.swift@0.11.0", output)
+
 
 class AuditRegressionTests(CheckerCase):
     def shell(self, body):
