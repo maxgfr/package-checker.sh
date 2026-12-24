@@ -109,6 +109,26 @@ canonical_package_name() {
 
 # With --package-name: the last file that holds the package, and its versions.
 LOOKUP_FILE="" LOOKUP_VERSIONS=""
+# The version or range of --package-version, "*" without one, and the last file
+# that holds a matching version no advisory affects.
+LOOKUP_WANTED="" LOOKUP_MATCH_FILE=""
+
+# Say that FILE holds a version the lookup asked for. Being searched for makes
+# no version vulnerable: this is not a finding. Args: name version file.
+report_lookup_match() {
+    local name="$1" version="$2" file="$3" wanted="any version"
+    [ -n "$LOOKUP_WANTED" ] && [ "$file" != "--package-name" ] || return 0
+    if [ "$LOOKUP_WANTED" != "*" ]; then
+        if is_version_range "$LOOKUP_WANTED"; then
+            version_in_range "$version" "$LOOKUP_WANTED" || return 0
+        else
+            version_matches_vulnerable "$version" "$LOOKUP_WANTED" || return 0
+        fi
+        wanted="matches $LOOKUP_WANTED"
+    fi
+    LOOKUP_MATCH_FILE="$file"
+    echo -e "${BLUE}ℹ️  [$file] $name@$version found ($wanted): no loaded advisory affects it${NC}"
+}
 
 # True when FILE names the looked-up package as a whole word (in any case, with
 # - _ . alike): a manifest can list it without a version to check.
@@ -143,7 +163,9 @@ report_no_finding() {
         return 0
     fi
     name="${name#*:}"
-    if [ "$LOOKUP_FILE" = "$file" ]; then
+    if [ "$LOOKUP_MATCH_FILE" = "$file" ]; then
+        return 0 # said by report_lookup_match
+    elif [ "$LOOKUP_FILE" = "$file" ]; then
         echo -e "${GREEN}✓ [$file] $name@$LOOKUP_VERSIONS: no known vulnerability (only $name was checked)${NC}"
     elif lookup_name_in_file "$file"; then
         echo -e "${YELLOW}⚠️  [$file] $name is named in this file, but no ${PACKAGE_FILTER%%:*} version of it could be checked${NC}"
@@ -173,6 +195,7 @@ check_vulnerability() {
             *) LOOKUP_VERSIONS="${LOOKUP_VERSIONS:+$LOOKUP_VERSIONS, }$version" ;;
         esac
     fi
+    CHECK_ECO="$eco"
     # Most installed packages have no advisory. Avoid allocating per-advisory
     # maps and parsing four empty lists for every such dependency in a lockfile.
     # Wildcard sources (CSV, JSON, reports without a purl) keep names as their
@@ -185,9 +208,9 @@ check_vulnerability() {
         [ -z "${VULN_RANGE_LOOKUP[$eco:$name]+x}" ] &&
         [ -z "${VULN_EXACT_LOOKUP[*:$loose]+x}" ] &&
         [ -z "${VULN_RANGE_LOOKUP[*:$loose]+x}" ]; then
+        report_lookup_match "$name" "$version" "$source"
         return 1
     fi
-    CHECK_ECO="$eco"
     local result_key="${eco}:${name}@${version}"
     local -a probe_keys=("${eco}:${name}")
     [ "$eco" = "*" ] || probe_keys+=("*:${loose}")
@@ -255,5 +278,6 @@ check_vulnerability() {
         VULNERABLE_PACKAGES+=("$source|$eco|$name@$version")
         return 0
     fi
+    report_lookup_match "$name" "$version" "$source"
     return 1
 }

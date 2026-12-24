@@ -999,19 +999,13 @@ main() {
         esac
     fi
 
-    # --package-name: look the package up in the project through a virtual
-    # purl entry (NAME@VERSION, or every version when none is given) and check
+    # --package-name: look the package up in the project (the versions that
+    # match --package-version, or every version when none is given) and check
     # --package-version, a version or a range, against the feeds. Only this
     # package is reported; without another source, the default feed of
     # --ecosystem is loaded.
-    local package_lookup_file="" package_range=false
+    local package_range=false
     if [ -n "$name" ]; then
-        if ! package_lookup_file=$(mktemp); then
-            echo -e "${RED}❌ Error: Unable to create a temporary file${NC}"
-            exit "$EXIT_ERROR"
-        fi
-        register_temp_file "$package_lookup_file"
-        printf 'pkg:%s/%s@%s\n' "$ecosystem" "$name" "${package_version:-*}" > "$package_lookup_file"
         if [ -n "$package_version" ] && is_version_range "$package_version"; then
             package_range=true
             CHECK_ECO="$ecosystem"
@@ -1022,6 +1016,7 @@ main() {
         fi
         canonical_package_name "$ecosystem" "$name"
         PACKAGE_FILTER="$ecosystem:$CANON_NAME"
+        LOOKUP_WANTED="${package_version:-*}"
         cli_sources=true
     fi
 
@@ -1214,15 +1209,13 @@ main() {
         fi
     fi
 
-    # 4. --package-name: check the version or range itself, then add the lookup
-    #    entry (loaded last so the version check cannot match it).
+    # 4. --package-name: check the version or range itself.
     if [ -n "$name" ]; then
         if [ -n "$package_version" ]; then
             CHECK_AS_RANGE="$package_range"
             check_vulnerability "$ecosystem" "$CANON_NAME" "$package_version" "--package-name" || true
             CHECK_AS_RANGE=false
         fi
-        load_data_source "$package_lookup_file" "purl" "Package lookup: $name" "" lookup || exit "$EXIT_ERROR"
         sources_loaded=true
     fi
 

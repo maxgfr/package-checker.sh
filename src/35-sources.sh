@@ -63,10 +63,9 @@ json_report_recognized() {
     grep -Eq -- "$pattern" "$2"
 }
 
-# Load data source. Optional arguments 5 and 6 (kind: ghsa, osv, runtime,
-# custom (default) or lookup; ecosystem) describe it in the JSON report's
-# "sources"; a lookup (--package-name) is not recorded. Optional arguments 7
-# and 8, for a default feed: its origin when the file read is a download
+# Load data source. Optional arguments 5 and 6 (kind: ghsa, osv, runtime or
+# custom (default); ecosystem) describe it in the JSON report's "sources".
+# Optional arguments 7 and 8, for a default feed: its origin when the file read is a download
 # (the URL), and whether it is a stale copy.
 load_data_source() {
     local url="$1"
@@ -189,11 +188,9 @@ load_data_source() {
     fi
     echo ""
     LOADED_SOURCE_COUNT=$((LOADED_SOURCE_COUNT + 1))
-    if [ "$kind" != lookup ]; then
-        local feed_file=""
-        [ "$kind" = custom ] || feed_file="${url##*/}"
-        record_feed_source "$kind" "$source_eco" "$feed_file" "$name" loaded "$origin" "$FEED_RAW_COUNT" "$url" "$stale"
-    fi
+    local feed_file=""
+    [ "$kind" = custom ] || feed_file="${url##*/}"
+    record_feed_source "$kind" "$source_eco" "$feed_file" "$name" loaded "$origin" "$FEED_RAW_COUNT" "$url" "$stale"
 
     return 0
 }

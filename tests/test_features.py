@@ -118,8 +118,36 @@ class FeatureTests(CheckerCase):
 
     def test_package_lookup_preserves_project_search_contract(self):
         self.project()
-        self.assertIn("demo@1.5.0", self.scan("--package-name", "demo"))
+        self.assertIn("demo@1.5.0", self.scan("--package-name", "demo", code=0))
         self.scan("--package-name", "demo", "--package-version", "2.0.0", code=0)
+
+    def test_package_lookup_match_is_not_a_vulnerability(self):
+        self.write("package.json", json.dumps({"dependencies": {"demo": "1.5.0"}, "devDependencies": {"demo": "1.4.0"}}))
+        for version, matched in [("^1.5.0", "matches ^1.5.0"), ("1.5.0", "matches 1.5.0"), (None, "any version")]:
+            with self.subTest(version=version):
+                args = ["--package-version", version] if version else []
+                output = self.scan("--source", self.feed("pkg:npm/demo@>=1.0.0 <1.4.0?ghsa=GHSA-demo"), "--package-name", "demo",
+                                   *args, "--export-json", "out.json", "--export-csv", "out.csv", code=0)
+                self.assertIn("[./package.json] demo@1.5.0 found (%s): no loaded advisory affects it" % matched, output)
+                self.assertNotIn("(vulnerable", output)
+                self.assertIn("No vulnerable packages detected (only demo was checked)", output)
+                report = json.loads((self.root / "out.json").read_text())
+                self.assertEqual(report["vulnerabilities"], [])
+                self.assertEqual(report["summary"], {"total_unique_vulnerabilities": 0, "total_occurrences": 0})
+                self.assertEqual(len((self.root / "out.csv").read_text().splitlines()), 1)
+
+    def test_package_lookup_still_reports_an_affected_version(self):
+        self.write("package.json", json.dumps({"dependencies": {"demo": "1.5.0"}, "devDependencies": {"demo": "1.4.0"}}))
+        for version, checked in [("^1.0.0", ["demo@^1.0.0"]), ("1.4.0", ["demo@1.4.0"]), (None, [])]:
+            with self.subTest(version=version):
+                args = ["--package-version", version] if version else []
+                output = self.scan("--source", self.feed("pkg:npm/demo@>=1.0.0 <1.5.0?ghsa=GHSA-demo"), "--package-name", "demo",
+                                   *args, "--export-json", "out.json")
+                self.assertIn("[./package.json] demo@1.4.0 (vulnerable - matches range: >=1.0.0 <1.5.0)", output)
+                self.assertNotIn("demo@1.5.0 (vulnerable", output)
+                rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
+                self.assertEqual([row["package"] for row in rows], checked + ["demo@1.4.0"])
+                self.assertEqual({row["advisories"][0]["ghsa"] for row in rows}, {"GHSA-demo"})
 
     def test_package_lookup_says_what_was_checked(self):
         self.project("1.5.0", name="with/package.json")
