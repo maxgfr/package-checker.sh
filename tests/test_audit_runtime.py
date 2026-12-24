@@ -199,6 +199,23 @@ class GithubTests(AuditCase):
         self.assertNotIn("Empty repository", output)
         self.assertTrue((self.root / "packages/fresh/package.json").exists())
 
+    def test_file_added_during_a_refresh_is_kept(self):
+        output = self.shell('''
+            github_request() {
+                case "$1" in
+                    */branches/*) echo '{"commit":{"sha":"0123456789abcdef0123456789abcdef01234567"}}' ;;
+                    */git/trees/*) echo '{"tree":[{"path":"package.json","type":"blob"}],"truncated":false}' ;;
+                    *) echo '{"default_branch":"main","size":1}' ;;
+                esac
+            }
+            curl() { [ ! -d packages/demo ] || echo mine > packages/demo/notes; echo '{}'; }
+            GITHUB_OUTPUT_DIR="$PWD/packages"
+            search_package_json_in_repo_tree org/demo demo
+            search_package_json_in_repo_tree org/demo demo || echo "refresh refused"''')
+        self.assertIn("refresh refused", output)
+        self.assertEqual((self.root / "packages/demo/notes").read_text(), "mine\n")
+        self.assertEqual([path.name for path in (self.root / "packages").iterdir()], ["demo"])
+
     def test_unfetchable_repository_makes_a_clean_org_scan_incomplete(self):
         output = self.shell('''
             sleep() { :; }

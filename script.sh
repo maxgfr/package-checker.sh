@@ -1202,6 +1202,12 @@ search_package_json_in_repo_tree() {
         rm -rf -- "$staging"
         return 1
     fi
+    # Something may have been added there during the download.
+    if { [ -e "$repo_dir" ] || [ -L "$repo_dir" ]; } && ! github_copy_is_ours "$repo_dir"; then
+        echo -e "   ${RED}❌ $repo_dir holds files that were not fetched by package-checker: it is left as it is.${NC}"
+        rm -rf -- "$staging"
+        return 1
+    fi
     if [ -e "$repo_dir" ] && ! mv -- "$repo_dir" "$staging/previous"; then
         rm -rf -- "$staging"
         return 1
