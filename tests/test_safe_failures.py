@@ -485,3 +485,12 @@ class PackageRangeTests(SafeCase):
             with self.subTest(version=version):
                 output = self.scan("--package-name", "lodash", "--package-version", version, "--source", self.feed(LODASH), code=2)
                 self.assertIn("is not a version range", output)
+
+    def test_version_without_a_number_is_refused(self):
+        for version in ("latest", "banana", "x", " ", "||"):
+            with self.subTest(version=version):
+                output = self.scan("--package-name", "lodash", "--package-version", version,
+                                   "--source", self.feed("pkg:npm/lodash@<4.17.21"), code=2)
+                self.assertIn("--package-version '" + version + "' is not a version", output)
+        # A source may name such a version: then it is found.
+        self.lookup("dev-master", "pkg:composer/vendor/demo@dev-master", name="vendor/demo", ecosystem="composer", code=1)

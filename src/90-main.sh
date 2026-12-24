@@ -1103,7 +1103,8 @@ main() {
         if [ -n "$package_version" ] && is_version_range "$package_version"; then
             package_range=true
             CHECK_ECO="$ecosystem"
-            if ! range_bounds "$package_version"; then
+            # " " and "||" name no version at all; "*" names them all.
+            if ! range_bounds "$package_version" || { [ ${#RANGE_BOUNDS[@]} -eq 0 ] && [[ "$package_version" != *"*"* ]]; }; then
                 echo -e "${RED}❌ Error: --package-version '$package_version' is not a version range this tool can read${NC}"
                 exit "$EXIT_ERROR"
             fi
@@ -1307,7 +1308,13 @@ main() {
     if [ -n "$name" ]; then
         if [ -n "$package_version" ]; then
             CHECK_AS_RANGE="$package_range"
-            check_vulnerability "$ecosystem" "$CANON_NAME" "$package_version" "--package-name" || true
+            # A word such as "latest" can only be equal to a version of a
+            # source: when it is not, it was not compared with anything.
+            if ! check_vulnerability "$ecosystem" "$CANON_NAME" "$package_version" "--package-name" &&
+                [ "$package_range" = false ] && [[ "$package_version" != *[0-9]* ]]; then
+                echo -e "${RED}❌ Error: --package-version '$package_version' is not a version this tool can compare${NC}"
+                exit "$EXIT_ERROR"
+            fi
             CHECK_AS_RANGE=false
         fi
         sources_loaded=true
