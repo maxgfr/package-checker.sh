@@ -855,6 +855,20 @@ class ReportRegressionTests(CheckerCase):
         self.assertNotIn("CREATE org/repo-a", result.stdout)
         self.assertIn("Already open on org/repo-a", result.stdout)
 
+    def test_no_pause_for_an_issue_that_is_already_open(self):
+        # A scheduled run finds the issues of the last one: it sends nothing.
+        self.project(name="packages/repo-a/package.json")
+        self.write("packages/repo-b/package.json", json.dumps({"dependencies": {"other": "2.0.0"}}))
+        feed = self.feed("pkg:npm/demo@1.5.0?severity=moderate", "pkg:npm/other@2.0.0?severity=low")
+        result = self.shell('''
+            fetch_github_packages() { GITHUB_FETCHED=([repo-a]=1 [repo-b]=1); }; sleep() { echo PAUSE; }
+            github_request() { case "$1" in *repo-a/issues*) printf '[{"title":"🟡 Security: 1 vulnerability in `demo` [MEDIUM]"}]';; *) printf '[]';; esac; }
+            create_github_issue() { printf 'CREATE %s\\n' "$1"; }
+            GITHUB_TOKEN=x main --github-org org --source ''' + str(feed) + ''' --create-multiple-issues --no-config''')
+        self.assertIn("Already open on org/repo-a", result.stdout, result.stderr)
+        self.assertEqual(result.stdout.count("CREATE org/repo-b"), 1)
+        self.assertEqual(result.stdout.count("PAUSE"), 1)
+
     def test_rate_limit_waits_for_reset_header(self):
         result = self.shell('''
             sleep() { printf '%s' "$1" > waited; }

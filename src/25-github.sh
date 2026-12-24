@@ -669,7 +669,8 @@ create_package_issues() {
             status=0
             create_issue_once "$repo" "$title" "$(package_issue_body "$repo" "$pkg" "$versions")" "$open_titles" || status=$?
             [ "$status" -ne 0 ] || created=$((created + 1))
-            sleep 1  # Rate limiting
+            # Rate limiting, for a request that was sent
+            [ "$status" -eq 2 ] || sleep 1
             echo ""
         done <<< "${ISSUE_REPO_PKGS[$repo]}"
     done
