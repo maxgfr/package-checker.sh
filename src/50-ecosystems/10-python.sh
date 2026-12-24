@@ -32,7 +32,7 @@ _pypi_normalize_name() {
 #     (--hash=..., --index-url, ...) are skipped (any line starting with '-'
 #     or containing a scheme://);
 #   * backslash continuations are joined before comments/options are stripped;
-#   * requirements using any operator other than '==' (>=, <=, ~=, !=, ===, >,
+#   * requirements without a '==' or '===' specifier (only >=, <=, ~=, !=, >,
 #     <) are skipped — a range is not an installed version — and so are
 #     wildcard pins such as ==1.0.*.
 # Extracted names are PEP 503-normalized.
@@ -64,7 +64,7 @@ analyze_requirements_txt() {
     }
     # A continuation on the last line still ends that requirement.
     END { if (pending != "") requirement(pending) }
-    function requirement(line,   eq, name, ver, br) {
+    function requirement(line,   name, spec, n, i) {
         sub(/[[:space:]]*#.*$/, "", line)          # strip inline/full comment
         sub(/;.*$/, "", line)                       # strip PEP 508 env marker
         gsub(/^[[:space:]]+/, "", line)             # trim
@@ -72,21 +72,20 @@ analyze_requirements_txt() {
         if (line == "") return
         if (line ~ /^-/) return                       # -r/-c/-e/--hash/--index-url
         if (line ~ /:\/\//) return                    # scheme:// (URL/VCS install)
-        gsub(/[[:space:]]*==[[:space:]]*/, "==", line)  # tolerate spaced pins
-
-        # Exact pin only: name[extras]==version, no other operator. The name
-        # char class excludes < > ! ~ =, so >=, <=, ~=, != cannot precede the
-        # ==; the [^=...] after == rejects === and operator-led versions.
-        if (line !~ /^[A-Za-z0-9._-]+(\[[^]]*\])?==[^=<>!~ ]/) return
-
-        eq = index(line, "==")
-        name = substr(line, 1, eq - 1)
-        ver  = substr(line, eq + 2)
-        br = index(name, "[")                       # strip extras
-        if (br > 0) name = substr(name, 1, br - 1)
-        sub(/[[:space:]].*$/, "", ver)              # drop any trailing tokens
-        if (ver ~ /\*/) return                        # ==1.0.* is a range, not a pin
-        if (name != "" && ver != "") print name "|" ver
+        if (!match(line, /^[A-Za-z0-9._-]+/)) return
+        name = substr(line, 1, RLENGTH)
+        line = substr(line, RLENGTH + 1)
+        sub(/^[[:space:]]*\[[^]]*\]/, "", line)      # strip extras
+        # Of the specifiers (>=3.1,==3.2), the exact pin names the version.
+        n = split(line, spec, ",")
+        for (i = 1; i <= n; i++) {
+            if (spec[i] !~ /^[[:space:]]*===?[[:space:]]*[^=<>!~[:space:]]/) continue
+            sub(/^[[:space:]]*===?[[:space:]]*/, "", spec[i])
+            sub(/[[:space:]].*$/, "", spec[i])      # drop any trailing tokens
+            if (spec[i] ~ /\*/) continue             # ==1.0.* is a range, not a pin
+            print name "|" spec[i]
+            return
+        }
     }
     ' "$lockfile" 2>/dev/null | sort -u) || { report_parser_failure "$lockfile"; return 0; }
 

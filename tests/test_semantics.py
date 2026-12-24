@@ -36,10 +36,16 @@ class SemanticsTests(CheckerCase):
             "Django==3.2 \\\n    --hash=sha256:abc \\\n    --hash=sha256:def\n",
             "Django[extra] == 3.\\\n2 --hash=sha256:abc # pinned\n",
             "Django==3.2 \\\r\n    --hash=sha256:abc\r\n",
+            "Django===3.2\n", "Django==3.2, <4\n", "Django==3.2,<4\n", "Django>=3.1, ==3.2 # pinned\n",
+            "Django [extra] >=3.1,==3.2,!=3.3.* ; python_version > '3'\n",
         ]:
             with self.subTest(requirement=requirement):
                 self.write("requirements.txt", requirement)
-                self.assertIn("django@3.2", self.scan("--source", feed))
+                self.assertIn("django@3.2 (vulnerable)", self.scan("--source", feed))
+        for requirement in ["Django>=3.2,<4\n", "Django==3.2.*\n", "Django!=3.2\n", "Django~=3.2,!=3.2.1\n"]:
+            with self.subTest(requirement=requirement):
+                self.write("requirements.txt", requirement)
+                self.scan("--source", feed, code=0)
 
     def test_go_prerelease_boundaries(self):
         self.write("go.mod", "module example.com/app\n\nrequire example.com/demo v1.0.0-rc.1\n")
