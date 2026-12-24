@@ -53,6 +53,11 @@ record_matching_advisories() {
                 *", $source, "*) source="$src0" ;;
                 *) source="${src0:+$src0${source:+, }}$source" ;;
             esac
+            # Both ranges hold the version: only the higher bound leaves both.
+            if [ -n "$f0" ] && [ -n "$fix" ]; then
+                compare_versions_eco "$CHECK_ECO" "$fix" "$f0"
+                [ "$COMPARE_RESULT" != 1 ] || f0="$fix"
+            fi
             adv_list[$idx]="$severity;${g0:-$ghsa};${c0:-$cve};$source;${f0:-$fix};${i0:-$id}"
             IFS=';' read -r severity ghsa cve source fix id <<< "${adv_list[$idx]}"
         fi

@@ -77,6 +77,17 @@ class CheckerTests(CheckerCase):
         output = self.scan("--source", feed, "--source", feed)
         self.assertEqual(output.count("GHSA: GHSA-first"), 1)
 
+    def test_fix_of_a_merged_advisory_is_the_highest_one(self):
+        self.project()
+        ranges = [">=1.0.0 <2.0.0", ">=1.1.0 <10.0.0"]
+        for order in (ranges, ranges[::-1]):
+            with self.subTest(order=order):
+                feed = self.feed(*(f"pkg:npm/demo@{versions}?ghsa=GHSA-a" for versions in order))
+                self.scan("--source", feed, "--export-json", "out.json")
+                row = json.loads((self.root / "out.json").read_text())["vulnerabilities"][0]
+                self.assertEqual(row["fixed_in"], "10.0.0")
+                self.assertEqual([advisory["fix"] for advisory in row["advisories"]], ["10.0.0"])
+
     def test_cve_only_advisories_are_preserved(self):
         self.project()
         feed = self.feed(
