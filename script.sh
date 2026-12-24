@@ -4305,7 +4305,11 @@ note_unmatched_range() {
 # package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
 # version is a range (--package-version '^4.17.0'): an advisory matches when it
 # affects some version of that range.
+# CHECKED_VERSIONS keeps the message of each eco:name@version already compared,
+# empty when no advisory affects it: the lockfiles of a repository name the same
+# packages. The sources are all loaded before the first check.
 CHECK_AS_RANGE=false
+declare -A CHECKED_VERSIONS=()
 check_vulnerability() {
     local eco="$1" name="$2" version="$3" source="$4"
     CHECKED_PACKAGE_COUNT=$(( ${CHECKED_PACKAGE_COUNT:-0} + 1 ))
@@ -4350,7 +4354,13 @@ check_vulnerability() {
     for pk in "${go_paths[@]}"; do
         [ "$pk" = "$name" ] || probe_keys+=("golang:$pk")
     done
-    local candidate lookup_key message="" found=false
+    local candidate lookup_key message="" found=false known=false
+    if [ "$CHECK_AS_RANGE" = false ] && [ -n "${CHECKED_VERSIONS[$result_key]+x}" ]; then
+        known=true
+        message="${CHECKED_VERSIONS[$result_key]}"
+        [ -z "$message" ] || found=true
+        probe_keys=()
+    fi
     local -a candidates
     local -A seen_candidates=() adv_ids=()
     local -a adv_list=()
@@ -4409,6 +4419,7 @@ check_vulnerability() {
         done <<< "${VULN_RANGE_LOOKUP[$pk]:-}"
     done
 
+    [ "$known" = true ] || [ "$CHECK_AS_RANGE" = true ] || CHECKED_VERSIONS["$result_key"]="$message"
     if [ "$found" = true ]; then
         [ "$collect" = false ] || finalize_advisories "$result_key"
         echo -e "${RED}⚠️  [$source] $name@$version $message${NC}"
