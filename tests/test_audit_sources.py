@@ -108,6 +108,15 @@ class ComparatorTests(AuditCase):
         ("composer", "1.0.0-beta.1.2", "1.0.0-beta.1.10", "-1"), ("composer", "1.0.0-p1", "1.0.0", "1"),
     ]
 
+    def test_composer_branches_come_after_the_releases_of_their_line(self):
+        cases = [("1.x-dev", ">=1.2.3 <2.0", True), ("1.x-dev", "<1.5.0", False), ("1.x-dev", ">=2.0", False),
+                 ("1.2.x-dev", "<1.2.3", False), ("1.2.x-dev", ">=1.2.3 <1.3", True), ("1.2.x-dev", "<1.2.0", False),
+                 ("1.2.x-dev", "1.2.x-dev", True), ("2.0-dev", "<2.0.0", True)]
+        for version, constraint, affected in cases:
+            with self.subTest(version=version, constraint=constraint):
+                self.write("composer.lock", json.dumps({"packages": [{"name": "a/b", "version": version}]}))
+                self.scan("--source", self.feed("pkg:composer/a/b@" + constraint), code=1 if affected else 0)
+
     def test_numeric_parts_of_any_length_and_stability_suffixes(self):
         body = "".join('compare_versions_eco %s "%s" "%s"; echo "$COMPARE_RESULT"\n' % case[:3] for case in self.CASES)
         results = self.shell(body).split()

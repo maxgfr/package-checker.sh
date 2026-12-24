@@ -31,6 +31,13 @@ _composer_parse() {
     fi
     IFS='.' read -ra _CV_NUMS <<< "$nums"
     _CV_RANK=4 _CV_NUM=0 _CV_TAIL=""
+    # A branch (1.x-dev, 1.2.x-dev) comes after every release of its line:
+    # Composer reads 1.x-dev as 1.9999999.9999999.9999999-dev.
+    if [[ "$rest" =~ ^(\.x)+-dev$ ]]; then
+        while [ "${#_CV_NUMS[@]}" -lt 4 ]; do _CV_NUMS+=(9999999); done
+        _CV_RANK=0
+        return
+    fi
     rest="${rest#[-._]}"
     [ -z "$rest" ] && return
     # The stability word must end the suffix or be followed by a separator:
