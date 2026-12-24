@@ -50,7 +50,7 @@ runtime_file_kind() {
         composer.lock) RUNTIME_KIND=composer_lock ;;
         Dockerfile*|*.Dockerfile|*.dockerfile) RUNTIME_KIND=dockerfile ;;
         *.yml|*.yaml)
-            [[ "$file" == */.github/workflows/* ]] || return 1
+            [[ "$file" == */.github/workflows/* || "$file" == .github/workflows/* ]] || return 1
             RUNTIME_KIND=workflow ;;
         *) return 1 ;;
     esac

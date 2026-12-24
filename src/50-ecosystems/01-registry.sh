@@ -101,7 +101,8 @@ path_ecosystem_match() {
         # pattern (e.g. */.github/workflows/*), not a literal string.
         # shellcheck disable=SC2254
         case "$file" in
-            $path_glob) ;;
+            # The scanned directory may be the first component of the path.
+            $path_glob|${path_glob#\*/}) ;;
             *) continue ;;
         esac
         IFS=',' read -ra globs <<< "$name_globs"

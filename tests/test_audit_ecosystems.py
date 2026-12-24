@@ -57,6 +57,22 @@ class DiscoveryTests(AuditCase):
                                  "org.example:plugin@1.5.0"})
 
 
+    def test_a_relative_directory_is_scanned_like_its_dotted_form(self):
+        self.write("requirements/dev.txt", "demo==1.2.3\n")
+        self.write(".github/workflows/ci.yml", "steps:\n  - uses: acme/action@v1.2.3\n"
+                   "  - uses: actions/setup-node@v4\n    with:\n      node-version: 18.0.0\n")
+        self.write("packages/old/requirements.txt", "demo==1.2.3\n")
+        self.write("config.json", json.dumps({"options": {"ignore_paths": ["packages/old"]}}))
+        feed = self.feed("pkg:pypi/demo@1.2.3", "pkg:githubactions/acme/action@1.2.3", "pkg:runtime/node@18.0.0")
+        for directory, findings in (("requirements", 1), (".github", 2), ("packages", 0)):
+            for path in (directory, "./" + directory):
+                with self.subTest(path=path):
+                    self.scan(path, "--source", feed, "--config", "config.json", "--export-json", "out.json",
+                              code=1 if findings else 0)
+                    rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
+                    self.assertEqual(len(rows), findings, rows)
+
+
 class RemediationTests(AuditCase):
     def test_swift_update_uses_the_package_identity(self):
         output = self.shell('fix_commands_for_eco swift github.com/apple/swift-nio ""')

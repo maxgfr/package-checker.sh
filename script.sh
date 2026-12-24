@@ -5006,7 +5006,8 @@ path_ecosystem_match() {
         # pattern (e.g. */.github/workflows/*), not a literal string.
         # shellcheck disable=SC2254
         case "$file" in
-            $path_glob) ;;
+            # The scanned directory may be the first component of the path.
+            $path_glob|${path_glob#\*/}) ;;
             *) continue ;;
         esac
         IFS=',' read -ra globs <<< "$name_globs"
@@ -6947,7 +6948,7 @@ runtime_file_kind() {
         composer.lock) RUNTIME_KIND=composer_lock ;;
         Dockerfile*|*.Dockerfile|*.dockerfile) RUNTIME_KIND=dockerfile ;;
         *.yml|*.yaml)
-            [[ "$file" == */.github/workflows/* ]] || return 1
+            [[ "$file" == */.github/workflows/* || "$file" == .github/workflows/* ]] || return 1
             RUNTIME_KIND=workflow ;;
         *) return 1 ;;
     esac
@@ -9028,7 +9029,9 @@ discover_project_files() {
             # eco/parser/alias are unused here (dispatch happens later).
             IFS='|' read -r pglob nglobs _ <<< "$pentry"
             [ ${#match_args[@]} -gt 0 ] && match_args+=( -o )
-            match_args+=( '(' -path "$pglob" '(' )
+            # Scanning "requirements" itself, find prints "requirements/x"
+            # where "./requirements" gives "./requirements/x".
+            match_args+=( '(' '(' -path "$pglob" -o -path "${pglob#\*/}" ')' '(' )
             IFS=',' read -ra nglob_arr <<< "$nglobs"
             gi=0
             for ng in "${nglob_arr[@]}"; do
@@ -9052,7 +9055,7 @@ discover_project_files() {
         for rname in "${RUNTIME_FILE_NAMES[@]}"; do
             match_args+=( -o -name "$rname" )
         done
-        match_args+=( -o '(' -path '*/.github/workflows/*' '(' -name '*.yml' -o -name '*.yaml' ')' ')' )
+        match_args+=( -o '(' '(' -path '*/.github/workflows/*' -o -path '.github/workflows/*' ')' '(' -name '*.yml' -o -name '*.yaml' ')' ')' )
     fi
 
     local found=""
@@ -9070,14 +9073,14 @@ discover_project_files() {
             ignore_path="${ignore_path%/}"
             [ -n "$ignore_path" ] || continue
             [ ${#prune_args[@]} -eq 0 ] || prune_args+=( -o )
-            prune_args+=( -path "*/$ignore_path" )
+            prune_args+=( -path "*/$ignore_path" -o -path "$ignore_path" )
         done
         # The default prune list is printed (-print) so the skipped trees can
         # be counted and listed; ignore_paths are pruned silently.
         if [ "$DEFAULT_PRUNE" = true ]; then
             for ignore_path in "${DEFAULT_PRUNE_PATHS[@]}"; do
                 [ ${#default_prune_args[@]} -eq 0 ] || default_prune_args+=( -o )
-                default_prune_args+=( -path "*/$ignore_path" )
+                default_prune_args+=( -path "*/$ignore_path" -o -path "$ignore_path" )
             done
             # ~/Library: its children, except iCloud Drive (Mobile Documents)
             # and CloudStorage (Dropbox, Google Drive, OneDrive...), which
@@ -9212,7 +9215,7 @@ discover_project_files() {
             for pentry in "${selected_path_entries[@]}"; do
                 IFS='|' read -r pglob nglobs _ _ _ <<< "$pentry"
                 # shellcheck disable=SC2053 # glob patterns from the registry
-                [[ "$file" == $pglob ]] || continue
+                [[ "$file" == $pglob || "$file" == ${pglob#\*/} ]] || continue
                 IFS=',' read -ra nglob_arr <<< "$nglobs"
                 for ng in "${nglob_arr[@]}"; do
                     # shellcheck disable=SC2053
