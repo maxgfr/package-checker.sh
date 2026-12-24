@@ -201,7 +201,9 @@ parse_purl_to_lookup_eval() {
             sub(/^.*[\/:]/, "", segment)
             segment = tolower(segment)
             gsub(/[-_.]+/, "-", segment)
-            if (!(segment in wanted)) next
+            # The project tokens are made of plain characters: a name with any
+            # other one (look-alike letters of malware) is never filtered out.
+            if (segment !~ /[^a-z0-9-]/ && !(segment in wanted)) next
         }
         if (!purl_split(line)) next
         canon_key = PURL_TYPE ":" canon_purl_name(PURL_TYPE, PURL_NAME)

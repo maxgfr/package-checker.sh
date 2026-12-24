@@ -918,6 +918,15 @@ class PrefilterRegressionTests(CheckerCase):
         self.assertIn("1 relevant to this project (of 3 entries loaded)", output)
         self.assertEqual(len(rows), 1)
 
+    def test_names_with_other_letters_are_not_filtered_out(self):
+        # "anotar.serilog.fody" with Cyrillic letters, as published by malware.
+        name = "anotar.s\u0435ril\u043eg.fody"
+        self.write("packages.lock.json", json.dumps({"version": 1, "dependencies": {"net8.0": {
+            name: {"type": "Direct", "resolved": "6.0.0"}}}}, ensure_ascii=False))
+        output = self.scan("--source", self.feed("pkg:nuget/%s@6.0.0?id=MAL-1" % name))
+        self.assertIn(name + "@6.0.0", output)
+
+
 class AuditRegressionTests(CheckerCase):
     def shell(self, body):
         return subprocess.run([BASH, "-c", 'source "$1"; ' + body, "test", str(SCRIPT)],
