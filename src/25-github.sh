@@ -186,17 +186,20 @@ search_package_json_in_repo_tree() {
     # moves while files are downloaded.
     local repo_info
     repo_info=$(github_request "https://api.github.com/repos/${repo_full_name}") || return 1
-    local default_branch ref branch_info
+    local default_branch ref branch_info branch_error
     default_branch=$(json_get_value "$repo_info" "default_branch")
     ref="$default_branch"
-    if branch_info=$(github_request "https://api.github.com/repos/${repo_full_name}/branches/${default_branch}" 2>/dev/null); then
+    branch_error=$(mktemp) || return 1
+    register_temp_file "$branch_error"
+    if branch_info=$(github_request "https://api.github.com/repos/${repo_full_name}/branches/${default_branch}" 2>"$branch_error"); then
         local commit_sha
         commit_sha=$(json_get_value "$(json_get_object "$branch_info" "commit")" "sha")
         [[ "$commit_sha" =~ ^[0-9a-f]{40}$ ]] && ref="$commit_sha"
-    elif [ "$(json_get_value "$repo_info" "size")" = 0 ]; then
+    elif [ "$(json_get_value "$repo_info" "size")" = 0 ] && grep -qF 'GitHub API error (404)' "$branch_error"; then
         # No default branch and no content: a repository without any commit
         # (GitHub answers 409 for its tree). "size" alone is not enough: it
-        # is computed asynchronously and reads 0 on fresh repositories.
+        # is computed asynchronously and reads 0 on fresh repositories. Nor is
+        # a branch request that failed otherwise (network, rate limit).
         echo "   ✗ Empty repository: nothing to scan"
         github_drop_stale_copy "$repo_dir"
         return 0

@@ -178,10 +178,28 @@ class GithubTests(AuditCase):
     def test_empty_repository_is_skipped_without_error(self):
         output = self.shell('''
             github_request() {
-                case "$1" in */branches/*) return 1 ;; *) echo '{"default_branch":"main","size":0}' ;; esac
+                case "$1" in
+                    */branches/*) echo 'GitHub API error (404): {"message":"Branch not found"}' >&2; return 1 ;;
+                    *) echo '{"default_branch":"main","size":0}' ;;
+                esac
             }
             search_package_json_in_repo_tree org/empty empty''')
         self.assertIn("Empty repository", output)
+
+    def test_failed_branch_request_does_not_make_a_repository_empty(self):
+        output = self.shell('''
+            curl_private() { # <header> <url> ...
+                case "${!#}" in
+                    */branches/*) printf '{"message":"Unavailable"}\n503' ;;
+                    */git/trees/*) printf '{"tree":[{"path":"package.json","type":"blob"}],"truncated":false}\n200' ;;
+                    https://api.github.com/*) printf '{"default_branch":"main","size":0}\n200' ;;
+                    *) printf '{"dependencies":{"demo":"1.5.0"}}' ;;
+                esac
+            }
+            GITHUB_OUTPUT_DIR="$PWD/packages"
+            search_package_json_in_repo_tree org/fresh fresh''')
+        self.assertNotIn("Empty repository", output)
+        self.assertTrue((self.root / "packages/fresh/package.json").exists())
 
     def test_zero_size_repository_with_a_branch_is_still_scanned(self):
         # GitHub computes "size" asynchronously: a fresh repository reads 0.
