@@ -484,7 +484,7 @@ range_bounds() {
 
 # True when a version can satisfy both ranges. Two ranges overlap when the
 # lowest version of one of them is in the other: it is one of the bounds
-# they name, the version right after it (">1.2.3"), or 0.
+# they name, the version right after it (">1.2.3", ">1.2.3-rc.1"), or 0.
 ranges_overlap() {
     local -a candidates=(0)
     local range bound base base_re='^[vV]?([0-9]+(\.[0-9]+)*)'
@@ -492,6 +492,7 @@ ranges_overlap() {
         range_bounds "$range" || continue
         for bound in "${RANGE_BOUNDS[@]}"; do
             candidates+=("$bound")
+            [[ "$bound" != *-* ]] || candidates+=("$bound.0")
             [[ "$bound" =~ $base_re ]] || continue
             base="${BASH_REMATCH[1]}"
             while [[ "$base" != *.*.* ]]; do base+=".0"; done

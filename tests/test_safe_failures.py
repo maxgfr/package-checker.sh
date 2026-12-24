@@ -410,6 +410,12 @@ class PackageRangeTests(SafeCase):
                 self.assertEqual([row["package"] for row in report["vulnerabilities"]], ["lodash@" + version] * code)
         self.assertEqual(self.lookup("^4.17.0", exact, ranged, code=1)[1]["vulnerabilities"][0]["advisories"][1]["ghsa"], "GHSA-range")
 
+    def test_range_above_a_prerelease_reaches_the_next_one(self):
+        purl = "pkg:npm/lodash@>=1.0.0-beta.1 <1.0.0-rc.5"
+        self.lookup(">1.0.0-rc.1", purl, code=1)
+        self.lookup(">1.0.0-rc.1 <1.0.0", purl, code=1)
+        self.lookup(">1.0.0-rc.5", purl, code=0)
+
     def test_other_ecosystems_use_their_own_ranges(self):
         self.lookup("[1.0,2.0)", "pkg:maven/org/demo@>=1.5 <1.6", name="org:demo", ecosystem="maven", code=1)
         self.lookup("[1.0,1.5)", "pkg:maven/org/demo@>=1.5 <1.6", name="org:demo", ecosystem="maven", code=0)
