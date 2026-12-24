@@ -185,6 +185,15 @@ jobs:
                     (self.root / name).unlink()
 
 
+    def test_pnpm_tarball_urls_ending_with_a_version(self):
+        for key in ("demo@https://example.org/downloads/1.2.3.tgz", "demo@https://codeload.github.com/o/demo/tar.gz/1.2.3",
+                    "'@example.org/downloads/1.2.3.tgz'"):
+            with self.subTest(key=key):
+                name = "    name: demo\n" if key[0] == "'" else ""
+                text = f"lockfileVersion: '9.0'\n\npackages:\n\n  {key}:\n    resolution: {{tarball: x}}\n{name}    version: 1.2.3\n"
+                self.assertEqual(self.findings("pnpm-lock.yaml", text, "pkg:npm/demo@1.2.3"), {"demo@1.2.3"})
+
+
 class JsonAccessorTests(AuditCase):
     def accessor(self, function, document, *args):
         self.write("doc.json", document)

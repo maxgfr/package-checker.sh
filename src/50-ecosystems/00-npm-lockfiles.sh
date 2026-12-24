@@ -320,7 +320,8 @@ pnpm_lock_packages() {
         # modern format with a name that merely starts with a digit.
         if (match(line, /\/[0-9][^\/]*$/)) {
             seg = substr(line, RSTART + 1)
-            if (seg ~ /^[0-9]+\.[0-9]+[^@]*(_|$)/) {
+            # "demo@https://host/1.2.3.tgz" ends with a file name.
+            if (seg ~ /^[0-9]+\.[0-9]+[^@]*(_|$)/ && seg !~ /\.(tgz|tar\.gz)$/ && line !~ /@[a-z+]+:/) {
                 pkg_name = substr(line, 1, RSTART - 1)
                 version = seg
                 sub(/_.*/, "", version)
