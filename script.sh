@@ -8792,6 +8792,94 @@ is_workspace_root() {
     return 1
 }
 
+# Member patterns of a workspace root, one regular expression per line ("!"
+# first when it excludes), by directory. "" when DIR is no workspace root;
+# "any" when it is one whose members cannot be told (no pattern, as pnpm
+# allows, or a glob this does not read).
+declare -A WORKSPACE_MEMBERS=()
+read_workspace_members() {
+    local dir="$1" glob patterns="" regex mark rest c
+    [ -z "${WORKSPACE_MEMBERS[$dir]+x}" ] || return 0
+    WORKSPACE_MEMBERS["$dir"]=""
+    is_workspace_root "$dir" || return 0
+    while IFS= read -r glob; do
+        mark="" regex=""
+        [[ "$glob" != "!"* ]] || { mark="!"; glob="${glob#!}"; }
+        glob="${glob#./}"
+        glob="${glob%/}"
+        [ -n "$glob" ] || continue
+        case "$glob" in *[][\(\)\\]*) patterns=""; break ;; esac
+        rest="$glob"
+        while [ -n "$rest" ]; do
+            case "$rest" in
+                "**/"*) regex+="(.*/)?"; rest="${rest:3}"; continue ;;
+                "**"*) regex+=".*"; rest="${rest:2}"; continue ;;
+            esac
+            c="${rest:0:1}" rest="${rest:1}"
+            case "$c" in
+                "*") regex+="[^/]*" ;;
+                "?") regex+="[^/]" ;;
+                "{") regex+="(" ;;
+                "}") regex+=")" ;;
+                ",") regex+="|" ;;
+                [.+^$\|]) regex+="\\$c" ;;
+                *) regex+="$c" ;;
+            esac
+        done
+        patterns+="$mark^$regex\$"$'\n'
+    done < <(workspace_globs "$dir")
+    WORKSPACE_MEMBERS["$dir"]="${patterns:-any}"
+}
+
+# The member globs a workspace root declares, one per line.
+workspace_globs() {
+    local dir="$1" file
+    if [ -f "$dir/pnpm-workspace.yaml" ]; then
+        awk '
+        function item(v) {
+            sub(/[[:space:]]+#.*$/, "", v)
+            gsub(/^[[:space:]"\047]+|[[:space:]"\047]+$/, "", v)
+            if (v != "") print v
+        }
+        { sub(/\r$/, "") }
+        /^packages:/ {
+            line = $0
+            sub(/^packages:/, "", line)
+            if (gsub(/[][]/, "", line)) { n = split(line, v, ","); for (i = 1; i <= n; i++) item(v[i]) }
+            inside = 1
+            next
+        }
+        inside && /^[[:space:]]*-[[:space:]]/ { sub(/^[[:space:]]*-/, ""); item($0); next }
+        /^[^[:space:]#]/ { inside = 0 }
+        ' "$dir/pnpm-workspace.yaml"
+        return 0
+    fi
+    for file in "$dir/package.json" "$dir/deno.json" "$dir/deno.jsonc"; do
+        [ -f "$file" ] || continue
+        # deno.jsonc may hold comment lines.
+        sed 's,^[[:space:]]*//.*,,' "$file" | json_structural_lines - | awk "$AWK_FEED_LIB$AWK_JSON_PATH"'
+        { jp_step($0) }
+        JP_EVENT == "scalar" && JP_KEY == "#" && JP_PATH ~ /^\/#\/(workspaces(\/packages)?|workspace(\/members)?)$/ { print JP_VAL }
+        '
+    done
+}
+
+# True when the workspace root DIR has the package directory MEMBER, below it.
+workspace_has_member() {
+    local dir="$1" member="${2#"$1"/}" regex found=1
+    read_workspace_members "$dir"
+    [ "${WORKSPACE_MEMBERS[$dir]}" != any ] || return 0
+    while IFS= read -r regex; do
+        [ -n "$regex" ] || continue
+        if [[ "$regex" == "!"* ]]; then
+            [[ ! "$member" =~ ${regex#!} ]] || return 1
+        elif [[ "$member" =~ $regex ]]; then
+            found=0
+        fi
+    done <<< "${WORKSPACE_MEMBERS[$dir]}"
+    return "$found"
+}
+
 # Print the path, as find reports it under DIR, of the macOS ~/Library when
 # the home directory is DIR or below it; non-zero otherwise.
 home_library_path() {
@@ -9107,8 +9195,9 @@ discover_project_files() {
     # ---- package.json files already covered by a lockfile ----
     # A lockfile pins what is installed; the manifest only declares ranges
     # (lodash ^4.17.0 would be checked as 4.17.0 while the lock has 4.18.1).
-    # Skip a package.json whose directory holds an npm-family lockfile, or
-    # whose ancestor (up to the scan root) is a workspace root with one. A
+    # Skip a package.json whose directory holds an npm-family lockfile, or that
+    # is a member of a workspace root above it (up to the scan root) with one:
+    # an example or a template outside of the workspaces is in no lockfile. A
     # lockfile that cannot be read (unreadable, not a lockfile, entries without
     # their version, or a bun.lockb bun could not print) covers nothing: the
     # manifest is scanned instead, and the lockfile is still reported as not
@@ -9125,7 +9214,7 @@ discover_project_files() {
             esac
         done <<< "$LOCKFILES"
         if [ ${#npm_lock_dirs[@]} -gt 0 ]; then
-            local kept="" pj dir covered
+            local kept="" pj dir covered member
             while IFS= read -r pj; do
                 [ -n "$pj" ] || continue
                 dir="${pj%/*}"
@@ -9133,12 +9222,16 @@ discover_project_files() {
                 if [ -n "${npm_lock_dirs[$dir]+x}" ]; then
                     covered=true
                 else
+                    member="$dir"
                     while [ "$dir" != "$SEARCH_DIR" ] && [[ "$dir" == */* ]]; do
                         dir="${dir%/*}"
-                        if [ -n "${npm_lock_dirs[$dir]+x}" ] && is_workspace_root "$dir"; then
+                        workspace_has_member "$dir" "$member" || continue
+                        if [ -n "${npm_lock_dirs[$dir]+x}" ]; then
                             covered=true
                             break
                         fi
+                        # A member with workspaces of its own (Yarn).
+                        member="$dir"
                     done
                 fi
                 if [ "$covered" = true ]; then

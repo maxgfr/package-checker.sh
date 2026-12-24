@@ -452,6 +452,46 @@ class ScanRegressionTests(CheckerCase):
         self.assertEqual(row["fixed_in"], "2.0.0")
         self.assertIn("u0041", row["source"])
 
+    def test_manifest_outside_of_the_workspaces_is_scanned(self):
+        # The lockfile of a workspace root says nothing of an example or a
+        # template that is not one of its members.
+        dep = json.dumps({"dependencies": {"demo": "1.5.0"}})
+        npm = {"package-lock.json": json.dumps({"lockfileVersion": 3, "packages": {}})}
+        roots = {
+            "npm": {**npm, "package.json": json.dumps({"workspaces": ["packages/*", "./tools/cli/", "!packages/skipped"]})},
+            "yarn": {"yarn.lock": "# yarn lockfile v1\n\n\nx@1:\n  version \"1.0.0\"\n",
+                     "package.json": json.dumps({"workspaces": {"packages": ["{packages,libs}/*", "tools/**", "!**/skipped"]}})},
+            "pnpm": {"pnpm-lock.yaml": "lockfileVersion: '9.0'\n", "package.json": "{}",
+                     "pnpm-workspace.yaml": "packages:\n  # comment\n  - 'packages/*'\n  - tools/cli # why\n"
+                                            "  - '!packages/skipped'\nonlyBuiltDependencies:\n  - examples/*\n"},
+            "deno": {"deno.lock": '{"version": "5"}', "deno.jsonc": '{\n  // members\n  "workspace": ["./packages/a", "tools/cli"]\n}'},
+        }
+        feed = self.feed("pkg:npm/demo@1.5.0")
+        for name, files in roots.items():
+            for member, code in {"packages/a": 0, "tools/cli": 0, "packages/skipped": 1, "packages/a/deep": 1, "examples/app": 1}.items():
+                with self.subTest(root=name, member=member):
+                    top = f"{name}/{member}"
+                    for path, content in files.items():
+                        self.write(f"{top}/{path}", content)
+                    self.write(f"{top}/{member}/package.json", dep)
+                    self.scan(top, "--source", feed, code=code)
+
+    def test_workspace_whose_members_cannot_be_told_is_covered(self):
+        self.write("package.json", "{}")
+        self.write("pnpm-lock.yaml", "lockfileVersion: '9.0'\n")
+        self.write("packages/app/package.json", json.dumps({"dependencies": {"demo": "1.5.0"}}))
+        for workspace in ["", "packages:\n  - '@(packages|libs)/*'\n"]:
+            with self.subTest(workspace=workspace):
+                self.write("pnpm-workspace.yaml", workspace)
+                self.scan("--source", self.feed("pkg:npm/demo@1.5.0"), code=0)
+
+    def test_member_of_a_nested_workspace_is_covered(self):
+        self.write("package.json", json.dumps({"workspaces": ["packages/*"]}))
+        self.write("yarn.lock", "# yarn lockfile v1\n\n\nx@1:\n  version \"1.0.0\"\n")
+        self.write("packages/app/package.json", json.dumps({"workspaces": ["plugins/*"]}))
+        self.write("packages/app/plugins/one/package.json", json.dumps({"dependencies": {"demo": "1.5.0"}}))
+        self.scan("--source", self.feed("pkg:npm/demo@1.5.0"), code=0)
+
     def test_package_json_without_lockfile_uses_declared_versions(self):
         self.write("sub/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {}}))
