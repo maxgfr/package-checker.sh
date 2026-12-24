@@ -1,3 +1,10 @@
+## [1.18.35](https://github.com/maxgfr/package-checker.sh/compare/v1.18.34...v1.18.35) (2026-12-24)
+
+### Bug Fixes
+
+* **lookup:** refuse a --package-version that is not a version ([df6c502](https://github.com/maxgfr/package-checker.sh/commit/df6c5023d549b6a285cd97feea7fb68db81fae3d))
+* **ranges:** report a source range that cannot be read as an incomplete scan ([e7e2648](https://github.com/maxgfr/package-checker.sh/commit/e7e2648fab7062f56b1b1c90166c31c0996d69f6))
+
 ## [1.18.34](https://github.com/maxgfr/package-checker.sh/compare/v1.18.33...v1.18.34) (2026-12-24)
 
 ### Bug Fixes
