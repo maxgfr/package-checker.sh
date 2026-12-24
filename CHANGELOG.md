@@ -1,3 +1,9 @@
+## [1.18.34](https://github.com/maxgfr/package-checker.sh/compare/v1.18.33...v1.18.34) (2026-12-24)
+
+### Bug Fixes
+
+* **npm:** scan the manifest beside a lockfile that names no package ([209020d](https://github.com/maxgfr/package-checker.sh/commit/209020d742eb843ebbfd7c7bda119dafa3c9d508))
+
 ## [1.18.33](https://github.com/maxgfr/package-checker.sh/compare/v1.18.32...v1.18.33) (2026-12-24)
 
 ### Bug Fixes
