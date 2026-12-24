@@ -417,6 +417,36 @@ class DamagedLockfileTests(SafeCase):
         return str(folder)
 
 
+class SourceRangeTests(SafeCase):
+    def source(self, *ranges, name="lodash"):
+        return self.write("source.json", json.dumps({name: {"versions_range": list(ranges)}}))
+
+    def test_unreadable_source_range_makes_the_scan_incomplete(self):
+        self.write("package.json", VULNERABLE)
+        for text in ("banana", "<4.18.0 or >5", "4.0.0 to 5.0.0", ">=x.y", "[4.0.0,", "<4.0.0 || oops"):
+            with self.subTest(range=text):
+                output = self.scan("--source", self.source(text), "--export-json", "out.json", code=3)
+                self.assertNotIn("No vulnerable packages", output)
+                report = self.report()
+                self.assertTrue(report["incomplete"])
+                self.assertIn(text, " ".join(report["incomplete_reasons"]))
+                self.assertIn("lodash", " ".join(report["incomplete_reasons"]))
+
+    def test_unreadable_source_range_leaves_the_rest_alone(self):
+        self.write("package.json", VULNERABLE)
+        self.scan("--source", self.source("banana", "<4.18.0"), code=1)
+        self.scan("--source", self.source("banana", "<4.18.0"), "--strict", code=3)
+        # Not a package of this project: nothing was left unchecked.
+        self.scan("--source", self.source("banana", name="other"), code=0)
+        for text in ("<4.0.0", ">=5 <6 || ^3", "!=4.17.20", "[1.0,2.0)", "3.x"):
+            with self.subTest(range=text):
+                self.scan("--source", self.source(text), code=0)
+
+    def test_branch_name_among_the_versions_of_an_advisory(self):
+        self.write("requirements.txt", "radicale==3.1.0\n")
+        self.scan("--source", self.feed("pkg:pypi/radicale@archive/1.0.x"), code=0)
+
+
 class PackageRangeTests(SafeCase):
     def lookup(self, version, *purls, code, name="lodash", ecosystem="npm"):
         output = self.scan("--package-name", name, "--package-version", version, "--ecosystem", ecosystem,

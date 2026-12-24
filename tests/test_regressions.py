@@ -253,7 +253,7 @@ class VersionRegressionTests(CheckerCase):
         self.project()
         result = subprocess.run([BASH, str(SCRIPT), "--source", str(self.feed("pkg:npm/demo@>=1.0.0 <2.0.0 foo"))],
                                 cwd=self.root, text=True, capture_output=True, timeout=30)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 3)
         self.assertIn("unsupported version range", result.stderr)
 
     def test_floating_action_tags_are_not_compared(self):

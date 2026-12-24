@@ -305,7 +305,8 @@ EXIT CODES:
 3   Incomplete scan: a requested feed is missing or failed to load (all of them
     included), a project file could not be read or parsed, or is unsupported
     (bun.lockb without bun), a directory could not be read (other project files
-    were found), a lockfile lists packages without a readable version, or a
+    were found), a lockfile lists packages without a readable version, a
+    range of a source that concerns a package of the project cannot be read, or a
     GitHub repository could not be fetched (also with --github-only). The
     reasons are printed on stderr and in the JSON report
 ```
