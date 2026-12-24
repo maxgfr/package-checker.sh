@@ -442,6 +442,16 @@ class ScanRegressionTests(CheckerCase):
         self.write("go/go.sum", "github.com/!burnt!sushi/toml v1.0.0 h1:abc=\n")
         self.assertIn("BurntSushi/toml@1.0.0", self.scan("go", "--source", self.feed(purl)))
 
+    def test_json_source_reads_unicode_escapes(self):
+        # The JSON encoders of Go and Java write "<" and ">" as escapes.
+        self.project()
+        source = self.write("source.json", '{"d\\u0065mo": {"versions_range": ["\\u003e=1.0.0 \\u003C2.0.0"], '
+                            '"source": "a\\\\u0041 \\u0022b\\/c"}}')
+        self.assertIn("demo@1.5.0", self.scan("--source", source, "--export-json", "out.json"))
+        row = json.loads((self.root / "out.json").read_text())["vulnerabilities"][0]
+        self.assertEqual(row["fixed_in"], "2.0.0")
+        self.assertIn("u0041", row["source"])
+
     def test_package_json_without_lockfile_uses_declared_versions(self):
         self.write("sub/package.json", json.dumps({"dependencies": {"lodash": "^4.17.0"}}))
         self.write("package-lock.json", json.dumps({"lockfileVersion": 3, "packages": {}}))

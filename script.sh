@@ -2047,10 +2047,27 @@ parse_purl_to_lookup_eval() {
 # classifies the record (JP_EVENT = open | close | scalar), keeps a stack of
 # container names ("#" for an array element) and exposes JP_PATH, e.g.
 # "/#/runs/#/results/#" inside a SARIF result. For a scalar, JP_KEY/JP_VAL hold
-# the key and the unquoted value (escapes such as \n stay literal, except "\/"
-# which is read as "/"). On close, JP_PATH is the path of the container that
-# just closed and jp_depth + 1 its depth.
+# the key and the unquoted value (escapes such as \n stay literal, except "\/",
+# read as "/", and printable ASCII: see jp_text). On close, JP_PATH is the path
+# of the container that just closed and jp_depth + 1 its depth.
 AWK_JSON_PATH='
+# A JSON string without its optional escapes: "\/" is "/", and "\u003c" is "<",
+# as the encoders of Go and Java write ranges. An escaped quote or backslash,
+# and every other escape, is left as it is.
+function jp_text(s,   out, i, c, code) {
+    out = ""
+    while ((i = index(s, "\\")) > 0) {
+        out = out substr(s, 1, i - 1)
+        c = substr(s, i + 1, 1)
+        code = tolower(substr(s, i + 2, 4))
+        if (c == "/") { out = out "/"; s = substr(s, i + 2) }
+        else if (c == "u" && code ~ /^00[2-7][0-9a-f]$/ && code !~ /^00(22|5c|7f)$/) {
+            out = out pct_decode("%" substr(code, 3))
+            s = substr(s, i + 6)
+        } else { out = out "\\" c; s = substr(s, i + 2) }
+    }
+    return out s
+}
 function jp_step(line,   k, rest) {
     gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
     JP_KEY = JP_VAL = ""
@@ -2067,8 +2084,7 @@ function jp_step(line,   k, rest) {
         sub(/"[[:space:]]*:[[:space:]]*$/, "", k)
         k = substr(k, 2)
         rest = substr(line, RLENGTH + 1)
-        # "\/" is an optional JSON escape of "/" (purls, scoped names).
-        if (index(k, "\\/")) gsub(/\\\//, "/", k)
+        k = jp_text(k)
     }
     if (rest == "{" || rest == "[") {
         JP_EVENT = "open"
@@ -2080,8 +2096,7 @@ function jp_step(line,   k, rest) {
     JP_PATH = jp_path()
     JP_KEY = k
     if (rest ~ /^".*"$/) {
-        rest = substr(rest, 2, length(rest) - 2)
-        if (index(rest, "\\/")) gsub(/\\\//, "/", rest)
+        rest = jp_text(substr(rest, 2, length(rest) - 2))
     }
     JP_VAL = rest
 }
