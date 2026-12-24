@@ -10214,7 +10214,7 @@ main() {
             # Lowest version a range allows: its lower bound, or the lowest one
             # of its alternatives. "<2.0.0" names a version the range excludes:
             # alone, it allows 0.0.0.
-            function lowest_version(range,   alts, n, i, count, tokens, t, ver, low) {
+            function lowest_version(range,   alts, n, i, count, tokens, t, ver, low, above) {
                 n = split(range, alts, /[|][|]?/)
                 for (i = 1; i <= n; i++) {
                     gsub(/[<>=~^][[:space:]]+/, "&\001", alts[i])
@@ -10226,12 +10226,23 @@ main() {
                             if (ver == "") ver = tokens[t] ~ /^<=/ ? substr(tokens[t], 3) : "0.0.0"
                             continue
                         }
+                        above = tokens[t] ~ /^>[^=]/
                         gsub(/^[\\^~>=<v]+/, "", tokens[t])
-                        if (tokens[t] != "") { ver = tokens[t]; break }
+                        if (tokens[t] != "") { ver = above ? next_version(tokens[t]) : tokens[t]; break }
                     }
                     if (ver ~ /^[0-9]/ && (low == "" || lower(ver, low))) low = ver
                 }
                 return low
+            }
+            # Lowest version above V: ">1.2.3" allows 1.2.4, ">1.2" allows 1.3.0.
+            function next_version(v,   part, n) {
+                sub(/[+].*/, "", v)
+                if (v ~ /-/) return v ".0"
+                sub(/([.][xX*])+$/, "", v)
+                n = split(v, part, ".")
+                if (v !~ /^[0-9]+([.][0-9]+)*$/ || n > 3) return v
+                part[n]++
+                return part[1] "." (n > 1 ? part[2] : 0) "." (n > 2 ? part[3] : 0)
             }
             function lower(a, b,   x, y, i) {
                 split(a, x, /[.+-]/); split(b, y, /[.+-]/)
