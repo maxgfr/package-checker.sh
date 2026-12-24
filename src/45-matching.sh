@@ -200,6 +200,19 @@ index_go_advisory_paths() {
     done
 }
 
+# Note a range of a source that did not match a package found in the project.
+# When a part of it cannot be read, "no match" says nothing about the package:
+# the scan is incomplete. Read once per ecosystem and range. A value with a
+# slash is a branch name that OSV lists among versions ("archive/1.0.x").
+declare -A NOTED_RANGES=()
+note_unmatched_range() {
+    local name="$1" range="$2" key="${CHECK_ECO:-npm}|$2"
+    [ -z "${NOTED_RANGES[$key]+x}" ] || return 0
+    NOTED_RANGES["$key"]=1
+    [[ "$range" != */* ]] || return 0
+    range_bounds "$range" || INCOMPLETE_REASONS+=("the range '$range' of a source cannot be read: $name was not checked against it")
+}
+
 # Probe ecosystem-specific and wildcard feeds without cross-ecosystem leakage.
 # Args: ecosystem package version source-file. With --package-name, only that
 # package (PACKAGE_FILTER = "eco:name") is reported. With CHECK_AS_RANGE=true the
@@ -291,7 +304,7 @@ check_vulnerability() {
             [ -z "${seen_candidates[$lookup_key]+x}" ] || continue
             seen_candidates["$lookup_key"]=1
             if [ "$CHECK_AS_RANGE" = true ]; then
-                ranges_overlap "$version" "$candidate" || continue
+                ranges_overlap "$version" "$candidate" || { note_unmatched_range "$name" "$candidate"; continue; }
                 [ "$found" = true ] || message="(range with vulnerable versions: $candidate)"
                 found=true
                 [ "$collect" = false ] || record_matching_advisories "$lookup_key"
@@ -303,6 +316,8 @@ check_vulnerability() {
                 if [ "$collect" = true ]; then
                     record_matching_advisories "$lookup_key"
                 fi
+            else
+                note_unmatched_range "$name" "$candidate"
             fi
         done <<< "${VULN_RANGE_LOOKUP[$pk]:-}"
     done

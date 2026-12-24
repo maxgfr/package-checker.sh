@@ -168,7 +168,7 @@ A range is a list of comparators that must all hold (`>=1.0.0 <2.0.0`, also writ
 | `[1.0,2.0)`, `(,1.0]`, `[1.0]`, `[1.0,1.5),[2.0,2.5)` | Maven / NuGet intervals and interval lists |
 | `*` | every version |
 
-A range in any other dialect is reported as unsupported and never matches.
+A range in any other dialect is reported as unsupported and never matches. When the project holds the package it is about, the scan is incomplete (exit 3 when nothing else is found), never "not vulnerable".
 
 ### Ecosystem-less (wildcard) custom feeds
 
