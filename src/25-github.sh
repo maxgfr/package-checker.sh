@@ -271,6 +271,17 @@ search_package_json_in_repo_tree() {
     GITHUB_FETCHED["$repo_name"]=1
 }
 
+# The path of a file as written in a URL. Sets URL_PATH. Brackets and braces are
+# encoded for curl, which reads them as a list of URLs ("[id]/package.json").
+url_path() {
+    local char code
+    URL_PATH="${1//%/%25}"
+    for char in ' ' '#' '?' '[' ']' '{' '}'; do
+        printf -v code '%%%02X' "'$char"
+        URL_PATH="${URL_PATH//"$char"/"$code"}"
+    done
+}
+
 # Download the project files of a repository (their paths, one per line) into DIR.
 # Arguments: repository, commit or branch, name to show, DIR, paths.
 github_download_files() {
@@ -280,7 +291,8 @@ github_download_files() {
     while IFS= read -r file_path; do
         [ -z "$file_path" ] && continue
 
-        local raw_url="https://raw.githubusercontent.com/${repo_full_name}/${ref}/${file_path}"
+        url_path "$file_path"
+        local raw_url="https://raw.githubusercontent.com/${repo_full_name}/${ref}/${URL_PATH}"
         local file_content
         local full_path="${repo_dir}/${file_path}"
         local dir="${full_path%/*}"
@@ -290,12 +302,12 @@ github_download_files() {
             curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
                 -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
-                -o "$full_path" "${raw_url// /%20}" || return 1
+                -o "$full_path" "$raw_url" || return 1
         else
             file_content=$(curl_private "${GITHUB_TOKEN:+Authorization: Bearer $GITHUB_TOKEN}" "" \
                 -fsSL --connect-timeout 10 --max-time 60 \
                 -H "User-Agent: package-checker-script" \
-                "${raw_url// /%20}") || return 1
+                "$raw_url") || return 1
             printf '%s\n' "$file_content" > "$full_path" || return 1
         fi
         

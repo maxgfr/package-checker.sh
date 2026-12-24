@@ -210,6 +210,22 @@ class NetworkTests(CheckerCase):
         self.assertEqual(len(output.splitlines()), 101)
         self.assertIn("last|org/last", output)
 
+    def test_github_paths_are_encoded(self):
+        # curl reads brackets and braces as a list of URLs, and "#" ends one.
+        names = {"{{cookiecutter.slug}}/package.json": "%7B%7Bcookiecutter.slug%7D%7D/package.json",
+                 "app/[id]/package.json": "app/%5Bid%5D/package.json",
+                 "a#b c?/100%/package.json": "a%23b%20c%3F/100%25/package.json",
+                 "plain/package.json": "plain/package.json"}
+        self.write("names", "\n".join(names))
+        self.shell('''
+            curl() { printf '%s\\n' "${@: -1}" >> urls; echo '{}'; }
+            github_download_files org/repo main repo out "$(<names)"
+        ''')
+        base = "https://raw.githubusercontent.com/org/repo/main/"
+        self.assertEqual((self.root / "urls").read_text().splitlines(), [base + url for url in names.values()])
+        for name in names:
+            self.assertTrue((self.root / "out" / name).is_file(), name)
+
     def test_issue_payload_is_escaped_and_failure_is_visible(self):
         self.shell('''
             GITHUB_TOKEN=test-placeholder
