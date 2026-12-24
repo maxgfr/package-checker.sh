@@ -1472,6 +1472,33 @@ main() {
             # Use awk to extract all dependencies efficiently
             local deps
             deps=$(set -o pipefail; awk -v dep_pattern="$dep_types_pattern" '
+            # Lowest version a range allows: its lower bound, or the lowest one
+            # of its alternatives. "<2.0.0" names a version the range excludes:
+            # alone, it allows 0.0.0.
+            function lowest_version(range,   alts, n, i, count, tokens, t, ver, low) {
+                n = split(range, alts, /[|][|]?/)
+                for (i = 1; i <= n; i++) {
+                    gsub(/[<>=~^][[:space:]]+/, "&\001", alts[i])
+                    gsub(/[[:space:]]+\001/, "", alts[i])
+                    count = split(alts[i], tokens, /[[:space:]]+/)
+                    ver = ""
+                    for (t = 1; t <= count; t++) {
+                        if (tokens[t] ~ /^</) {
+                            if (ver == "") ver = tokens[t] ~ /^<=/ ? substr(tokens[t], 3) : "0.0.0"
+                            continue
+                        }
+                        gsub(/^[\\^~>=<v]+/, "", tokens[t])
+                        if (tokens[t] != "") { ver = tokens[t]; break }
+                    }
+                    if (ver ~ /^[0-9]/ && (low == "" || lower(ver, low))) low = ver
+                }
+                return low
+            }
+            function lower(a, b,   x, y, i) {
+                split(a, x, /[.+-]/); split(b, y, /[.+-]/)
+                for (i = 1; i <= 3; i++) if (x[i] + 0 != y[i] + 0) return x[i] + 0 < y[i] + 0
+                return a ~ /-/ && b !~ /-/
+            }
             BEGIN { depth=0; active=0; pending=0 }
             {
                 line = $0
@@ -1495,10 +1522,8 @@ main() {
                             # Only semver specs name a version: git+, github:,
                             # catalog:, patch:, file:, workspace:, npm: aliases,
                             # URLs and dist-tags (latest, next) do not.
-                            ver = token
-                            gsub(/^[\\^~>=<v[:space:]]+/, "", ver)
-                            gsub(/[[:space:]].*/, "", ver)
-                            if (ver ~ /^[0-9]/ && ver !~ /:/) print pkg "|" ver
+                            ver = token ~ /:/ ? "" : lowest_version(token)
+                            if (ver != "") print pkg "|" ver
                             pkg = ""
                         } else if (depth == 1) {
                             pending = 0

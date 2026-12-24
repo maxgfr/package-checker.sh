@@ -509,6 +509,22 @@ class ScanRegressionTests(CheckerCase):
         output = self.scan("--source", self.feed("pkg:npm/lodash@<4.17.21"))
         self.assertIn("declared versions", output)
 
+    def test_package_json_ranges_are_checked_at_their_lowest_version(self):
+        for spec, lowest in {
+            "<1.2.3": "0.0.0", "<=1.2.3": "1.2.3", "<2.0.0 >=1.2.3": "1.2.3", "<= 2.0.0 >= 1.2.3": "1.2.3",
+            "^10.1.0 || ^9.2.0": "9.2.0", "^2.0.0-rc.1||2.0.0": "2.0.0-rc.1", ">=1.2.3 <2": "1.2.3",
+            "1.2.3 - 2.0.0": "1.2.3", "^ 1.2": "1.2", "v1.2.3": "1.2.3", "~1.x || 3": "1.x", "*": None,
+            "latest": None, "npm:other@1.0.0": None, "workspace:^1.0.0": None, "git+https://x.invalid/a#1.0.0": None,
+        }.items():
+            with self.subTest(spec=spec):
+                self.write("package.json", json.dumps({"dependencies": {"demo": spec}}))
+                self.scan("--source", self.feed("pkg:npm/demo@*"), "--export-json", "out.json", code=int(lowest is not None))
+                rows = json.loads((self.root / "out.json").read_text())["vulnerabilities"]
+                self.assertEqual([row["version"] for row in rows], [lowest] if lowest else [])
+        # An excluded version is not a finding.
+        self.write("package.json", json.dumps({"dependencies": {"demo": "<1.2.3"}}))
+        self.scan("--source", self.feed("pkg:npm/demo@1.2.3"), code=0)
+
     def test_config_options_apply_with_command_line_sources(self):
         self.project(name="ignored/package.json")
         feed = self.feed("pkg:npm/demo@1.5.0")
