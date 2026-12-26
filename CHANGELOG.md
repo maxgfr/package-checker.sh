@@ -1,3 +1,9 @@
+## [1.18.41](https://github.com/maxgfr/package-checker.sh/compare/v1.18.40...v1.18.41) (2026-12-26)
+
+### Bug Fixes
+
+* update vulnerability feeds - 2026-12-26 17:18:11 UTC ([20c2e71](https://github.com/maxgfr/package-checker.sh/commit/20c2e71016acdb023b79940c7d08219c2ede2960))
+
 ## [1.18.40](https://github.com/maxgfr/package-checker.sh/compare/v1.18.39...v1.18.40) (2026-12-26)
 
 ### Bug Fixes
