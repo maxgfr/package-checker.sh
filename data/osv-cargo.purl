@@ -1,4 +1,4 @@
-# generated: 2026-12-27T04:12:00Z
+# generated: 2026-12-27T17:45:48Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -1744,6 +1744,8 @@ pkg:cargo/ic_cdk@>=0.9.0 <0.9.3?severity=high&ghsa=GHSA-rwq6-crjg-9cpw&cve=CVE-2
 pkg:cargo/iced-x86@>=0 <1.11.0?severity=critical&ghsa=GHSA-jjx5-3f36-6927&cve=CVE-2021-38188&source=osv
 pkg:cargo/iced-x86@>=0.0.0-0 <1.10.4-0?severity=unknown&ghsa=GHSA-jjx5-3f36-6927&cve=CVE-2021-38188&id=RUSTSEC-2021-0068&source=osv
 pkg:cargo/iceoryx2-bb-container@>=0.0.0-0 <0.10.0?severity=unknown&ghsa=GHSA-8mq4-3mwq-qvg6&cve=CVE-2026-92612&id=RUSTSEC-2026-0294&source=osv
+pkg:cargo/iceoryx2-bb-container@>=0.0.0-0 <0.11.0?severity=unknown&ghsa=GHSA-2jx5-q3mr-6v7p&id=RUSTSEC-2026-0722&source=osv
+pkg:cargo/iceoryx2-bb-container@>=0.0.0-0 <0.11.0?severity=unknown&ghsa=GHSA-cj4j-p2c4-q5vm&id=RUSTSEC-2026-0723&source=osv
 pkg:cargo/id-map@>=0 <=0.2.1?severity=critical&ghsa=GHSA-8gmx-cpcg-f8h5&cve=CVE-2021-30455&source=osv
 pkg:cargo/id-map@>=0 <=0.2.1?severity=critical&ghsa=GHSA-rccq-j2m7-8fwr&cve=CVE-2021-30455&source=osv
 pkg:cargo/id-map@>=0 <=0.2.1?severity=critical&ghsa=GHSA-vfqx-hv88-f9cv&cve=CVE-2021-30455&source=osv
@@ -4236,7 +4238,9 @@ pkg:cargo/youki@>=0 <0.5.5?severity=high&ghsa=GHSA-j26p-6wx7-f3pw&cve=CVE-2025-5
 pkg:cargo/youki@>=0 <0.5.7?severity=high&ghsa=GHSA-4g74-7cff-xcv8&cve=CVE-2025-62161&source=osv
 pkg:cargo/youki@>=0 <0.5.7?severity=high&ghsa=GHSA-vf95-55w6-qmrf&cve=CVE-2025-62596&source=osv
 pkg:cargo/z3@>=0.0.0-0 <0.21.0?severity=unknown&id=RUSTSEC-2026-0295&source=osv
+pkg:cargo/z3@>=0.14.0 <0.25.1?severity=unknown&id=RUSTSEC-2026-0725&source=osv
 pkg:cargo/zaino-state@>=0 <0.4.1?severity=moderate&ghsa=GHSA-3whf-vgf2-9w6g&source=osv
+pkg:cargo/zbus@>=0.0.0-0 <6.9.0?severity=moderate&ghsa=GHSA-pw6x-mf6v-82h4&id=RUSTSEC-2026-0724&source=osv
 pkg:cargo/zbus_polkit@>=0.0.0-0 <5.1.0?severity=unknown&cve=CVE-2026-78422&id=RUSTSEC-2026-0278&source=osv
 pkg:cargo/zcash_primitives@>=0 <0.28.0?severity=critical&ghsa=GHSA-ww9q-8r59-xv46&cve=CVE-2026-54496&source=osv
 pkg:cargo/zebra-chain@>=0 <6.0.1?severity=critical&ghsa=GHSA-qp6f-w4r3-h8wg&cve=CVE-2026-34202&source=osv
