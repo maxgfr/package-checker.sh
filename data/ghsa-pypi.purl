@@ -1,4 +1,4 @@
-# generated: 2026-12-28T04:40:23Z
+# generated: 2026-12-28T21:57:25Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:pypi/abstractintegratedmodule@>=0 <0.8.2?severity=low&ghsa=GHSA-qmjv-pqjf-57mh&cve=CVE-2026-97384&source=ghsa
@@ -559,6 +559,7 @@ pkg:pypi/apache-airflow@>=3.3.0 <3.3.1?severity=high&ghsa=GHSA-q4c3-7575-55j2&cv
 pkg:pypi/apache-airflow@>=3.3.0 <3.3.1?severity=moderate&ghsa=GHSA-c56v-8w4g-3mfm&cve=CVE-2026-65017&source=ghsa
 pkg:pypi/apache-dolphinscheduler@>=0 <2.0.5?severity=high&ghsa=GHSA-qg5x-66hp-cw5p&cve=CVE-2022-25598&source=ghsa
 pkg:pypi/apache-dolphinscheduler@>=3.0.0 <3.0.2?severity=high&ghsa=GHSA-4vvc-r4p4-qgrr&cve=CVE-2023-48796&source=ghsa
+pkg:pypi/apache-gravitino@>=1.0.0 <1.2.1?severity=critical&ghsa=GHSA-p87c-hmgx-wg42&cve=CVE-2026-41041&source=ghsa
 pkg:pypi/apache-iotdb@>=0 <0.13.1?severity=moderate&ghsa=GHSA-g6vm-3ch8-c6jq&cve=CVE-2022-38369&source=ghsa
 pkg:pypi/apache-iotdb@>=0.10.0 <1.3.4?severity=moderate&ghsa=GHSA-5fc3-pqf2-57cx&cve=CVE-2025-26864&source=ghsa
 pkg:pypi/apache-iotdb@>=0.12.2 <0.13.3?severity=high&ghsa=GHSA-g6hg-4v3c-6jq7&cve=CVE-2022-43766&source=ghsa
@@ -566,6 +567,9 @@ pkg:pypi/apache-iotdb@>=0.13.0 <0.13.5?severity=critical&ghsa=GHSA-pvjv-386f-c8w
 pkg:pypi/apache-iotdb@>=1.0.0 <1.3.0?severity=high&ghsa=GHSA-rxgg-273w-rfw7&cve=CVE-2023-46226&source=ghsa
 pkg:pypi/apache-iotdb@>=1.0.0 <1.3.4?severity=critical&ghsa=GHSA-f4rq-f4j9-f6rm&cve=CVE-2024-24780&source=ghsa
 pkg:pypi/apache-iotdb@>=1.0.0 <2.0.5?severity=critical&ghsa=GHSA-776q-jw43-fhjx&cve=CVE-2025-48459&source=ghsa
+pkg:pypi/apache-iotdb@>=1.3.3 <2.0.8?severity=critical&ghsa=GHSA-qx5v-jm63-wqfj&cve=CVE-2026-24013&source=ghsa
+pkg:pypi/apache-iotdb@>=1.3.3 <2.0.8?severity=critical&ghsa=GHSA-rpg4-r93p-w6gg&cve=CVE-2026-24014&source=ghsa
+pkg:pypi/apache-iotdb@>=1.3.3 <2.0.8?severity=high&ghsa=GHSA-m38g-pffj-4hcr&cve=CVE-2026-24012&source=ghsa
 pkg:pypi/apache-iotdb@>=2.0.1b0 <2.0.2?severity=moderate&ghsa=GHSA-5fc3-pqf2-57cx&cve=CVE-2025-26864&source=ghsa
 pkg:pypi/apache-libcloud@>=0 <0.11.1?severity=moderate&ghsa=GHSA-prcq-52f8-fp44&cve=CVE-2012-3446&source=ghsa
 pkg:pypi/apache-libcloud@>=0 <0.4.0?severity=high&ghsa=GHSA-w3j6-8j34-q43x&cve=CVE-2010-4340&source=ghsa
@@ -1009,6 +1013,7 @@ pkg:pypi/changedetection-io@>=0 <0.54.4?severity=high&ghsa=GHSA-25g8-2mcf-fcx9&c
 pkg:pypi/changedetection-io@>=0 <0.54.4?severity=high&ghsa=GHSA-6fmw-82m7-jq6p&cve=CVE-2026-29039&source=ghsa
 pkg:pypi/changedetection-io@>=0 <0.54.4?severity=moderate&ghsa=GHSA-8whx-v8qq-pq64&cve=CVE-2026-29038&source=ghsa
 pkg:pypi/changedetection-io@>=0 <0.54.7?severity=high&ghsa=GHSA-58r7-4wr5-hfx8&cve=CVE-2026-33981&source=ghsa
+pkg:pypi/changedetection-io@>=0 <0.54.7?severity=high&ghsa=GHSA-x3f8-2w95-hw4m&cve=CVE-2026-35000&source=ghsa
 pkg:pypi/changedetection-io@>=0 <0.54.8?severity=critical&ghsa=GHSA-jmrh-xmgh-x9j4&cve=CVE-2026-35490&source=ghsa
 pkg:pypi/changedetection-io@>=0 <0.55.1?severity=high&ghsa=GHSA-8757-69j2-hx56&cve=CVE-2026-43891&source=ghsa
 pkg:pypi/changedetection-io@>=0 <=0.54.9?severity=high&ghsa=GHSA-v7cp-2cx9-x793&cve=CVE-2026-41895&source=ghsa
@@ -6316,6 +6321,7 @@ pkg:pypi/python-apt@>=1.2.0 <1.6.5ubuntu0.1?severity=moderate&ghsa=GHSA-rp8m-h26
 pkg:pypi/python-apt@>=1.7.0 <1.9.0ubuntu1.2?severity=moderate&ghsa=GHSA-pj65-3pf6-c5q4&cve=CVE-2019-15796&source=ghsa
 pkg:pypi/python-apt@>=1.7.0 <1.9.0ubuntu1.2?severity=moderate&ghsa=GHSA-rp8m-h266-53jh&cve=CVE-2019-15795&source=ghsa
 pkg:pypi/python-apt@>=1.9.1 <1.9.5?severity=moderate&ghsa=GHSA-pj65-3pf6-c5q4&cve=CVE-2019-15796&source=ghsa
+pkg:pypi/python-arango-async@>=0 <1.2.4?severity=high&ghsa=GHSA-x376-cmxx-85c7&cve=CVE-2026-161175&source=ghsa
 pkg:pypi/python-bugzilla@>=0 <0.9.0?severity=high&ghsa=GHSA-2q4h-27m7-rj67&cve=CVE-2013-2191&source=ghsa
 pkg:pypi/python-cjson@>=0 <1.0.5.1?severity=moderate&ghsa=GHSA-cqmh-mpx2-g633&cve=CVE-2010-1666&source=ghsa
 pkg:pypi/python-cjson@>=0 <1.1.0?severity=moderate&ghsa=GHSA-95jp-77w6-qj52&cve=CVE-2009-4924&source=ghsa

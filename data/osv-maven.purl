@@ -1,4 +1,4 @@
-# generated: 2026-12-28T04:40:23Z
+# generated: 2026-12-28T21:57:25Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:maven/RPD/bmc-rpd@>=0 <=1.1?severity=low&ghsa=GHSA-2j3r-x6xc-qqqj&cve=CVE-2020-2127&source=osv
@@ -3669,8 +3669,10 @@ pkg:maven/nl.nl-portal/form@>=1.1.0 <3.0.4?severity=moderate&ghsa=GHSA-xm3x-9cfw
 pkg:maven/nl.nl-portal/taak@>=1.5.0 <3.0.1?severity=high&ghsa=GHSA-6h3c-r723-7fx3&cve=CVE-2026-49464&source=osv
 pkg:maven/no.priv.garshol.duke/duke@>=0 <=1.2?severity=critical&ghsa=GHSA-p83q-99rc-vfmv&cve=CVE-2023-39013&source=osv
 pkg:maven/nu.validator/validator@>=0 <=26.1.11?severity=moderate&ghsa=GHSA-fccg-7w3p-w66f&cve=CVE-2025-15104&source=osv
+pkg:maven/nu.validator/validator@>=0 <=26.12.12?severity=critical&ghsa=GHSA-h42g-x9f9-rgvr&cve=CVE-2026-161211&source=osv
 pkg:maven/ognl/ognl@>=0 <3.0.12?severity=moderate&ghsa=GHSA-383p-xqxx-rrmp&cve=CVE-2016-3093&source=osv
-pkg:maven/ognl/ognl@>=0 <3.4.13?severity=moderate&ghsa=GHSA-crwc-vw2r-qr6m&cve=CVE-2026-113730&source=osv
+pkg:maven/ognl/ognl@>=0 <3.3.6?severity=moderate&ghsa=GHSA-crwc-vw2r-qr6m&cve=CVE-2026-113730&source=osv
+pkg:maven/ognl/ognl@>=3.4.0 <3.4.13?severity=moderate&ghsa=GHSA-crwc-vw2r-qr6m&cve=CVE-2026-113730&source=osv
 pkg:maven/ome/pom-bio-formats@>=0 <=8.3.0?severity=moderate&ghsa=GHSA-fcqj-76g3-q7qm&cve=CVE-2026-22186&source=osv
 pkg:maven/ome/pom-bio-formats@>=0 <=8.3.0?severity=moderate&ghsa=GHSA-qjm3-cvp9-3jj3&cve=CVE-2026-22187&source=osv
 pkg:maven/opensymphony/oscore@>=0 <=2.2.6?severity=critical&ghsa=GHSA-859m-2pfx-fwhf&cve=CVE-2023-39022&source=osv
@@ -4706,6 +4708,7 @@ pkg:maven/org.apache.geronimo/geronimo@>=0 <2.2.1?severity=high&ghsa=GHSA-v3h8-r
 pkg:maven/org.apache.gobblin/gobblin-core@>=0 <0.16.0?severity=critical&ghsa=GHSA-q5rx-8c2h-5q7j&cve=CVE-2021-36152&source=osv
 pkg:maven/org.apache.gobblin/gobblin-core@>=0 <0.16.0?severity=moderate&ghsa=GHSA-p435-w4xm-jj8x&cve=CVE-2021-36151&source=osv
 pkg:maven/org.apache.gravitino/catalog-jdbc-common@>=0.5.0 <1.0.0?severity=moderate&ghsa=GHSA-7ph3-grqh-pv9v&cve=CVE-2025-53648&source=osv
+pkg:maven/org.apache.gravitino/gravitino-server@>=0 <1.2.1?severity=critical&ghsa=GHSA-2q68-xwfj-2rpc&cve=CVE-2026-41042&source=osv
 pkg:maven/org.apache.guacamole/guacamole-common@>=0 <1.0.0?severity=high&ghsa=GHSA-wr7r-vg3c-54r5&cve=CVE-2018-1340&source=osv
 pkg:maven/org.apache.guacamole/guacamole-common@>=0.9.5 <0.9.11-incubating?severity=high&ghsa=GHSA-3vv3-585q-wv6x&cve=CVE-2017-3158&source=osv
 pkg:maven/org.apache.hadoop/hadoop-client@>=0 <0.23.4?severity=critical&ghsa=GHSA-q46v-cj5v-hvg6&cve=CVE-2012-4449&source=osv
@@ -4795,6 +4798,7 @@ pkg:maven/org.apache.hbase/hbase@>=2.0.0 <2.0.5?severity=high&ghsa=GHSA-535v-4x9
 pkg:maven/org.apache.hbase/hbase@>=2.1.0 <2.1.4?severity=high&ghsa=GHSA-535v-4x9q-446c&cve=CVE-2019-0212&source=osv
 pkg:maven/org.apache.helix/helix-core@>=0 <1.3.0?severity=critical&ghsa=GHSA-jhcr-hph9-g7wm&cve=CVE-2023-38647&source=osv
 pkg:maven/org.apache.helix/helix-rest@>=0 <1.3.0?severity=critical&ghsa=GHSA-jhcr-hph9-g7wm&cve=CVE-2023-38647&source=osv
+pkg:maven/org.apache.helix/helix-rest@>=0 <2.0.1?severity=high&ghsa=GHSA-2h97-jww5-mwvc&cve=CVE-2026-57111&source=osv
 pkg:maven/org.apache.helix/helix@>=0 <=1.4.0?severity=high&ghsa=GHSA-6247-7862-q2pq&cve=CVE-2024-22281&source=osv
 pkg:maven/org.apache.helix/helix@>=0.8.0 <1.1.0?severity=moderate&ghsa=GHSA-mhxg-2xf7-4xwx&cve=CVE-2022-47500&source=osv
 pkg:maven/org.apache.heron/heron-api@>=0 <0.20.5-incubating?severity=critical&ghsa=GHSA-95w5-q9vp-5vrm&cve=CVE-2021-42010&source=osv
@@ -4948,8 +4952,16 @@ pkg:maven/org.apache.iotdb/iotdb-server@>=0 <0.13.1?severity=moderate&ghsa=GHSA-
 pkg:maven/org.apache.iotdb/iotdb-server@>=0.12.2 <0.13.3?severity=high&ghsa=GHSA-g6hg-4v3c-6jq7&cve=CVE-2022-43766&source=osv
 pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <1.3.6?severity=critical&ghsa=GHSA-h548-jhj8-q85h&cve=CVE-2025-64152&source=osv
 pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <1.3.6?severity=critical&ghsa=GHSA-xrvj-h9w2-3q69&cve=CVE-2025-55017&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <2.0.10?severity=critical&ghsa=GHSA-h3q7-wmrf-p69f&cve=CVE-2026-40005&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <2.0.10?severity=critical&ghsa=GHSA-v4p4-86j5-2f8q&cve=CVE-2026-40008&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <2.0.10?severity=critical&ghsa=GHSA-xwqh-5v9q-g7v9&cve=CVE-2026-28564&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <2.0.10?severity=high&ghsa=GHSA-4644-hpfg-x44q&cve=CVE-2026-40007&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.0.0 <2.0.10?severity=high&ghsa=GHSA-qx9j-cv9x-384r&cve=CVE-2026-40006&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=1.3.5 <1.3.8?severity=high&ghsa=GHSA-xxj7-h37p-p48c&cve=CVE-2026-40452&source=osv
 pkg:maven/org.apache.iotdb/iotdb-server@>=2.0.0 <2.0.6?severity=critical&ghsa=GHSA-xrvj-h9w2-3q69&cve=CVE-2025-55017&source=osv
 pkg:maven/org.apache.iotdb/iotdb-server@>=2.0.0 <2.0.7?severity=critical&ghsa=GHSA-h548-jhj8-q85h&cve=CVE-2025-64152&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=2.0.5 <2.0.10?severity=high&ghsa=GHSA-xxj7-h37p-p48c&cve=CVE-2026-40452&source=osv
+pkg:maven/org.apache.iotdb/iotdb-server@>=2.0.8 <2.0.10?severity=moderate&ghsa=GHSA-hmrq-mg25-fh98&cve=CVE-2026-40009&source=osv
 pkg:maven/org.apache.iotdb/node-commons@>=0.10.0 <1.3.4?severity=moderate&ghsa=GHSA-5fc3-pqf2-57cx&cve=CVE-2025-26864&source=osv
 pkg:maven/org.apache.iotdb/node-commons@>=2.0.1-beta <2.0.2?severity=moderate&ghsa=GHSA-5fc3-pqf2-57cx&cve=CVE-2025-26864&source=osv
 pkg:maven/org.apache.iotdb/tsfile@>=0.12.2 <0.13.3?severity=high&ghsa=GHSA-g6hg-4v3c-6jq7&cve=CVE-2022-43766&source=osv
@@ -5418,6 +5430,7 @@ pkg:maven/org.apache.openmeetings/openmeetings-parent@>=3.2.0 <3.3.0?severity=mo
 pkg:maven/org.apache.openmeetings/openmeetings-parent@>=4.0.0 <5.1.0?severity=high&ghsa=GHSA-g37q-26qx-8v2m&cve=CVE-2020-13951&source=osv
 pkg:maven/org.apache.openmeetings/openmeetings-parent@>=4.0.0 <6.0.0?severity=high&ghsa=GHSA-px9f-597f-wmcf&cve=CVE-2021-27576&source=osv
 pkg:maven/org.apache.openmeetings/openmeetings-parent@>=6.1.0 <9.0.0?severity=high&ghsa=GHSA-wqxq-w68r-wg85&cve=CVE-2026-33266&source=osv
+pkg:maven/org.apache.opennlp/opennlp-ml-libsvm@>=3.0.0-M1 <3.0.0-M4?severity=high&ghsa=GHSA-g4fv-7mf3-543r&cve=CVE-2026-43825&source=osv
 pkg:maven/org.apache.opennlp/opennlp-tools@>=0 <1.9.5?severity=critical&ghsa=GHSA-4v8g-86x5-3vrc&cve=CVE-2026-40682&source=osv
 pkg:maven/org.apache.opennlp/opennlp-tools@>=0 <1.9.5?severity=critical&ghsa=GHSA-cx4m-2p55-rw7j&cve=CVE-2026-42027&source=osv
 pkg:maven/org.apache.opennlp/opennlp-tools@>=0 <1.9.5?severity=high&ghsa=GHSA-659w-93r5-9j6m&cve=CVE-2026-42440&source=osv
@@ -8190,6 +8203,7 @@ pkg:maven/org.eclipse.milo/sdk-client@>=0 <0.3.6?severity=high&ghsa=GHSA-pq4w-qm
 pkg:maven/org.eclipse.milo/sdk-server@>=0 <0.6.8?severity=high&ghsa=GHSA-fph9-f5r6-vhqf&cve=CVE-2022-25897&source=osv
 pkg:maven/org.eclipse.paho/org.eclipse.paho.client.mqttv3@>=0 <1.2.1?severity=moderate&ghsa=GHSA-63qc-p2x4-9fgf&cve=CVE-2019-11777&source=osv
 pkg:maven/org.eclipse.parsson/parsson@>=0 <1.0.4?severity=critical&ghsa=GHSA-2rwm-xv5j-777p&cve=CVE-2023-7272&source=osv
+pkg:maven/org.eclipse.parsson/parsson@>=0 <1.1.8?severity=high&ghsa=GHSA-q86x-4w7f-8hrm&cve=CVE-2026-9563&source=osv
 pkg:maven/org.eclipse.parsson/parsson@>=1.1.0 <1.1.3?severity=critical&ghsa=GHSA-2rwm-xv5j-777p&cve=CVE-2023-7272&source=osv
 pkg:maven/org.eclipse.parsson/project@>=0 <1.0.5?severity=moderate&ghsa=GHSA-g8p6-p27c-52fx&cve=CVE-2023-4043&source=osv
 pkg:maven/org.eclipse.parsson/project@>=1.1.0 <1.1.4?severity=moderate&ghsa=GHSA-g8p6-p27c-52fx&cve=CVE-2023-4043&source=osv
@@ -8270,6 +8284,7 @@ pkg:maven/org.elasticsearch/elasticsearch@>=7.0.0 <7.6.2?severity=moderate&ghsa=
 pkg:maven/org.elasticsearch/elasticsearch@>=7.0.0 <7.9.0?severity=moderate&ghsa=GHSA-c77j-p484-h84m&cve=CVE-2020-7019&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=7.0.0 <7.9.2?severity=low&ghsa=GHSA-g9fw-9x87-rmrj&cve=CVE-2020-7020&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=7.0.0-alpha1 <7.13.3?severity=moderate&ghsa=GHSA-3393-hvrj-w7v3&cve=CVE-2021-22144&source=osv
+pkg:maven/org.elasticsearch/elasticsearch@>=7.0.0-alpha1 <7.17.24?severity=moderate&ghsa=GHSA-xww7-7gcc-rp5w&cve=CVE-2026-49090&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=7.11.0 <7.11.2?severity=moderate&ghsa=GHSA-hr65-qq6p-87r4&cve=CVE-2021-22137&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=7.11.0 <7.14.0?severity=moderate&ghsa=GHSA-45h5-r968-5xr7&cve=CVE-2021-22147&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=7.16.0 <7.17.1?severity=moderate&ghsa=GHSA-pgq6-ccqj-hpqr&cve=CVE-2022-23708&source=osv
@@ -8285,12 +8300,16 @@ pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0 <8.9.0?severity=high&ghsa=GHSA
 pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0 <8.9.1?severity=moderate&ghsa=GHSA-qwrx-45xf-jjf7&cve=CVE-2023-31419&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0 <8.9.2?severity=moderate&ghsa=GHSA-99pc-69q9-jxf2&cve=CVE-2023-31417&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0-alpha1 <8.13.0?severity=moderate&ghsa=GHSA-5v8f-xx9m-wj44&cve=CVE-2024-23444&source=osv
+pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0-alpha1 <8.15.0?severity=moderate&ghsa=GHSA-xww7-7gcc-rp5w&cve=CVE-2026-49090&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0-alpha1 <8.15.1?severity=moderate&ghsa=GHSA-5xm9-x7x4-4j5x&cve=CVE-2024-52981&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0-alpha1 <8.16.0?severity=moderate&ghsa=GHSA-mm3m-5497-xggg&cve=CVE-2024-52979&source=osv
+pkg:maven/org.elasticsearch/elasticsearch@>=8.0.0-alpha1 <8.19.17?severity=moderate&ghsa=GHSA-j6j2-p5xw-w2j8&cve=CVE-2026-56148&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.10.0 <8.13.0?severity=moderate&ghsa=GHSA-r3hx-qfh5-r9m7&cve=CVE-2024-23451&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.13.1 <8.14.0?severity=moderate&ghsa=GHSA-4q22-422g-m4pj&cve=CVE-2024-37280&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.16.0 <8.16.2?severity=moderate&ghsa=GHSA-5mpw-4546-2wcr&cve=CVE-2024-12539&source=osv
 pkg:maven/org.elasticsearch/elasticsearch@>=8.4.0 <8.11.1?severity=moderate&ghsa=GHSA-pw39-f3m5-cxfc&cve=CVE-2024-23449&source=osv
+pkg:maven/org.elasticsearch/elasticsearch@>=9.0.0-beta1 <9.3.6?severity=moderate&ghsa=GHSA-j6j2-p5xw-w2j8&cve=CVE-2026-56148&source=osv
+pkg:maven/org.elasticsearch/elasticsearch@>=9.4.0 <9.4.3?severity=moderate&ghsa=GHSA-j6j2-p5xw-w2j8&cve=CVE-2026-56148&source=osv
 pkg:maven/org.esigate/esigate-core@>=0 <5.3?severity=critical&ghsa=GHSA-hjm9-576q-399p&cve=CVE-2018-1000854&source=osv
 pkg:maven/org.ethereum/ethereumj-core@>=0 <=1.12.0?severity=critical&ghsa=GHSA-hf4p-jm7r-vjjj&cve=CVE-2018-15890&source=osv
 pkg:maven/org.exist-db/exist-core@>=0 <5.1.0?severity=critical&ghsa=GHSA-jxm5-5xcw-h57q&cve=CVE-2018-1000823&source=osv
