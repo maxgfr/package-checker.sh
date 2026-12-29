@@ -1,4 +1,4 @@
-# generated: 2026-12-28T21:57:25Z
+# generated: 2026-12-29T05:51:25Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -4206,6 +4206,8 @@ pkg:cargo/ws@>=0 <=0.9.1?severity=high&ghsa=GHSA-rh7x-ppxx-p34c&cve=CVE-2020-358
 pkg:cargo/ws@>=0.0.0-0?severity=high&ghsa=GHSA-rh7x-ppxx-p34c&cve=CVE-2020-35896&id=RUSTSEC-2020-0043&source=osv
 pkg:cargo/ws_stream_tungstenite@>=0.0.0-0 <0.15.1?severity=high&id=RUSTSEC-2026-0694&source=osv
 pkg:cargo/wsts@>=0.0.0-0 <15.0.1?severity=moderate&ghsa=GHSA-whwx-jj37-4gg5&id=RUSTSEC-2026-0601&source=osv
+pkg:cargo/wsts@>=0.0.0-0 <15.1.0?severity=moderate&ghsa=GHSA-8vgq-2rfj-8jwm&id=RUSTSEC-2026-0726&source=osv
+pkg:cargo/wsts@>=0.0.0-0 <15.1.0?severity=moderate&ghsa=GHSA-wwwr-7cx6-j2xj&id=RUSTSEC-2026-0727&source=osv
 pkg:cargo/x509-validator@>=0.0.0-0 <0.3.1?severity=high&ghsa=GHSA-39mm-4q6x-3vrx&id=RUSTSEC-2026-0312&source=osv
 pkg:cargo/xcb@>=0 <1.0.0?severity=critical&ghsa=GHSA-2xpg-3hx4-fm9r&cve=CVE-2021-26955&source=osv
 pkg:cargo/xcb@>=0 <1.0.0?severity=critical&ghsa=GHSA-3288-cwgw-ch86&cve=CVE-2021-26955&source=osv
@@ -4344,6 +4346,7 @@ pkg:cargo/zip@>=7.2.0 <9.0.0?severity=high&ghsa=GHSA-hjqx-j4rw-g7xv&cve=CVE-2026
 pkg:cargo/zip@>=7.2.0 <9.0.0?severity=high&ghsa=GHSA-hjqx-j4rw-g7xv&cve=CVE-2026-115908&source=osv
 pkg:cargo/zlib-rs@>=0 <0.4.0?severity=moderate&ghsa=GHSA-j3px-q95c-9683&source=osv
 pkg:cargo/zlib-rs@>=0.0.0-0 <0.4.0?severity=moderate&ghsa=GHSA-j3px-q95c-9683&id=RUSTSEC-2024-0401&source=osv
+pkg:cargo/zlink@>=0.0.0-0 <0.11.0?severity=moderate&ghsa=GHSA-wh3p-r34g-g9cj&id=RUSTSEC-2026-0728&source=osv
 pkg:cargo/zola@>=0.13.0 <=0.17.2?severity=high&ghsa=GHSA-xvv9-5j67-3rpq&cve=CVE-2023-40274&source=osv
 pkg:cargo/zstd-safe@>=0.0.0-0 <7.4.0?severity=unknown&id=RUSTSEC-2026-0401&source=osv
 pkg:cargo/zstd-safe@>=0.0.0-0 <7.4.0?severity=unknown&id=RUSTSEC-2026-0406&source=osv
