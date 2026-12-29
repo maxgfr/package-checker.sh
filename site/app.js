@@ -253,7 +253,7 @@ function showProject(summary, gaps, leave, again) {
   if (!lockfiles.length) summary.textContent = 'No lockfile to check in this folder.';
   else if (!total) summary.textContent = 'No package was checked.';
   else if (vulnerable) summary.textContent = `${vulnerable} of ${plural(total, 'package')} ${vulnerable === 1 ? 'is' : 'are'} vulnerable.`;
-  else summary.textContent = `No GitHub advisory affects the ${plural(total, 'package')} checked.`;
+  else summary.textContent = `No GitHub advisory affects the ${total === 1 ? 'package' : plural(total, 'package')} checked.`;
   const partial = new Set(gaps.map(({ path }) => path)).size;
   if (partial) summary.textContent += ` ${plural(partial, 'file')} could not be fully checked.`;
   status.textContent = `${name}: ${summary.textContent}`;
