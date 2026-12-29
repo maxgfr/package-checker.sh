@@ -34,7 +34,15 @@
   background: var(--deep);
   color: var(--on-deep);
 }
-.yours label {
+.single,
+.project {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.yours label,
+.project h2 {
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -44,6 +52,46 @@
   margin-top: 8px;
   font-size: 0.9375rem;
   color: var(--on-deep-soft);
+}
+.project h2 {
+  overflow-wrap: anywhere;
+}
+.project .verdict {
+  margin-top: 8px;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.report {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  overflow-y: auto;
+  scrollbar-color: #6f9a80 transparent;
+}
+.report h3 {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.report ul + h3 {
+  margin-top: 24px;
+}
+.report li {
+  padding: 8px 0;
+  border-bottom: 1px solid #3c6e54;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.report li code {
+  font-size: 0.8125rem;
+}
+.report li span {
+  display: block;
+  color: var(--on-deep-soft);
+}
+.report li .bad {
+  color: #f7b544;
+  font-weight: 650;
 }
 .yours textarea {
   flex: 1;
@@ -60,8 +108,9 @@
   resize: none;
   scrollbar-color: #6f9a80 transparent;
 }
-.yours.over textarea {
-  border: 3px dashed #f7b544;
+.yours.over {
+  outline: 4px dashed #f7b544;
+  outline-offset: -10px;
 }
 .actions {
   display: flex;
@@ -80,12 +129,12 @@
   background: #fff;
   color: var(--ink);
 }
-.actions #scan {
+.single #folder {
   border-color: #f39200;
   background: #f39200;
   color: var(--ink);
 }
-.actions #scan:hover {
+.single #folder:hover {
   border-color: #f7b544;
   background: #f7b544;
 }
@@ -135,6 +184,22 @@
 }
 .spine code {
   font-size: 0.75rem;
+}
+/* A whole folder: the ecosystems it uses keep their colour and show a count. */
+.whole .absent:not(.open) {
+  background: #dbe2e4;
+  color: var(--soft);
+}
+.count {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 100%;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 @container (max-width: 47px) {
   .spine code {
@@ -216,6 +281,9 @@
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg);
+}
+.findings p code {
+  font-size: 0.8125rem;
 }
 .findings p {
   grid-column: 1 / -1;
@@ -366,7 +434,15 @@
   }
   .yours {
     flex: none;
-    height: 420px;
+    min-height: 420px;
+  }
+  .report {
+    max-height: 60vh;
+  }
+  .count {
+    position: static;
+    order: 3;
+    width: auto;
   }
   .eco {
     container-type: inline-size;
@@ -425,14 +501,15 @@
   }
   .matrix td,
   .matrix .size {
-    display: grid;
-    grid-template-columns: 5.5em minmax(0, 1fr);
-    padding: 8px 0;
+    position: relative;
+    padding: 8px 0 8px 5.5em;
     text-align: left;
     white-space: normal;
   }
   .matrix td::before {
     content: attr(data-label);
+    position: absolute;
+    left: 0;
     font-weight: 600;
   }
 }

@@ -5,12 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src https://raw.githubusercontent.com/maxgfr/package-checker.sh/; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>package-checker.sh: find vulnerable dependencies offline</title>
-  <meta name="description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own lockfile, in the page.">
+  <meta name="description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own repository, in the page.">
   <link rel="canonical" href="https://package-checker.maxgfr.fr/">
   <meta name="theme-color" content="#edf1f2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="package-checker.sh: find vulnerable dependencies offline">
-  <meta property="og:description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own lockfile, in the page.">
+  <meta property="og:description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own repository, in the page.">
   <meta property="og:url" content="https://package-checker.maxgfr.fr/">
   <meta property="og:image" content="https://package-checker.maxgfr.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -39,21 +39,25 @@
   <div class="opening">
     <h1>Find vulnerable<br>dependencies.</h1>
     <div>
-      <p>One Bash script checks the lockfiles of 12 ecosystems against GitHub and OSV advisories kept on your machine. Try it here on your own file.</p>
+      <p>One Bash script checks the lockfiles of 12 ecosystems against GitHub and OSV advisories kept on your machine. Try it here on a whole repository.</p>
       <div class="command"><code>brew install maxgfr/tap/package-checker</code><button type="button">Copy</button></div>
     </div>
   </div>
 
   <div class="scanner">
     <div class="yours">
-      <label for="lockfile">Your lockfile</label>
-      <p class="hint" id="hint">Paste it, drop it, or open a column for a sample.</p>
-      <textarea id="lockfile" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint privacy"></textarea>
-      <div class="actions">
-        <button type="button" id="scan">Scan</button>
-        <button type="button" id="choose">Choose a file</button>
-        <input type="file" id="file" aria-label="Lockfile to scan" hidden>
+      <div class="single">
+        <label for="lockfile">Your project</label>
+        <p class="hint" id="hint">Open or drop its folder, paste one lockfile, or click a column for a sample.</p>
+        <textarea id="lockfile" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint privacy"></textarea>
+        <div class="actions">
+          <button type="button" id="folder">Open a folder</button>
+          <button type="button" id="choose">Choose a file</button>
+          <input type="file" id="file" aria-label="Lockfile to scan" hidden>
+          <input type="file" id="folder-input" aria-label="Folder to scan" webkitdirectory hidden>
+        </div>
       </div>
+      <div class="project" hidden></div>
     </div>
     <article class="eco" data-eco="npm">
       <button class="spine" type="button"><b>npm</b><code>package-lock.json</code></button>
@@ -92,7 +96,7 @@
       <button class="spine" type="button"><b>Actions</b><code>.github/workflows/*.yml</code></button>
     </article>
   </div>
-  <p class="after" id="privacy">Your file is not sent anywhere: the page downloads the project's public GitHub advisory feed and compares it here. The command line also reads OSV, which lists malicious packages.</p>
+  <p class="after" id="privacy">Your files are not sent anywhere: the page downloads the public GitHub advisories of the ecosystems it finds and compares them here. The command line also reads OSV, which lists malicious packages.</p>
   <p id="status" class="skip" role="status"></p>
 
   <div class="columns commands" id="commands">
