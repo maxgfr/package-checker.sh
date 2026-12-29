@@ -1,3 +1,9 @@
+## [1.19.0](https://github.com/maxgfr/package-checker.sh/compare/v1.18.46...v1.19.0) (2026-12-29)
+
+### Features
+
+* **site:** scan a whole folder and all 12 ecosystems in the page ([447de35](https://github.com/maxgfr/package-checker.sh/commit/447de353a9ce2e960dc4455ef2d819d355be3468))
+
 ## [1.18.46](https://github.com/maxgfr/package-checker.sh/compare/v1.18.45...v1.18.46) (2026-12-29)
 
 ### Bug Fixes
