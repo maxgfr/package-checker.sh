@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src https://raw.githubusercontent.com/maxgfr/package-checker.sh/; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>package-checker.sh: find vulnerable dependencies offline</title>
+  <meta name="description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own lockfile, in the page.">
+  <link rel="canonical" href="https://package-checker.maxgfr.fr/">
+  <meta name="theme-color" content="#edf1f2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="package-checker.sh: find vulnerable dependencies offline">
+  <meta property="og:description" content="One Bash script that finds vulnerable dependencies in 12 ecosystems, against GitHub and OSV advisories kept on your machine. Try it on your own lockfile, in the page.">
+  <meta property="og:url" content="https://package-checker.maxgfr.fr/">
+  <meta property="og:image" content="https://package-checker.maxgfr.fr/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/">package-checker.sh</a>
+  <nav aria-label="Main">
+    <a href="#commands">Commands</a>
+    <a href="#ecosystems">Ecosystems</a>
+    <a href="#ci">CI</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/maxgfr/package-checker.sh">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="opening">
+    <h1>Find vulnerable<br>dependencies.</h1>
+    <div>
+      <p>One Bash script checks the lockfiles of 12 ecosystems against GitHub and OSV advisories kept on your machine. Try it here on your own file.</p>
+      <div class="command"><code>brew install maxgfr/tap/package-checker</code><button type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="scanner">
+    <div class="yours">
+      <label for="lockfile">Your lockfile</label>
+      <p class="hint" id="hint">Paste it, drop it, or open a column for a sample.</p>
+      <textarea id="lockfile" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint privacy"></textarea>
+      <div class="actions">
+        <button type="button" id="scan">Scan</button>
+        <button type="button" id="choose">Choose a file</button>
+        <input type="file" id="file" aria-label="Lockfile to scan" hidden>
+      </div>
+    </div>
+    <article class="eco" data-eco="npm">
+      <button class="spine" type="button"><b>npm</b><code>package-lock.json</code></button>
+    </article>
+    <article class="eco" data-eco="pypi">
+      <button class="spine" type="button"><b>PyPI</b><code>requirements.txt</code></button>
+    </article>
+    <article class="eco" data-eco="golang">
+      <button class="spine" type="button"><b>Go</b><code>go.sum</code></button>
+    </article>
+    <article class="eco" data-eco="cargo">
+      <button class="spine" type="button"><b>Cargo</b><code>Cargo.lock</code></button>
+    </article>
+    <article class="eco" data-eco="gem">
+      <button class="spine" type="button"><b>RubyGems</b><code>Gemfile.lock</code></button>
+    </article>
+    <article class="eco" data-eco="composer">
+      <button class="spine" type="button"><b>Composer</b><code>composer.lock</code></button>
+    </article>
+    <article class="eco" data-eco="maven">
+      <button class="spine" type="button"><b>Maven</b><code>pom.xml</code></button>
+    </article>
+    <article class="eco" data-eco="nuget">
+      <button class="spine" type="button"><b>NuGet</b><code>packages.lock.json</code></button>
+    </article>
+    <article class="eco" data-eco="pub">
+      <button class="spine" type="button"><b>Pub</b><code>pubspec.lock</code></button>
+    </article>
+    <article class="eco" data-eco="hex">
+      <button class="spine" type="button"><b>Hex</b><code>mix.lock</code></button>
+    </article>
+    <article class="eco" data-eco="swift">
+      <button class="spine" type="button"><b>Swift</b><code>Package.resolved</code></button>
+    </article>
+    <article class="eco" data-eco="githubactions">
+      <button class="spine" type="button"><b>Actions</b><code>.github/workflows/*.yml</code></button>
+    </article>
+  </div>
+  <p class="after" id="privacy">Your file is not sent anywhere: the page downloads the project's public GitHub advisory feed and compares it here. The command line also reads OSV, which lists malicious packages.</p>
+  <p id="status" class="skip" role="status"></p>
+
+  <div class="columns commands" id="commands">
+    <section>
+      <h2>Scan a project</h2>
+      <p>Finds the lockfiles, then loads only the advisories of the ecosystems it met. Add OSV for the widest coverage.</p>
+      <pre tabindex="0">$ package-checker ./my-project
+
+$ package-checker ./my-project \
+    --default-source-ghsa-osv \
+    --export-json report.json</pre>
+    </section>
+    <section>
+      <h2>Ask about one package</h2>
+      <p>Before you install it, for example.</p>
+      <pre tabindex="0">$ package-checker \
+    --package-name axios \
+    --package-version 1.6.0
+
+axios@1.6.0
+  Severity: high
+  GHSA: GHSA-4hjh-wcwx-xvwj
+  Fix: upgrade to &gt;= 1.12.0
+  …</pre>
+    </section>
+    <section>
+      <h2>Scan an organization</h2>
+      <p>Fetches the lockfiles of every repository from GitHub, and can open an issue for what it finds.</p>
+      <pre tabindex="0">$ export GITHUB_TOKEN=…
+
+$ package-checker --github-org my-org
+
+$ package-checker \
+    --github-repo my-org/api \
+    --create-single-issue</pre>
+    </section>
+  </div>
+
+  <section class="band" id="ecosystems">
+    <h2>It loads what your repository needs</h2>
+    <p>Each ecosystem has its own advisory files, refreshed twice a day. A Rust project never loads the npm ones.</p>
+    <table class="matrix">
+      <thead>
+        <tr><th scope="col">Ecosystem</th><th scope="col">Files it reads</th><th scope="col" class="size">GitHub advisories</th><th scope="col" class="size">OSV</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" data-eco="npm">npm</th>
+          <td data-label="Files"><code>package-lock.json</code>, <code>npm-shrinkwrap.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>bun.lock</code>, <code>deno.lock</code></td>
+          <td data-label="GitHub" class="size">1.2 MB</td>
+          <td data-label="OSV" class="size">21.8 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="pypi">PyPI</th>
+          <td data-label="Files"><code>requirements.txt</code>, <code>poetry.lock</code>, <code>uv.lock</code>, <code>pdm.lock</code>, <code>Pipfile.lock</code>, <code>pylock.toml</code></td>
+          <td data-label="GitHub" class="size">1.3 MB</td>
+          <td data-label="OSV" class="size">15.1 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="golang">Go</th>
+          <td data-label="Files"><code>go.sum</code>, <code>go.mod</code></td>
+          <td data-label="GitHub" class="size">1.1 MB</td>
+          <td data-label="OSV" class="size">2.3 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="cargo">Cargo</th>
+          <td data-label="Files"><code>Cargo.lock</code></td>
+          <td data-label="GitHub" class="size">0.2 MB</td>
+          <td data-label="OSV" class="size">0.5 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="gem">RubyGems</th>
+          <td data-label="Files"><code>Gemfile.lock</code>, <code>gems.locked</code></td>
+          <td data-label="GitHub" class="size">0.2 MB</td>
+          <td data-label="OSV" class="size">0.7 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="composer">Composer</th>
+          <td data-label="Files"><code>composer.lock</code></td>
+          <td data-label="GitHub" class="size">1.5 MB</td>
+          <td data-label="OSV" class="size">1.5 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="maven">Maven, Gradle</th>
+          <td data-label="Files"><code>gradle.lockfile</code>, <code>pom.xml</code></td>
+          <td data-label="GitHub" class="size">1.8 MB</td>
+          <td data-label="OSV" class="size">1.8 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="nuget">NuGet</th>
+          <td data-label="Files"><code>packages.lock.json</code>, <code>packages.config</code>, <code>*.deps.json</code></td>
+          <td data-label="GitHub" class="size">1.1 MB</td>
+          <td data-label="OSV" class="size">1.5 MB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="pub">Pub</th>
+          <td data-label="Files"><code>pubspec.lock</code></td>
+          <td data-label="GitHub" class="size">1 KB</td>
+          <td data-label="OSV" class="size">1 KB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="hex">Hex</th>
+          <td data-label="Files"><code>mix.lock</code></td>
+          <td data-label="GitHub" class="size">17 KB</td>
+          <td data-label="OSV" class="size">87 KB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="swift">Swift</th>
+          <td data-label="Files"><code>Package.resolved</code></td>
+          <td data-label="GitHub" class="size">10 KB</td>
+          <td data-label="OSV" class="size">10 KB</td>
+        </tr>
+        <tr>
+          <th scope="row" data-eco="githubactions">GitHub Actions</th>
+          <td data-label="Files"><code>.github/workflows/*.yml</code></td>
+          <td data-label="GitHub" class="size">9 KB</td>
+          <td data-label="OSV" class="size">57 KB</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Sizes on 29 December 2026. The Node.js and PHP versions that a project targets are checked too.</p>
+  </section>
+
+  <section class="band deep">
+    <h2>A gap is never a pass</h2>
+    <p>The exit code tells a clean scan from one that could not read everything.</p>
+    <dl class="codes">
+      <div><dt><span>0</span>Nothing found</dt><dd>The scan is complete and no package is in the advisories.</dd></div>
+      <div><dt><span>1</span>Vulnerable packages</dt><dd>Each one is listed with its severity, its advisories and the version that fixes it, when there is one.</dd></div>
+      <div><dt><span>2</span>Error</dt><dd>Wrong options, or a source that cannot be read. No report is written.</dd></div>
+      <div><dt><span>3</span>Incomplete scan</dt><dd>An advisory file is missing, or a lockfile could not be parsed. The reasons are printed.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="ci">
+    <div class="pair">
+      <div>
+        <h2>Check each pull request</h2>
+        <p>The reusable GitHub workflow turns on GitHub and OSV advisories, and writes a job summary with JSON, CSV and SARIF reports.</p>
+        <p>With <code>mode: new</code>, it only reports what the pull request adds.</p>
+        <p><a href="https://github.com/maxgfr/package-checker.sh/blob/main/docs/ci.md">All the CI options</a></p>
+      </div>
+      <pre tabindex="0">name: Dependencies
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 0 * * 1'
+
+jobs:
+  vulnerability-check:
+    uses: maxgfr/package-checker.sh/.github/workflows/reusable-check.yml@main
+    with:
+      fail-on-vulnerabilities: true</pre>
+    </div>
+  </section>
+
+  <section class="band own">
+    <div class="pair">
+      <div>
+        <h2>Bring your own list</h2>
+        <p>Ban a package, or track an advisory that is not public. A source can be CSV, JSON, package URLs, SARIF, a CycloneDX SBOM or a Trivy report.</p>
+        <p><a href="https://github.com/maxgfr/package-checker.sh/blob/main/docs/data-formats.md">Every format, with examples</a></p>
+      </div>
+      <pre tabindex="0">$ cat banned.csv
+name,versions,severity
+left-pad,&gt;=0,high
+
+$ package-checker --source banned.csv
+[./package-lock.json] left-pad@1.3.0
+  (vulnerable - matches range: &gt;=0)</pre>
+    </div>
+  </section>
+
+  <section class="band" id="install">
+    <h2>Install</h2>
+    <div class="install">
+      <div>
+        <h3>Homebrew, on macOS and Linux</h3>
+        <div class="command"><code>brew install maxgfr/tap/package-checker</code><button type="button">Copy</button></div>
+        <p>Comes with the advisories of every ecosystem.</p>
+      </div>
+      <div>
+        <h3>Docker</h3>
+        <div class="command"><code>docker run -v $(pwd):/workspace ghcr.io/maxgfr/package-checker.sh:latest</code><button type="button">Copy</button></div>
+        <p>Includes the advisories, so it scans fully offline.</p>
+      </div>
+      <div>
+        <h3>Just the script</h3>
+        <div class="command"><code>curl -sSO https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/script.sh</code><button type="button">Copy</button></div>
+        <p>Needs Bash 4 or later, awk and curl. The Bash of macOS is too old: use Homebrew there.</p>
+      </div>
+      <div>
+        <h3>For your agent</h3>
+        <div class="command"><code>package-checker --help-ai doc</code><button type="button">Copy</button></div>
+        <p>Prints the full guide for an AI agent.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Open source, under the MIT license. Advisories: <a href="https://github.com/advisories">GitHub Advisory Database</a> (CC BY 4.0) and <a href="https://osv.dev/">OSV</a>.</p>
+  <ul>
+    <li><a href="https://github.com/maxgfr/package-checker.sh">GitHub</a></li>
+    <li><a href="https://conforme.maxgfr.fr/">conforme</a></li>
+    <li><a href="https://maxgfr.fr/">Made by Maxime Golfier</a></li>
+  </ul>
+</footer>
+</body>
+</html>

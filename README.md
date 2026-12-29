@@ -4,7 +4,7 @@
 
 Lightweight Bash CLI · Docker · GitHub Actions · JSON/CSV · SARIF · CycloneDX/SPDX SBOMs
 
-[Get started](#-getting-started) · [GitHub Actions](#-cicd-integration) · [Maximum coverage](docs/ci.md#maximum-coverage-extended-source-and-image-scanning) · [Releases](https://github.com/maxgfr/package-checker.sh/releases)
+[Try it on your lockfile](https://package-checker.maxgfr.fr/) · [Get started](#-getting-started) · [GitHub Actions](#-cicd-integration) · [Maximum coverage](docs/ci.md#maximum-coverage-extended-source-and-image-scanning) · [Releases](https://github.com/maxgfr/package-checker.sh/releases)
 
 ## 📦 Overview
 

@@ -1,0 +1,438 @@
+:root {
+  --ink: #0c2a1c;
+  --soft: #3f5a4c;
+  --deep: #12492f;
+  --on-deep-soft: #cfe5c4;
+}
+
+/* One colour per ecosystem, the same everywhere on the page. */
+[data-eco="npm"] { --bg: #f39200; --fg: var(--ink); }
+[data-eco="pypi"] { --bg: #f7b544; --fg: var(--ink); }
+[data-eco="golang"] { --bg: #fbd48a; --fg: var(--ink); }
+[data-eco="cargo"] { --bg: #b4d56b; --fg: var(--ink); }
+[data-eco="gem"] { --bg: #7ab929; --fg: var(--ink); }
+[data-eco="composer"] { --bg: #2b6e2a; --fg: #ffffff; }
+[data-eco="maven"] { --bg: #1b659f; --fg: #ffffff; }
+[data-eco="nuget"] { --bg: #4fb0e5; --fg: var(--ink); }
+[data-eco="pub"] { --bg: #8ccbee; --fg: var(--ink); }
+[data-eco="hex"] { --bg: #c9d3d8; --fg: var(--ink); }
+[data-eco="swift"] { --bg: #a9b8c0; --fg: var(--ink); }
+[data-eco="githubactions"] { --bg: #4a606d; --fg: #ffffff; }
+
+/* --- The scanner: your file, then one column per ecosystem --- */
+.scanner {
+  display: flex;
+  height: clamp(500px, 64vh, 660px);
+  overflow: hidden;
+}
+.yours {
+  display: flex;
+  flex: 5.6 1 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px var(--side) 24px;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+.yours label {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.yours .hint {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--on-deep-soft);
+}
+.yours textarea {
+  flex: 1;
+  min-height: 180px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #6f9a80;
+  border-radius: 0;
+  background: #0c3521;
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre;
+  resize: none;
+  scrollbar-color: #6f9a80 transparent;
+}
+.yours.over textarea {
+  border: 3px dashed #f7b544;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #fff;
+  background: none;
+  font-weight: 650;
+}
+.actions button:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.actions #scan {
+  border-color: #f39200;
+  background: #f39200;
+  color: var(--ink);
+}
+.actions #scan:hover {
+  border-color: #f7b544;
+  background: #f7b544;
+}
+
+.eco {
+  container-type: size;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--fg);
+  transition: flex-grow 0.7s var(--ease);
+}
+.eco.open {
+  flex-grow: 8;
+}
+.spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0 0 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.spine:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.spine:focus-visible {
+  outline-offset: -5px;
+}
+.spine b,
+.spine code {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.spine b {
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.spine code {
+  font-size: 0.75rem;
+}
+@container (max-width: 47px) {
+  .spine code {
+    display: none;
+  }
+}
+.open .spine {
+  display: none;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100cqw;
+  height: 100%;
+  padding: 24px clamp(18px, 1.8vw, 30px) 0;
+  animation: arrive 0.7s var(--ease);
+}
+.settled .sheet {
+  animation: none;
+}
+@keyframes arrive {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.sheet h2 {
+  font-size: 1.75rem;
+}
+.sheet > p {
+  margin-top: 8px;
+}
+.sheet .verdict {
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.sheet .actions button {
+  border-color: currentColor;
+}
+.sheet .command {
+  margin-top: 20px;
+}
+.sheet .command button {
+  background: #fff;
+}
+.findings {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  scrollbar-color: currentColor transparent;
+}
+.findings li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid currentColor;
+}
+.findings b {
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.findings .severity {
+  align-self: start;
+  min-width: 5.6em;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+}
+.findings .critical,
+.findings .high {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.findings p {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+}
+.findings details {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+}
+.findings summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.findings details ul {
+  margin-top: 6px;
+}
+.findings details li {
+  display: block;
+  padding: 3px 0;
+  border: 0;
+}
+.after {
+  padding: 14px var(--side) 0;
+  max-width: 80em;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* --- Commands --- */
+.commands {
+  grid-template-columns: 4fr 4fr 5fr;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.commands > :nth-child(1) { background: #b4d56b; }
+.commands > :nth-child(2) { background: #f7b544; }
+.commands > :nth-child(3) { background: #8ccbee; }
+
+/* --- Ecosystems --- */
+.matrix {
+  width: 100%;
+  margin-top: 40px;
+  border-collapse: collapse;
+}
+.matrix th {
+  text-align: left;
+}
+.matrix thead th {
+  padding: 0 16px 10px;
+  font-weight: 650;
+}
+.matrix tbody th {
+  width: 18%;
+  min-width: 170px;
+  padding: 12px 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.matrix td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.matrix td code {
+  font-size: 0.8125rem;
+}
+.matrix .size {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.matrix thead .size {
+  white-space: normal;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* --- Exit codes --- */
+.codes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(24px, 3vw, 48px);
+  margin-top: 44px;
+}
+.codes dt {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.codes dt span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(4rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+}
+.codes dd {
+  margin-top: 8px;
+  color: var(--on-deep-soft);
+}
+
+/* --- Two-part bands --- */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.pair pre {
+  padding: 22px 24px;
+  background: var(--deep);
+  color: var(--on-deep);
+  font-size: 0.8125rem;
+}
+.pair p {
+  margin-top: 16px;
+  max-width: 36em;
+}
+.own {
+  background: #fbd48a;
+}
+
+.install {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  margin-top: 44px;
+}
+.install p {
+  margin-top: 10px;
+  max-width: 38em;
+}
+.install .command {
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .scanner {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  .yours {
+    flex: none;
+    height: 420px;
+  }
+  .eco {
+    container-type: inline-size;
+    flex: none;
+    transition: none;
+  }
+  .spine {
+    position: static;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+    min-height: 52px;
+    padding: 10px var(--side);
+  }
+  .spine b,
+  .spine code {
+    writing-mode: initial;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .spine b {
+    font-size: 1.1875rem;
+  }
+  .sheet {
+    height: auto;
+    padding-inline: var(--side);
+  }
+  .findings {
+    max-height: 70vh;
+  }
+  .codes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pair,
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .matrix,
+  .matrix tbody,
+  .matrix tr,
+  .matrix th,
+  .matrix td {
+    display: block;
+    width: auto;
+  }
+  .matrix tbody th {
+    width: auto;
+  }
+  .matrix thead {
+    display: none;
+  }
+  .matrix tr + tr {
+    margin-top: 20px;
+  }
+  .matrix td,
+  .matrix .size {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    padding: 8px 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .matrix td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+}
