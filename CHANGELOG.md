@@ -1,3 +1,9 @@
+## [1.19.1](https://github.com/maxgfr/package-checker.sh/compare/v1.19.0...v1.19.1) (2026-12-29)
+
+### Bug Fixes
+
+* **site:** word the result of a folder with one package ([b7ed95d](https://github.com/maxgfr/package-checker.sh/commit/b7ed95d954aa9ae31eb2e9a3e0aefd4075847dd4))
+
 ## [1.19.0](https://github.com/maxgfr/package-checker.sh/compare/v1.18.46...v1.19.0) (2026-12-29)
 
 ### Features
