@@ -1,4 +1,4 @@
-# generated: 2026-12-29T19:35:20Z
+# generated: 2026-12-30T04:52:42Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:composer/3f/pygmentize@>=0 <1.2?severity=high&ghsa=GHSA-77mv-mp2j-gxxh&source=osv
@@ -3976,6 +3976,7 @@ pkg:composer/librenms/librenms@>=0 <25.5.0?severity=low&ghsa=GHSA-hxw5-9cc5-cmw5
 pkg:composer/librenms/librenms@>=0 <25.7.0?severity=high&ghsa=GHSA-gq96-8w38-hhj2&cve=CVE-2025-54138&source=osv
 pkg:composer/librenms/librenms@>=0 <25.7.0?severity=moderate&ghsa=GHSA-86rg-8hc8-v82p&cve=CVE-2025-62365&source=osv
 pkg:composer/librenms/librenms@>=0 <25.8.0?severity=moderate&ghsa=GHSA-vxq6-8cwm-wj99&cve=CVE-2025-55296&source=osv
+pkg:composer/librenms/librenms@>=0 <26.11.0?severity=moderate&ghsa=GHSA-c6fm-453r-fqww&cve=CVE-2026-161964&source=osv
 pkg:composer/librenms/librenms@>=0 <26.2.0?severity=high&ghsa=GHSA-79q9-wc6p-cf92&cve=CVE-2026-26990&source=osv
 pkg:composer/librenms/librenms@>=0 <26.2.0?severity=high&ghsa=GHSA-h3rv-q4rq-pqcv&cve=CVE-2026-26988&source=osv
 pkg:composer/librenms/librenms@>=0 <26.2.0?severity=moderate&ghsa=GHSA-5pqf-54qp-32wx&cve=CVE-2026-26991&source=osv
@@ -12875,6 +12876,29 @@ pkg:composer/woocommerce/woocommerce@>=0 <3.6.5?severity=high&ghsa=GHSA-rcmf-88p
 pkg:composer/woocommerce/woocommerce@>=0 <4.7.0?severity=moderate&ghsa=GHSA-wwh8-v3j3-gxfw&cve=CVE-2020-29156&source=osv
 pkg:composer/woocommerce/woocommerce@>=0 <5.2.0?severity=moderate&ghsa=GHSA-mp46-7x6q-f28m&cve=CVE-2021-24323&source=osv
 pkg:composer/woocommerce/woocommerce@>=0 <6.6.0?severity=moderate&ghsa=GHSA-jwvf-28fg-g4xg&cve=CVE-2022-2099&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.3.0 <3.3.6?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.4.0 <3.4.8?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.5.0 <3.5.9?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.6.0 <3.6.6?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.7.0 <3.7.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.8.0 <3.8.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=3.9.0 <3.9.4?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.0.0 <4.0.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.1.0 <4.1.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.2.0 <4.2.3?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.3.0 <4.3.4?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.4.0 <4.4.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.5.0 <4.5.3?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.6.0 <4.6.3?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.7.0 <4.7.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.8.0 <4.8.1?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=4.9.0 <4.9.3?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.0.0 <5.0.1?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.1.0 <5.1.1?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.2.0 <5.2.3?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.3.0 <5.3.1?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.4.0 <5.4.2?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
+pkg:composer/woocommerce/woocommerce@>=5.5.0 <5.5.1?severity=moderate&ghsa=GHSA-7vx5-x39w-q24g&cve=CVE-2021-32790&source=osv
 pkg:composer/woocommerce/woocommerce@>=8.8.0 <8.8.5?severity=moderate&ghsa=GHSA-cv23-q6gh-xfrf&cve=CVE-2024-37297&source=osv
 pkg:composer/woocommerce/woocommerce@>=8.9.0 <8.9.3?severity=moderate&ghsa=GHSA-cv23-q6gh-xfrf&cve=CVE-2024-37297&source=osv
 pkg:composer/wp-cli/wp-cli@>=0.12.0 <2.5.0?severity=critical&ghsa=GHSA-rwgm-f83r-v3qj&cve=CVE-2021-29504&source=osv

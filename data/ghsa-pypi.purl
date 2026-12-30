@@ -1,4 +1,4 @@
-# generated: 2026-12-29T19:35:20Z
+# generated: 2026-12-30T04:52:42Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:pypi/abstractintegratedmodule@>=0 <0.8.2?severity=low&ghsa=GHSA-qmjv-pqjf-57mh&cve=CVE-2026-97384&source=ghsa
@@ -381,6 +381,7 @@ pkg:pypi/apache-airflow-providers-edge3@>=0 <2.0.0?severity=critical&ghsa=GHSA-6
 pkg:pypi/apache-airflow-providers-elasticsearch@>=0 <6.5.3?severity=moderate&ghsa=GHSA-g3jr-4jrm-jvqv&cve=CVE-2026-41018&source=ghsa
 pkg:pypi/apache-airflow-providers-fab@>=0 <1.5.2?severity=low&ghsa=GHSA-8863-4qmg-fr45&cve=CVE-2024-45033&source=ghsa
 pkg:pypi/apache-airflow-providers-fab@>=0 <3.6.4?severity=moderate&ghsa=GHSA-g283-w6fp-c4fc&cve=CVE-2026-46745&source=ghsa
+pkg:pypi/apache-airflow-providers-fab@>=0 <3.7.2?severity=high&ghsa=GHSA-fx25-85xr-cgxm&cve=CVE-2026-59245&source=ghsa
 pkg:pypi/apache-airflow-providers-fab@>=1.2.0 <1.2.2?severity=low&ghsa=GHSA-62qf-qm3g-fvcw&cve=CVE-2024-42447&source=ghsa
 pkg:pypi/apache-airflow-providers-ftp@>=0 <3.15.1?severity=high&ghsa=GHSA-fgch-86x8-fv43&cve=CVE-2026-49486&source=ghsa
 pkg:pypi/apache-airflow-providers-ftp@>=0 <3.7.0?severity=low&ghsa=GHSA-3gg8-mc87-cq3h&cve=CVE-2024-29733&source=ghsa
@@ -869,7 +870,6 @@ pkg:pypi/blacksheep@>=0 <2.4.6?severity=moderate&ghsa=GHSA-6pw3-h7xf-x4gp&cve=CV
 pkg:pypi/blazar-dashboard@>=0 <1.3.1?severity=moderate&ghsa=GHSA-939m-4xpw-v34v&cve=CVE-2020-26943&source=ghsa
 pkg:pypi/blazar-dashboard@>=2.0.0 <2.0.1?severity=moderate&ghsa=GHSA-939m-4xpw-v34v&cve=CVE-2020-26943&source=ghsa
 pkg:pypi/blazar-dashboard@>=3.0.0 <3.0.1?severity=moderate&ghsa=GHSA-939m-4xpw-v34v&cve=CVE-2020-26943&source=ghsa
-pkg:pypi/bleach@6.3.0?severity=moderate&ghsa=GHSA-g75f-g53v-794x&source=ghsa
 pkg:pypi/bleach@>=0 <3.1.1?severity=moderate&ghsa=GHSA-q65m-pv3f-wr5r&cve=CVE-2020-6802&source=ghsa
 pkg:pypi/bleach@>=0 <3.1.2?severity=moderate&ghsa=GHSA-m6xf-fq7q-8743&cve=CVE-2020-6816&source=ghsa
 pkg:pypi/bleach@>=0 <3.1.4?severity=high&ghsa=GHSA-vqhp-cxgc-6wmm&cve=CVE-2020-6817&source=ghsa
@@ -877,6 +877,7 @@ pkg:pypi/bleach@>=0 <3.3.0?severity=moderate&ghsa=GHSA-vv2x-vrpj-qqpq&cve=CVE-20
 pkg:pypi/bleach@>=0 <6.4.0?severity=low&ghsa=GHSA-8rfp-98v4-mmr6&source=ghsa
 pkg:pypi/bleach@>=0 <6.4.0?severity=moderate&ghsa=GHSA-gj48-438w-jh9v&source=ghsa
 pkg:pypi/bleach@>=2.1.0 <2.1.3?severity=critical&ghsa=GHSA-m9mq-p2f9-cfqv&cve=CVE-2018-7753&source=ghsa
+pkg:pypi/bleach@>=6.3.0 <=6.4.0?severity=moderate&ghsa=GHSA-g75f-g53v-794x&source=ghsa
 pkg:pypi/blender-mcp@>=0 <1.6.5?severity=moderate&ghsa=GHSA-4h8q-hh2j-755w&cve=CVE-2026-66004&source=ghsa
 pkg:pypi/blosc2@>=0 <0.1.7?severity=high&ghsa=GHSA-8c7c-2c8j-3xfp&cve=CVE-2020-29367&source=ghsa
 pkg:pypi/bodhi@>=0 <2.9.1?severity=moderate&ghsa=GHSA-h896-6hcp-gj6c&cve=CVE-2017-1002152&source=ghsa
@@ -5949,6 +5950,7 @@ pkg:pypi/pyanyapi@>=0 <0.6.1?severity=critical&ghsa=GHSA-vg8g-jpm9-jh8r&cve=CVE-
 pkg:pypi/pyarrow@>=0.12.0 <0.15.1?severity=high&ghsa=GHSA-cjw4-2w9r-r8mv&cve=CVE-2019-12410&source=ghsa
 pkg:pypi/pyarrow@>=0.14.0 <0.15.1?severity=high&ghsa=GHSA-8cw2-jv5c-c825&cve=CVE-2019-12408&source=ghsa
 pkg:pypi/pyarrow@>=0.14.0 <14.0.1?severity=critical&ghsa=GHSA-5wvp-7f3h-6wmm&cve=CVE-2023-47248&source=ghsa
+pkg:pypi/pyarrow@>=0.14.0 <26.0.1?severity=critical&ghsa=GHSA-9v8h-qqgm-4m35&cve=CVE-2026-111497&source=ghsa
 pkg:pypi/pyarrow@>=15.0.0 <23.0.1?severity=high&ghsa=GHSA-rgxp-2hwp-jwgg&cve=CVE-2026-25087&source=ghsa
 pkg:pypi/pyasn1@>=0 <0.6.3?severity=high&ghsa=GHSA-jr27-m4p2-rc6r&cve=CVE-2026-30922&source=ghsa
 pkg:pypi/pyasn1@>=0 <0.6.4?severity=high&ghsa=GHSA-8ppf-4f7h-5ppj&cve=CVE-2026-59885&source=ghsa
@@ -6324,6 +6326,7 @@ pkg:pypi/python-apt@>=1.7.0 <1.9.0ubuntu1.2?severity=moderate&ghsa=GHSA-pj65-3pf
 pkg:pypi/python-apt@>=1.7.0 <1.9.0ubuntu1.2?severity=moderate&ghsa=GHSA-rp8m-h266-53jh&cve=CVE-2019-15795&source=ghsa
 pkg:pypi/python-apt@>=1.9.1 <1.9.5?severity=moderate&ghsa=GHSA-pj65-3pf6-c5q4&cve=CVE-2019-15796&source=ghsa
 pkg:pypi/python-arango-async@>=0 <1.2.4?severity=high&ghsa=GHSA-x376-cmxx-85c7&cve=CVE-2026-161175&source=ghsa
+pkg:pypi/python-arango@>=7.6.1 <8.3.4?severity=high&ghsa=GHSA-p3g4-mcgr-866r&cve=CVE-2026-161190&source=ghsa
 pkg:pypi/python-bugzilla@>=0 <0.9.0?severity=high&ghsa=GHSA-2q4h-27m7-rj67&cve=CVE-2013-2191&source=ghsa
 pkg:pypi/python-cjson@>=0 <1.0.5.1?severity=moderate&ghsa=GHSA-cqmh-mpx2-g633&cve=CVE-2010-1666&source=ghsa
 pkg:pypi/python-cjson@>=0 <1.1.0?severity=moderate&ghsa=GHSA-95jp-77w6-qj52&cve=CVE-2009-4924&source=ghsa
@@ -11421,6 +11424,7 @@ pkg:pypi/unstructured@>=0 <0.24.1?severity=moderate&ghsa=GHSA-v5mq-3xhg-98m9&cve
 pkg:pypi/unstructured@>=0.4.7 <0.24.0?severity=critical&ghsa=GHSA-4mvj-m6j5-pmf7&cve=CVE-2026-71428&source=ghsa
 pkg:pypi/untangle@>=0 <1.2.1?severity=high&ghsa=GHSA-7xr3-6ggc-wc9p&cve=CVE-2022-33977&source=ghsa
 pkg:pypi/untangle@>=0 <1.2.1?severity=high&ghsa=GHSA-f83q-2cp7-qrjg&cve=CVE-2022-31471&source=ghsa
+pkg:pypi/uproot@>=0 <5.7.5?severity=high&ghsa=GHSA-6946-mq52-g438&cve=CVE-2026-9147&source=ghsa
 pkg:pypi/upsonic@>=0 <0.56.0?severity=low&ghsa=GHSA-8jf4-fcjr-68c2&cve=CVE-2025-6278&source=ghsa
 pkg:pypi/upsonic@>=0 <0.56.0?severity=low&ghsa=GHSA-rpfv-46xj-5984&cve=CVE-2025-6279&source=ghsa
 pkg:pypi/upsonic@>=0 <0.72.0?severity=critical&ghsa=GHSA-cw73-5f7h-m4gv&cve=CVE-2026-30625&source=ghsa

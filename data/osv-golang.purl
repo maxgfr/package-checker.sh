@@ -1,4 +1,4 @@
-# generated: 2026-12-29T19:35:20Z
+# generated: 2026-12-30T04:52:42Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=osv
@@ -943,6 +943,7 @@ pkg:golang/github.com/Shopify/ejson2env/v2@>=0 <2.0.8?severity=moderate&ghsa=GHS
 pkg:golang/github.com/Shopify/ejson2env/v2@>=0 <2.0.8?severity=unknown&ghsa=GHSA-2c47-m757-32g6&cve=CVE-2025-48069&id=GO-2025-3702&source=osv
 pkg:golang/github.com/Shopify/ejson2env@>=0 <2.0.8?severity=moderate&ghsa=GHSA-2c47-m757-32g6&cve=CVE-2025-48069&source=osv&fixed=
 pkg:golang/github.com/Shopify/ejson2env@>=0?severity=unknown&ghsa=GHSA-2c47-m757-32g6&cve=CVE-2025-48069&id=GO-2025-3702&source=osv
+pkg:golang/github.com/SigNoz/signoz@>=0 <0.133.0?severity=moderate&ghsa=GHSA-3vgg-7h5g-62mm&cve=CVE-2026-57956&source=osv
 pkg:golang/github.com/SpectoLabs/hoverfly@>=0 <1.10.3?severity=high&ghsa=GHSA-6xx4-x46f-f897&cve=CVE-2024-45388&source=osv
 pkg:golang/github.com/SpectoLabs/hoverfly@>=0 <1.10.3?severity=unknown&ghsa=GHSA-6xx4-x46f-f897&cve=CVE-2024-45388&id=GO-2024-3108&source=osv
 pkg:golang/github.com/SpectoLabs/hoverfly@>=0 <1.12.0?severity=high&ghsa=GHSA-jxmr-2h4q-rhxp&cve=CVE-2025-54376&source=osv
@@ -1117,6 +1118,7 @@ pkg:golang/github.com/anchore/syft@>=0.69.0 <0.70.0?severity=moderate&ghsa=GHSA-
 pkg:golang/github.com/anchore/syft@>=0.69.0 <0.70.0?severity=unknown&ghsa=GHSA-jp7v-3587-2956&cve=CVE-2023-24827&id=GO-2023-1533&source=osv
 pkg:golang/github.com/andreimarcu/linx-server@>=0 <=2.3.8?severity=high&ghsa=GHSA-g743-m6x3-v6wm&cve=CVE-2026-50879&source=osv
 pkg:golang/github.com/andreimarcu/linx-server@>=0?severity=unknown&ghsa=GHSA-g743-m6x3-v6wm&cve=CVE-2026-50879&id=GO-2026-6297&source=osv
+pkg:golang/github.com/andybalholm/brotli@>=0 <1.2.7?severity=low&ghsa=GHSA-c9gr-gmg4-2vqv&cve=CVE-2026-111497&source=osv
 pkg:golang/github.com/andybalholm/brotli@>=0 <1.2.7?severity=unknown&ghsa=GHSA-9v8h-qqgm-4m35&cve=CVE-2026-111497&id=GO-2026-6888&source=osv
 pkg:golang/github.com/ansible-semaphore/semaphore@>=0 <2.8.89?severity=critical&ghsa=GHSA-pmhg-cmjc-3875&cve=CVE-2023-28609&source=osv
 pkg:golang/github.com/ansible-semaphore/semaphore@>=0 <=2.8.90?severity=high&ghsa=GHSA-3r32-cp7v-5wq4&cve=CVE-2023-39059&source=osv
@@ -6476,6 +6478,7 @@ pkg:golang/github.com/grafana/loki/v3@>=0 <3.6.4?severity=moderate&ghsa=GHSA-497
 pkg:golang/github.com/grafana/loki/v3@>=0 <3.6.4?severity=unknown&ghsa=GHSA-497x-rrr9-68jp&cve=CVE-2026-21726&id=GO-2026-5115&source=osv
 pkg:golang/github.com/grafana/loki@>=0 <2.3.0?severity=moderate&ghsa=GHSA-grj5-8x6q-hc9q&cve=CVE-2021-36156&source=osv
 pkg:golang/github.com/grafana/loki@>=0?severity=unknown&ghsa=GHSA-497x-rrr9-68jp&cve=CVE-2026-21726&id=GO-2026-5115&source=osv
+pkg:golang/github.com/grafana/mcp-grafana@>=0 <0.17.2?severity=high&ghsa=GHSA-7cfp-pmw3-4j7r&cve=CVE-2026-15583&source=osv
 pkg:golang/github.com/grafana/pyroscope@>=0 <1.15.2?severity=critical&ghsa=GHSA-m9hq-h476-h2g8&cve=CVE-2025-41118&source=osv
 pkg:golang/github.com/grafana/pyroscope@>=0 <1.15.2?severity=unknown&ghsa=GHSA-m9hq-h476-h2g8&cve=CVE-2025-41118&id=GO-2026-5501&source=osv
 pkg:golang/github.com/grafana/pyroscope@>=1.16.0 <1.16.1?severity=critical&ghsa=GHSA-m9hq-h476-h2g8&cve=CVE-2025-41118&source=osv
@@ -15321,18 +15324,40 @@ pkg:golang/go.opentelemetry.io/otel/baggage@>=1.41.0 <1.42.0?severity=moderate&g
 pkg:golang/go.opentelemetry.io/otel/baggage@>=1.43.0 <1.44.0?severity=moderate&ghsa=GHSA-5wrp-cwcj-q835&cve=CVE-2026-41178&source=osv
 pkg:golang/go.opentelemetry.io/otel/bridge/opentracing@>=0.11.0 <1.45.0?severity=moderate&ghsa=GHSA-42cj-99w8-cp2p&cve=CVE-2026-45404&source=osv
 pkg:golang/go.opentelemetry.io/otel/bridge/opentracing@>=0.11.0 <1.45.0?severity=unknown&ghsa=GHSA-42cj-99w8-cp2p&cve=CVE-2026-45404&id=GO-2026-6258&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/internal/retry@>=1.3.0 <=1.17.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@>=0 <0.21.0?severity=moderate&ghsa=GHSA-w34q-cm8f-9c5x&cve=CVE-2026-81871&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@>=0 <0.21.0?severity=unknown&ghsa=GHSA-w34q-cm8f-9c5x&cve=CVE-2026-81871&id=GO-2026-6508&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@>=0 <0.24.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@>=0.5.0 <0.24.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@>=0.5.0 <0.24.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@>=0 <0.19.0?severity=moderate&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@>=0 <0.19.0?severity=unknown&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&id=GO-2026-4985&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@>=0 <0.24.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@>=0.2.0-alpha <0.24.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@>=0.2.0-alpha <0.24.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@>=0 <1.48.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@>=0.21.0 <1.48.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@>=0.34.0 <1.48.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@>=0 <1.43.0?severity=moderate&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@>=0 <1.43.0?severity=unknown&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&id=GO-2026-4985&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@>=0 <1.48.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@>=0.26.0 <1.48.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@>=0.34.0 <1.48.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric@>=0.21.0 <0.26.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv&fixed=
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@>=0 <1.48.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@>=1.0.0-RC1 <1.48.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@>=1.11.2 <1.48.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@>=1.5.0 <1.45.0?severity=low&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@>=1.5.0 <1.45.0?severity=unknown&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&id=GO-2026-6505&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=0 <1.43.0?severity=moderate&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=0 <1.43.0?severity=unknown&ghsa=GHSA-w8rr-5gcm-pp58&cve=CVE-2026-39882&id=GO-2026-4985&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=0 <1.48.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=1.0.0-RC2 <1.48.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=1.11.2 <1.48.0?severity=moderate&ghsa=GHSA-g3pw-h497-xqr9&cve=CVE-2026-162195&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=1.5.0 <1.45.0?severity=low&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@>=1.5.0 <1.45.0?severity=unknown&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&id=GO-2026-6505&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@>=0 <1.48.0?severity=moderate&ghsa=GHSA-49pp-h3pg-v763&cve=CVE-2026-162188&source=osv
+pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@>=1.0.0-RC1 <1.3.0?severity=moderate&ghsa=GHSA-fjhj-hvgg-j937&cve=CVE-2026-162186&source=osv&fixed=
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@>=1.5.0 <1.45.0?severity=low&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@>=1.5.0 <1.45.0?severity=unknown&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&id=GO-2026-6505&source=osv
 pkg:golang/go.opentelemetry.io/otel/exporters/zipkin@>=1.5.0 <1.45.0?severity=low&ghsa=GHSA-8wmf-6v46-5gfg&cve=CVE-2026-81870&source=osv

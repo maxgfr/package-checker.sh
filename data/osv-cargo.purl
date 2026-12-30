@@ -1,4 +1,4 @@
-# generated: 2026-12-29T19:35:20Z
+# generated: 2026-12-30T04:52:42Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -849,6 +849,7 @@ pkg:cargo/bronzedb-protocol@>=0 <=0.1.0?severity=critical&ghsa=GHSA-jv2r-jx6q-89
 pkg:cargo/bronzedb-protocol@>=0 <=0.1.0?severity=high&ghsa=GHSA-5phc-849h-vcxg&cve=CVE-2021-45682&source=osv
 pkg:cargo/bronzedb-protocol@>=0.0.0-0?severity=unknown&ghsa=GHSA-5phc-849h-vcxg&cve=CVE-2021-45682&id=RUSTSEC-2021-0084&source=osv
 pkg:cargo/brotli-sys@>=0.0.0-0?severity=unknown&ghsa=GHSA-5v8v-66v8-mwm7&cve=CVE-2020-36846&id=RUSTSEC-2021-0131&source=osv
+pkg:cargo/brotlic-sys@>=0 <0.2.3?severity=critical&ghsa=GHSA-764j-84wf-2r33&source=osv
 pkg:cargo/bsr58@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0677&source=osv
 pkg:cargo/bsv-rs@>=0.0.0-0 <0.8.5?severity=high&ghsa=GHSA-j8hr-pjhm-6h27&id=RUSTSEC-2026-0500&source=osv
 pkg:cargo/bsv-rs@>=0.0.0-0 <0.8.5?severity=moderate&ghsa=GHSA-j8hr-pjhm-6h27&id=RUSTSEC-2026-0498&source=osv
@@ -4254,6 +4255,8 @@ pkg:cargo/z3@>=0.0.0-0 <0.21.0?severity=unknown&id=RUSTSEC-2026-0295&source=osv
 pkg:cargo/z3@>=0.14.0 <0.25.1?severity=unknown&id=RUSTSEC-2026-0725&source=osv
 pkg:cargo/zaino-state@>=0 <0.4.1?severity=moderate&ghsa=GHSA-3whf-vgf2-9w6g&source=osv
 pkg:cargo/zbus@>=0.0.0-0 <5.19.1?severity=moderate&ghsa=GHSA-pw6x-mf6v-82h4&id=RUSTSEC-2026-0724&source=osv
+pkg:cargo/zbus@>=0.0.0-0 <5.19.2?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0740&source=osv
+pkg:cargo/zbus@>=6.0.0-0 <6.10.0?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0740&source=osv
 pkg:cargo/zbus@>=6.0.0-0 <6.9.0?severity=moderate&ghsa=GHSA-pw6x-mf6v-82h4&id=RUSTSEC-2026-0724&source=osv
 pkg:cargo/zbus_polkit@>=0.0.0-0 <5.1.0?severity=unknown&cve=CVE-2026-78422&id=RUSTSEC-2026-0278&source=osv
 pkg:cargo/zcash_primitives@>=0 <0.28.0?severity=critical&ghsa=GHSA-ww9q-8r59-xv46&cve=CVE-2026-54496&source=osv
@@ -4388,3 +4391,4 @@ pkg:cargo/zstd@>=0.1.1 <0.4.10?severity=unknown&id=RUSTSEC-2026-0393&source=osv
 pkg:cargo/zstd@>=0.13.2 <0.13.4?severity=unknown&id=RUSTSEC-2026-0391&source=osv
 pkg:cargo/zstd@>=0.14.0-0 <0.14.3?severity=unknown&id=RUSTSEC-2026-0391&source=osv
 pkg:cargo/zstd@>=0.4.22 <0.8.0?severity=unknown&id=RUSTSEC-2026-0392&source=osv
+pkg:cargo/zvariant@>=0.0.0-0 <5.15.2?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0741&source=osv
