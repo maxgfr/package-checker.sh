@@ -1,7 +1,9 @@
 // Read a local folder: only its lockfiles are opened, and nothing leaves the page.
-import { isSkipped, isWanted } from './project.js';
+import { isCopy, isSkipped, isWanted } from './project.js';
 
 const AT_ONCE = 24;
+// Files of a list looked at before the page gets a turn to draw.
+const SLICE = 5000;
 
 const fromHandle = (handle) => ({
   name: handle.name,
@@ -34,7 +36,7 @@ const fromEntry = (entry) => ({
 export const dropped = (transfer) =>
   [...transfer.items].map((item) => item.webkitGetAsEntry?.()).filter(Boolean).map(fromEntry);
 
-export const canPick = 'showDirectoryPicker' in window;
+export const canPick = 'showDirectoryPicker' in globalThis;
 
 /** Ask for a folder; null when the visitor closes the dialog. */
 export async function pick() {
@@ -46,14 +48,17 @@ export async function pick() {
   }
 }
 
-/** Every file worth reading below a folder: {files: [{path, text}], unread: [path]}. */
+/** Every file worth reading below a folder: {files: [{path, text}], unread: [path], copies: [path]}. */
 export async function readFolder(root, { stopped, progress }) {
   const wanted = [];
   const unread = [];
-  let queue = [{ node: root, path: '' }];
+  const copies = [];
+  let folders = 0;
+  const queue = [{ node: root, path: '' }];
   while (queue.length && !stopped()) {
+    const batch = queue.splice(0, AT_ONCE);
     const listed = await Promise.all(
-      queue.splice(0, AT_ONCE).map(async ({ node, path }) => {
+      batch.map(async ({ node, path }) => {
         try {
           return (await node.list()).map((child) => ({ node: child, path: path ? `${path}/${child.name}` : child.name }));
         } catch {
@@ -62,24 +67,40 @@ export async function readFolder(root, { stopped, progress }) {
         }
       }),
     );
+    const added = [];
     for (const child of listed.flat()) {
       if (child.node.folder) {
-        if (!isSkipped(child.path)) queue.push(child);
-      } else if (isWanted(child.path)) wanted.push(child);
+        if (isCopy(child.path)) copies.push(child.path);
+        else if (!isSkipped(child.path)) queue.push(child);
+      } else if (isWanted(child.path)) {
+        wanted.push(child);
+        added.push(child.path);
+      }
     }
-    progress(wanted.length);
+    folders += batch.length;
+    progress({ folders, found: wanted.length, added });
   }
-  return { files: await readAll(wanted.map(({ node, path }) => ({ path, file: node.file })), stopped), unread };
+  return { files: await readAll(wanted.map(({ node, path }) => ({ path, file: node.file })), stopped), unread, copies };
 }
 
-/** The same for browsers that hand over the whole list of files. */
-export async function readList(list, { stopped }) {
-  const inside = [...list].map((file) => ({ path: file.webkitRelativePath.replace(/^[^/]+\//, ''), file: async () => file }));
-  const wanted = inside.filter(({ path }) => {
+/** The same for browsers that hand over the whole list of files, installed packages included. */
+export async function readList(list, { stopped, progress }) {
+  const wanted = [];
+  const copies = new Set();
+  for (let i = 0; i < list.length && !stopped(); i++) {
+    if (i && i % SLICE === 0) await new Promise((resolve) => setTimeout(resolve));
+    const file = list[i];
+    const path = file.webkitRelativePath.replace(/^[^/]+\//, '');
+    if (!isWanted(path)) continue;
     const parts = path.split('/');
-    return isWanted(path) && !parts.some((_, i) => i && isSkipped(parts.slice(0, i).join('/')));
-  });
-  return { files: await readAll(wanted, stopped), unread: [] };
+    const above = parts.slice(1).map((_, depth) => parts.slice(0, depth + 1).join('/'));
+    if (above.some(isSkipped)) continue;
+    const copy = above.find(isCopy);
+    if (copy) copies.add(copy);
+    else wanted.push({ path, file: async () => file });
+  }
+  progress({ found: wanted.length, added: wanted.map(({ path }) => path) });
+  return { files: await readAll(wanted, stopped), unread: [], copies: [...copies] };
 }
 
 async function readAll(wanted, stopped) {

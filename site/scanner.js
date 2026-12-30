@@ -3,7 +3,7 @@
 import { compareVersions, inRange, order } from './versions.js';
 
 export { compareVersions } from './versions.js';
-export { isLockfile, parseLockfile } from './lockfiles.js';
+export { ecosystemOf, isLockfile, parseLockfile } from './lockfiles.js';
 
 export const ECOSYSTEMS = ['npm', 'pypi', 'golang', 'cargo', 'gem', 'composer', 'maven', 'nuget', 'pub', 'hex', 'swift', 'githubactions'];
 export const FEEDS = Object.fromEntries(ECOSYSTEMS.map((id) => [id, id === 'npm' ? 'ghsa.purl' : `ghsa-${id}.purl`]));

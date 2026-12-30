@@ -10,6 +10,9 @@ const SKIPPED = [
 /** Installed packages, caches and build output: never opened. */
 export const isSkipped = (path) => SKIPPED.some((name) => path === name || path.endsWith(`/${name}`));
 
+/** Checkouts that coding agents make of the same repository: not opened, but named in the report. */
+export const isCopy = (path) => path === '.claude/worktrees' || path.endsWith('/.claude/worktrees');
+
 const base = (path) => path.slice(path.lastIndexOf('/') + 1);
 const folder = (path) => path.slice(0, Math.max(path.lastIndexOf('/'), 0));
 

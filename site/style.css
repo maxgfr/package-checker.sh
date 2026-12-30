@@ -33,6 +33,10 @@
   padding: 24px var(--side) 24px;
   background: var(--deep);
   color: var(--on-deep);
+  transition: flex-grow 0.7s var(--ease);
+}
+.asking .yours {
+  flex-grow: 9;
 }
 .single,
 .project {
@@ -62,6 +66,136 @@
   font-weight: 650;
   line-height: 1.35;
 }
+.project h2:focus {
+  outline: none;
+}
+.project .detail,
+.project .problem {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--on-deep-soft);
+}
+.project .problem {
+  color: #f7b544;
+  font-weight: 650;
+}
+
+/* Reading a folder: the steps, and a bar that keeps moving. */
+.bar {
+  flex: none;
+  height: 6px;
+  margin-top: 20px;
+  overflow: hidden;
+  background: #3c6e54;
+}
+.bar::before {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: #f39200;
+  animation: slide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes slide {
+  to {
+    transform: translateX(186%);
+  }
+}
+.steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  position: relative;
+  padding: 0 0 16px 30px;
+  color: var(--on-deep-soft);
+  line-height: 1.35;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #6f9a80;
+}
+.steps b {
+  font-weight: 400;
+}
+.steps span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.steps [aria-current] b {
+  color: #fff;
+  font-weight: 650;
+}
+.steps [aria-current]::before {
+  border-color: #f39200;
+  background: #f39200;
+}
+.steps .done::before {
+  top: 2px;
+  left: 5px;
+  width: 7px;
+  height: 14px;
+  border-width: 0 3px 3px 0;
+  border-color: #b4d56b;
+  transform: rotate(45deg);
+}
+
+/* Browsers that cannot open a folder bit by bit ask for a drop. */
+.target {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 2px dashed #6f9a80;
+  text-align: center;
+  text-wrap: balance;
+}
+.target .verdict {
+  margin-top: 18px;
+}
+.target .verdict + p {
+  margin-top: 8px;
+  max-width: 26em;
+  font-size: 0.9375rem;
+  color: var(--on-deep-soft);
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.tally li {
+  padding: 2px 9px;
+  border: 1px solid #6f9a80;
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.tally .critical {
+  border-color: #f39200;
+  background: #f39200;
+  color: var(--ink);
+}
+.tally .high {
+  border-color: #fbd48a;
+  background: #fbd48a;
+  color: var(--ink);
+}
 .report {
   flex: 1;
   min-height: 0;
@@ -72,6 +206,20 @@
 .report h3 {
   font-size: 1rem;
   letter-spacing: 0;
+}
+.report details {
+  margin-top: 20px;
+}
+.report summary {
+  width: fit-content;
+  padding: 4px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.report details p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--on-deep-soft);
 }
 .report ul + h3 {
   margin-top: 24px;
@@ -109,8 +257,22 @@
   scrollbar-color: #6f9a80 transparent;
 }
 .yours.over {
-  outline: 4px dashed #f7b544;
-  outline-offset: -10px;
+  position: relative;
+}
+.yours.over::after {
+  content: "Drop to scan";
+  position: absolute;
+  z-index: 1;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  /* The drag stays on what lies below. */
+  pointer-events: none;
+  border: 4px dashed #f39200;
+  background: var(--deep);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .actions {
   display: flex;
@@ -146,7 +308,7 @@
   min-width: 0;
   background: var(--bg);
   color: var(--fg);
-  transition: flex-grow 0.7s var(--ease);
+  transition: flex-grow 0.7s var(--ease), background-color 0.5s var(--ease), color 0.5s var(--ease);
 }
 .eco.open {
   flex-grow: 8;
@@ -187,8 +349,44 @@
 }
 /* A whole folder: the ecosystems it uses keep their colour and show a count. */
 .whole .absent:not(.open) {
+  flex-grow: 0.6;
+}
+.whole .absent:not(.open),
+.looking .eco:not(.found) {
   background: #dbe2e4;
   color: var(--soft);
+}
+.looking .spine {
+  cursor: default;
+}
+/* The search goes over the columns that have not been met yet. */
+.looking .eco:not(.found)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: sweep 1.8s linear infinite;
+}
+.looking .eco:nth-of-type(2)::before { animation-delay: 0.09s; }
+.looking .eco:nth-of-type(3)::before { animation-delay: 0.18s; }
+.looking .eco:nth-of-type(4)::before { animation-delay: 0.27s; }
+.looking .eco:nth-of-type(5)::before { animation-delay: 0.36s; }
+.looking .eco:nth-of-type(6)::before { animation-delay: 0.45s; }
+.looking .eco:nth-of-type(7)::before { animation-delay: 0.54s; }
+.looking .eco:nth-of-type(8)::before { animation-delay: 0.63s; }
+.looking .eco:nth-of-type(9)::before { animation-delay: 0.72s; }
+.looking .eco:nth-of-type(10)::before { animation-delay: 0.81s; }
+.looking .eco:nth-of-type(11)::before { animation-delay: 0.9s; }
+.looking .eco:nth-of-type(12)::before { animation-delay: 0.99s; }
+@keyframes sweep {
+  15% {
+    opacity: 0.75;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
 }
 .count {
   position: absolute;

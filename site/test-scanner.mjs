@@ -7,6 +7,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, stat
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFolder, readList } from './folder.js';
 import { byEcosystem, isSkipped, isWanted, readProject, scanFiles } from './project.js';
 import { SAMPLES } from './samples.js';
 import { compareVersions, ECOSYSTEMS, FEEDS, parseFeed, parseLockfile, scan } from './scanner.js';
@@ -143,6 +144,37 @@ for (const [from, to] of [
 }
 writeFileSync(join(tree, 'yarn.lock'), '<html>Not found</html>');
 cases.push(() => folder('a folder with skipped parts', tree, ['.github/workflows/ci.yml', 'yarn.lock']));
+
+// What the page opens in a folder, whichever way the browser hands it over.
+const layout = [
+  'package.json', 'pnpm-lock.yaml', 'src/index.ts', 'node_modules/a/package.json', 'packages/app/package.json',
+  'packages/app/node_modules/b/yarn.lock', '.claude/worktrees/one/pnpm-lock.yaml', 'inner/.claude/worktrees/two/yarn.lock',
+];
+const opened = [];
+const nodeAt = (path) => ({
+  name: path.slice(path.lastIndexOf('/') + 1),
+  folder: !layout.includes(path),
+  async list() {
+    opened.push(path);
+    const inside = path ? `${path}/` : '';
+    const names = new Set(layout.filter((file) => file.startsWith(inside)).map((file) => file.slice(inside.length).split('/')[0]));
+    return [...names].map((name) => nodeAt(inside + name));
+  },
+  file: async () => ({ text: async () => path }),
+});
+const options = { stopped: () => false, progress() {} };
+const listed = layout.map((path) => ({ webkitRelativePath: `root/${path}`, text: async () => path }));
+for (const [label, { files, copies }] of [
+  ['walked', await readFolder(nodeAt(''), options)],
+  ['listed by the browser', await readList(listed, options)],
+]) {
+  const read = files.map(({ path }) => path).join();
+  const right = read === 'package.json,packages/app/package.json,pnpm-lock.yaml'
+    && copies.sort().join() === '.claude/worktrees,inner/.claude/worktrees'
+    && !opened.some((path) => /node_modules|worktrees/.test(path));
+  if (!right) failures++;
+  console.log(`${right ? 'ok  ' : 'FAIL'} a folder ${label}: read ${read}, skipped ${copies.join()}`);
+}
 
 // Versions at and around the bounds of the feed's own ranges.
 const nudge = (version) =>

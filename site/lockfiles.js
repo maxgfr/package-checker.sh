@@ -447,6 +447,9 @@ function find(path) {
 /** Does script.sh scan a file of this name? */
 export const isLockfile = (path) => find(path) !== undefined;
 
+/** The ecosystem that a path belongs to, told before the file is read. */
+export const ecosystemOf = (path) => find(path)?.[0];
+
 /** A file name for a pasted text, from what it contains. */
 function guess(text) {
   if (/^\s*\{/.test(text)) {

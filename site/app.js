@@ -1,7 +1,7 @@
 import { canPick, dropped, pick, readFolder, readList } from './folder.js';
 import { byEcosystem, readProject, scanFiles } from './project.js';
 import { SAMPLES } from './samples.js';
-import { FEEDS, isLockfile, parseFeed, parseLockfile } from './scanner.js';
+import { ecosystemOf, FEEDS, isLockfile, parseFeed, parseLockfile, SEVERITIES } from './scanner.js';
 
 const FEED_URL = 'https://raw.githubusercontent.com/maxgfr/package-checker.sh/main/data/';
 
@@ -36,11 +36,13 @@ document.addEventListener('click', async (event) => {
 // --- Advisories ------------------------------------------------------------
 
 const feeds = new Map();
+// A stalled download becomes an error that offers to try again.
+const FEED_TIMEOUT = 60_000;
 
 /** The feed script.sh loads too, downloaded once per ecosystem. */
 function loadFeed(ecosystem) {
   if (!feeds.has(ecosystem)) {
-    const feed = fetch(FEED_URL + FEEDS[ecosystem]).then(async (response) => {
+    const feed = fetch(FEED_URL + FEEDS[ecosystem], { signal: AbortSignal.timeout(FEED_TIMEOUT) }).then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return parseFeed(await response.text());
     });
@@ -53,6 +55,7 @@ function loadFeed(ecosystem) {
 // --- Columns ---------------------------------------------------------------
 
 const scanner = $('.scanner');
+const drop = $('.yours');
 const single = $('.single');
 const project = $('.project');
 const input = $('#lockfile');
@@ -61,14 +64,18 @@ const status = $('#status');
 const columnOf = (id) => $(`.eco[data-eco="${id}"]`, scanner);
 const nameOf = (id) => $('.spine b', columnOf(id)).textContent;
 
+function closeSheets() {
+  for (const column of $$('.eco', scanner)) {
+    column.classList.remove('open', 'settled');
+    $('.sheet', column)?.remove();
+  }
+}
+
 /** Open a column on a fresh sheet; the same column keeps its place. */
 function openSheet(id) {
   const column = columnOf(id);
   const same = column.classList.contains('open');
-  for (const other of $$('.eco', scanner)) {
-    other.classList.remove('open', 'settled');
-    $('.sheet', other)?.remove();
-  }
+  closeSheets();
   column.classList.add('open');
   column.classList.toggle('settled', same);
   const sheet = element('div', null, 'sheet');
@@ -186,11 +193,12 @@ function useSample(id) {
 function showSingle() {
   run++;
   opened = null;
+  loading = false;
   single.hidden = false;
   project.hidden = true;
-  scanner.classList.remove('whole');
+  scanner.classList.remove('whole', 'looking', 'asking');
   for (const column of $$('.eco', scanner)) {
-    column.classList.remove('absent');
+    column.classList.remove('absent', 'found');
     $('.count', column)?.remove();
     $('.spine', column).removeAttribute('aria-label');
   }
@@ -200,51 +208,123 @@ function showSingle() {
 
 // The folder on screen: {name, results: Map(ecosystem -> result)}.
 let opened = null;
+// While a folder is read, the columns have nothing to show yet.
+let loading = false;
 
-async function scanFolder(name, read) {
-  showSingle();
-  const current = run;
-  const stopped = () => current !== run;
-  single.hidden = true;
-  project.hidden = false;
-  const summary = element('p', 'Looking for lockfiles…', 'verdict');
-  const leave = button('Back to one file', () => {
+const leaveButton = (text) =>
+  button(text, () => {
     showSingle();
     useSample('npm');
     $('#folder').focus();
   });
-  project.replaceChildren(element('h2', name), summary, actions(leave));
-  status.textContent = `Reading the folder ${name}.`;
 
-  const { files, unread } = await read({
+/** Put a title and its content in place of the text area. */
+function showPanel(title, ...content) {
+  showSingle();
+  closeSheets();
+  single.hidden = true;
+  project.hidden = false;
+  const heading = element('h2', title);
+  heading.tabIndex = -1;
+  project.replaceChildren(heading, ...content);
+  heading.focus({ preventScroll: true });
+  // On a narrow screen the panel may be far above the column in view.
+  drop.scrollIntoView({ block: 'nearest' });
+}
+
+/**
+ * A panel that waits: the steps, the one under way, and a way out. The columns
+ * go pale, and each takes its colour back when one of its lockfiles is found.
+ */
+function showLoading(title, labels) {
+  const bar = element('div', null, 'bar');
+  bar.setAttribute('role', 'progressbar');
+  const list = element('ol', null, 'steps');
+  const rows = labels.map((label) => {
+    const row = element('li');
+    row.append(element('b', label), element('span'));
+    return row;
+  });
+  list.append(...rows);
+  showPanel(title, bar, list, actions(leaveButton('Cancel')));
+  scanner.classList.add('looking');
+  loading = true;
+  let current = -1;
+  return (index, detail = '') => {
+    $('span', rows[index]).textContent = detail;
+    if (index === current) return;
+    current = index;
+    rows.forEach((row, i) => {
+      row.classList.toggle('done', i < index);
+      if (i === index) row.setAttribute('aria-current', 'step');
+      else row.removeAttribute('aria-current');
+    });
+    bar.setAttribute('aria-label', labels[index]);
+    status.textContent = `${title}: ${labels[index]}.`;
+  };
+}
+
+async function scanFolder(name, read) {
+  const step = showLoading(name, ['Find the lockfiles', 'Get the advisories', 'Compare the versions']);
+  const current = run;
+  const stopped = () => current !== run;
+  step(0);
+
+  const { files, unread, copies } = await read({
     stopped,
-    progress: (count) => (summary.textContent = `Looking for lockfiles… ${count} found`),
+    progress({ folders, found, added }) {
+      if (stopped()) return;
+      step(0, `${folders ? `${plural(folders, 'folder')} opened, ` : ''}${plural(found, 'project file')} found`);
+      for (const id of new Set(added.map(ecosystemOf).filter(Boolean))) {
+        columnOf(id).classList.add('found');
+        // Downloaded while the search goes on; a failure is dealt with below.
+        loadFeed(id).catch(() => {});
+      }
+    },
   });
   if (stopped()) return;
   const { lockfiles, gaps } = readProject(files);
   for (const path of unread) gaps.push({ path, reason: 'could not be opened' });
   const groups = byEcosystem(lockfiles);
-  if (groups.size) summary.textContent = `Checking ${plural(lockfiles.length, 'lockfile')}…`;
-  const results = new Map(
-    await Promise.all(
-      [...groups].map(async ([id, list]) => {
-        try {
-          const feed = await loadFeed(id);
-          return [id, { list, feed, ...scanFiles(list, feed) }];
-        } catch {
-          for (const { file } of list) gaps.unshift({ path: file, reason: 'was not checked: the advisories did not download' });
-          return [id, { list, failed: true }];
-        }
-      }),
-    ),
+  const waiting = new Set(groups.keys());
+  const say = () => step(1, `Waiting for ${[...waiting].map(nameOf).join(', ')}`);
+  if (waiting.size) say();
+  const loaded = await Promise.all(
+    [...groups].map(async ([id, list]) => {
+      const feed = await loadFeed(id).catch(() => null);
+      waiting.delete(id);
+      if (waiting.size && !stopped()) say();
+      return [id, list, feed];
+    }),
   );
   if (stopped()) return;
+  step(2);
+  const results = new Map();
+  for (const [id, list, feed] of loaded) {
+    if (feed) results.set(id, { list, feed, ...scanFiles(list, feed) });
+    else {
+      for (const { file } of list) gaps.unshift({ path: file, reason: 'was not checked: the advisories did not download' });
+      results.set(id, { list, failed: true });
+    }
+  }
   opened = { name, results };
-  const again = () => scanFolder(name, read);
-  showProject(summary, gaps, leave, again);
+  loading = false;
+  scanner.classList.remove('looking');
+  showProject(gaps, copies, () => scanFolder(name, read));
 }
 
-function showProject(summary, gaps, leave, again) {
+/** How many findings of each severity: "3 critical", "20 high". */
+function tally(findings) {
+  const list = element('ul', null, 'tally');
+  for (const severity of SEVERITIES) {
+    const count = findings.filter((found) => found.severity === severity).length;
+    if (count) list.append(element('li', `${count.toLocaleString('en-US')} ${severity}`, severity));
+  }
+  return list;
+}
+
+function showProject(gaps, copies, again) {
+  const summary = element('p', null, 'verdict');
   const { name, results } = opened;
   const all = [...results.values()];
   const vulnerable = all.reduce((sum, { findings }) => sum + (findings?.length ?? 0), 0);
@@ -268,7 +348,7 @@ function showProject(summary, gaps, leave, again) {
       for (const { file, packages } of files) {
         const count = failed ? 0 : findings.filter((found) => found.files.includes(file)).length;
         const row = element('li');
-        const verdict = failed ? 'not checked' : count ? `${count} of ${packages.length} vulnerable` : packages.length ? `${plural(packages.length, 'package')}, none vulnerable` : 'no version to check';
+        const verdict = failed ? 'not checked' : count ? `${count.toLocaleString('en-US')} of ${packages.length.toLocaleString('en-US')} vulnerable` : packages.length ? `${plural(packages.length, 'package')}, none vulnerable` : 'no version to check';
         row.append(element('code', file), element('span', verdict, count ? 'bad' : null));
         list.append(row);
       }
@@ -284,13 +364,29 @@ function showProject(summary, gaps, leave, again) {
     }
     report.append(element('h3', 'Not checked'), list);
   }
+  if (copies.length) {
+    const list = element('ul');
+    for (const path of copies) {
+      const row = element('li');
+      row.append(element('code', path));
+      list.append(row);
+    }
+    const skipped = element('details');
+    skipped.append(
+      element('summary', `${plural(copies.length, 'worktree folder')} skipped`),
+      element('p', 'Other checkouts of the same repository. Open one on its own to check it.'),
+      list,
+    );
+    report.append(skipped);
+  }
   if (!lockfiles.length) {
     report.append(element('p', 'Installed packages and caches, such as node_modules and vendor, are skipped. The table below lists every file the page looks for.'));
   }
-  const buttons = [button('Open another folder', openFolder), leave];
+  const buttons = [button('Open another folder', openFolder), leaveButton('Back to one file')];
   if (all.some(({ failed }) => failed)) buttons.unshift(button('Try again', again));
-  summary.after(report);
-  $('.actions', project).replaceChildren(...buttons);
+  const found = all.flatMap(({ findings }) => findings ?? []);
+  project.replaceChildren($('h2', project), summary, ...(found.length ? [tally(found)] : []), report, actions(...buttons));
+  $('h2', project).focus({ preventScroll: true });
 
   scanner.classList.add('whole');
   for (const column of $$('.eco', scanner)) {
@@ -304,12 +400,6 @@ function showProject(summary, gaps, leave, again) {
   // Open the column with the most to say.
   const [first] = [...results].sort(([, a], [, b]) => (b.findings?.length ?? 0) - (a.findings?.length ?? 0));
   if (first) showEcosystem(first[0]);
-  else {
-    for (const column of $$('.eco.open', scanner)) {
-      column.classList.remove('open', 'settled');
-      $('.sheet', column).remove();
-    }
-  }
 }
 
 function showEcosystem(id) {
@@ -335,20 +425,75 @@ function showEcosystem(id) {
 }
 
 const folderInput = $('#folder-input');
+// A phone has no file manager to drag from, and no node_modules either.
+const canDrop = matchMedia('(any-pointer: fine)').matches;
 
 async function openFolder() {
   if (!canPick) {
-    folderInput.click();
+    if (canDrop) askForDrop();
+    else useDialog();
     return;
   }
-  const root = await pick();
+  let root;
+  try {
+    root = await pick();
+  } catch {
+    askForDrop('The browser did not open this folder.');
+    return;
+  }
   if (root) scanFolder(root.name, (options) => readFolder(root, options));
 }
 
-folderInput.addEventListener('change', () => {
-  const list = [...folderInput.files];
+/**
+ * Without showDirectoryPicker (Brave, Firefox, Safari), the dialog lists every
+ * file of the folder before the page gets a say: minutes with node_modules.
+ * A dropped folder is read one level at a time instead, as everywhere else.
+ */
+function askForDrop(problem) {
+  const target = element('div', null, 'target');
+  const icon = element('img');
+  icon.src = 'folder.svg';
+  icon.alt = '';
+  target.append(
+    icon,
+    element('p', 'Drag it here from your file manager', 'verdict'),
+    element('p', 'Only lockfiles and package.json files are read. node_modules is never opened.'),
+  );
+  showPanel(
+    'Drop your folder',
+    ...(problem ? [element('p', problem, 'problem')] : []),
+    target,
+    element('p', 'The dialog of this browser goes through every file first, node_modules included. Keep it for small folders.', 'detail'),
+    actions(button('Use the dialog anyway', useDialog), leaveButton('Back to one file')),
+  );
+  scanner.classList.add('asking');
+  status.textContent = [problem, 'Drop your folder on the page.'].filter(Boolean).join(' ');
+}
+
+let dialog = null;
+
+function useDialog() {
+  const step = showLoading('Open a folder', ['Wait for the browser']);
+  step(0, `It lists every file of the folder you choose.${canDrop ? ' If this takes too long, cancel and drop the folder here.' : ''}`);
+  dialog = run;
   folderInput.value = '';
+  folderInput.click();
+}
+
+folderInput.addEventListener('change', () => {
+  // The visitor may have moved on while the browser was listing.
+  if (dialog !== run) return;
+  const list = folderInput.files;
   if (list.length) scanFolder(list[0].webkitRelativePath.split('/')[0], (options) => readList(list, options));
+  else askForDrop('This folder is empty.');
+});
+folderInput.addEventListener('cancel', () => {
+  if (dialog !== run) return;
+  if (canDrop) askForDrop();
+  else {
+    showSingle();
+    useSample('npm');
+  }
 });
 
 // --- Controls --------------------------------------------------------------
@@ -360,7 +505,10 @@ scanner.addEventListener('click', (event) => {
   if (opened) {
     showEcosystem(id);
     status.textContent = $('.sheet', columnOf(id)).children[1].textContent;
-  } else if (project.hidden) useSample(id);
+  } else if (!loading) {
+    showSingle();
+    useSample(id);
+  }
 });
 
 let typing;
@@ -383,17 +531,22 @@ picker.addEventListener('change', () => {
   picker.value = '';
 });
 
-const drop = $('.yours');
-drop.addEventListener('dragover', (event) => {
+// Files dropped beside the panel would make the browser leave the page.
+const holdsFiles = (event) => event.dataTransfer.types.includes('Files');
+document.addEventListener('dragover', (event) => {
+  if (!holdsFiles(event)) return;
   event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
   drop.classList.add('over');
 });
-drop.addEventListener('dragleave', (event) => {
-  if (!drop.contains(event.relatedTarget)) drop.classList.remove('over');
+document.addEventListener('dragleave', (event) => {
+  if (!event.relatedTarget) drop.classList.remove('over');
 });
-drop.addEventListener('drop', (event) => {
+document.addEventListener('drop', (event) => {
+  if (!holdsFiles(event)) return;
   event.preventDefault();
   drop.classList.remove('over');
+  drop.scrollIntoView({ block: 'nearest' });
   const nodes = dropped(event.dataTransfer);
   if (nodes.length === 1 && nodes[0].folder) scanFolder(nodes[0].name, (options) => readFolder(nodes[0], options));
   else if (nodes.length > 1) {
@@ -402,5 +555,6 @@ drop.addEventListener('drop', (event) => {
   } else readFile(event.dataTransfer.files[0]);
 });
 
+if (!canPick && canDrop) $('#hint').textContent = 'Drop its folder here, paste one lockfile, or click a column for a sample.';
 if (!canPick) $('#privacy').append(' Your browser may call opening a folder an upload: the files stay on your machine.');
 useSample('npm');
