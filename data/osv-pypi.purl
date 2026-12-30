@@ -1,4 +1,4 @@
-# generated: 2026-12-30T04:52:42Z
+# generated: 2026-12-30T18:59:57Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:pypi/0-8@0.0.0.1?severity=critical&id=MAL-2025-2925&source=osv
@@ -17599,6 +17599,8 @@ pkg:pypi/fastertelethon@1.0.0?severity=critical&id=MAL-2025-191723&source=osv
 pkg:pypi/fastertelethon@1.0.5?severity=critical&id=MAL-2025-191723&source=osv
 pkg:pypi/fastfeedparser@>=0 <0.5.10?severity=high&ghsa=GHSA-4gx2-pc4f-wq37&cve=CVE-2026-39376&id=PYSEC-2026-60&source=osv
 pkg:pypi/fastfeedparser@>=0 <0.5.10?severity=high&ghsa=GHSA-4gx2-pc4f-wq37&cve=CVE-2026-39376&source=osv
+pkg:pypi/fastfetch@0.1.3?severity=critical&id=MAL-2026-22500&source=osv
+pkg:pypi/fastfetch@0.1.8?severity=critical&id=MAL-2026-22500&source=osv
 pkg:pypi/fastgptmini@2.21?severity=critical&id=MAL-2026-5776&source=osv
 pkg:pypi/fastgptmini@2.22?severity=critical&id=MAL-2026-5776&source=osv
 pkg:pypi/fastgptmini@2.23?severity=critical&id=MAL-2026-5776&source=osv
@@ -51790,6 +51792,7 @@ pkg:pypi/nemopush@0.1.0?severity=critical&id=MAL-2026-10866&source=osv
 pkg:pypi/nemopush@0.1.1?severity=critical&id=MAL-2026-10866&source=osv
 pkg:pypi/nemopush@0.1.2?severity=critical&id=MAL-2026-10866&source=osv
 pkg:pypi/nemopush@0.1.3?severity=critical&id=MAL-2026-10866&source=osv
+pkg:pypi/neofetch@0.1.8?severity=critical&id=MAL-2026-22501&source=osv
 pkg:pypi/neov@0.1.0?severity=critical&id=MAL-2025-191801&source=osv
 pkg:pypi/neov@0.2.0?severity=critical&id=MAL-2025-191801&source=osv
 pkg:pypi/neptune-cli@0.0.1?severity=critical&id=MAL-2025-6557&source=osv
@@ -67224,7 +67227,7 @@ pkg:pypi/qtcolor@2.3?severity=critical&id=MAL-2024-5845&source=osv
 pkg:pypi/qtcolor@4.2?severity=critical&id=MAL-2024-5845&source=osv
 pkg:pypi/qtcolor@4.3?severity=critical&id=MAL-2024-5845&source=osv
 pkg:pypi/qti-neon@1.0.0?severity=high&ghsa=GHSA-85rg-p3fr-xc2f&cve=CVE-2026-54609&id=PYSEC-2026-3615&source=osv
-pkg:pypi/qti-neon@1.0.0?severity=high&ghsa=GHSA-85rg-p3fr-xc2f&cve=CVE-2026-54609&source=osv
+pkg:pypi/qti-neon@>=1.0.0 <1.1.0?severity=high&ghsa=GHSA-85rg-p3fr-xc2f&cve=CVE-2026-54609&source=osv
 pkg:pypi/qtpv@0.1.0?severity=critical&id=MAL-2025-191849&source=osv
 pkg:pypi/qtpv@0.2.0?severity=critical&id=MAL-2025-191849&source=osv
 pkg:pypi/qtpv@0.3.0?severity=critical&id=MAL-2025-191849&source=osv
@@ -72160,6 +72163,9 @@ pkg:pypi/recurly@>=2.5 <2.5.1?severity=unknown&ghsa=GHSA-38rv-5jqc-m2cv&cve=CVE-
 pkg:pypi/recurly@>=2.5.0 <2.5.1?severity=critical&ghsa=GHSA-38rv-5jqc-m2cv&cve=CVE-2017-0906&source=osv
 pkg:pypi/recurly@>=2.6 <2.6.2?severity=unknown&ghsa=GHSA-38rv-5jqc-m2cv&cve=CVE-2017-0906&id=PYSEC-2017-68&source=osv
 pkg:pypi/recurly@>=2.6.0 <2.6.2?severity=critical&ghsa=GHSA-38rv-5jqc-m2cv&cve=CVE-2017-0906&source=osv
+pkg:pypi/recursive-common@99.0.0?severity=critical&id=MAL-2026-22493&source=osv
+pkg:pypi/recursiveai-cli@99.0.0?severity=critical&id=MAL-2026-22495&source=osv
+pkg:pypi/recursiveai@99.0.0?severity=critical&id=MAL-2026-22494&source=osv
 pkg:pypi/red-dashboard@0.1.1a0?severity=unknown&ghsa=GHSA-hm45-mgqm-gjm4&cve=CVE-2020-26249&id=PYSEC-2020-98&source=osv
 pkg:pypi/red-dashboard@0.1.2a0?severity=unknown&ghsa=GHSA-hm45-mgqm-gjm4&cve=CVE-2020-26249&id=PYSEC-2020-98&source=osv
 pkg:pypi/red-dashboard@0.1.3a0?severity=unknown&ghsa=GHSA-hm45-mgqm-gjm4&cve=CVE-2020-26249&id=PYSEC-2020-98&source=osv
@@ -72318,6 +72324,9 @@ pkg:pypi/redshift-connector@>=2.1.4 <2.1.5?severity=high&ghsa=GHSA-8gc2-vq6m-rwj
 pkg:pypi/redshift-connector@>=2.1.4 <2.1.5?severity=high&ghsa=GHSA-8gc2-vq6m-rwjw&cve=CVE-2024-12745&source=osv
 pkg:pypi/redteam-qxz7-utils@1.0.0?severity=critical&id=MAL-2026-5120&source=osv
 pkg:pypi/reedworker@0.1.0?severity=critical&id=MAL-2026-18234&source=osv
+pkg:pypi/reelpull@0.1.0?severity=critical&id=MAL-2026-22498&source=osv
+pkg:pypi/reelpull@0.1.1?severity=critical&id=MAL-2026-22498&source=osv
+pkg:pypi/reelpull@0.1.2?severity=critical&id=MAL-2026-22498&source=osv
 pkg:pypi/reencode@>=0?severity=critical&id=MAL-2023-5903&source=osv
 pkg:pypi/reequests-toolbelt@>=0?severity=critical&id=MAL-2023-2147&source=osv
 pkg:pypi/reequests@>=0?severity=critical&id=MAL-2022-7434&source=osv
@@ -84055,6 +84064,7 @@ pkg:pypi/tennacity@1.2.2?severity=critical&id=MAL-2026-10576&source=osv
 pkg:pypi/tennsorflow@>=0?severity=critical&id=MAL-2023-2294&source=osv
 pkg:pypi/tenorflow@>=0?severity=critical&id=MAL-2023-2295&source=osv
 pkg:pypi/tenosrflow@>=0?severity=critical&id=MAL-2023-2296&source=osv
+pkg:pypi/tenpureto@99.0.0?severity=critical&id=MAL-2026-22496&source=osv
 pkg:pypi/tensofliw@1.0.0?severity=critical&id=MAL-2024-6100&source=osv
 pkg:pypi/tensofrlow@>=0?severity=critical&id=MAL-2023-2297&source=osv
 pkg:pypi/tensoorflow@>=0?severity=critical&id=MAL-2023-2298&source=osv
@@ -128177,6 +128187,9 @@ pkg:pypi/useragentclient@1.0?severity=critical&id=MAL-2024-6190&source=osv
 pkg:pypi/useragents@0.1.1?severity=critical&id=MAL-2025-2007&source=osv
 pkg:pypi/useragents@0.1?severity=critical&id=MAL-2025-2007&source=osv
 pkg:pypi/useregent-generator@1.6.5?severity=critical&id=MAL-2024-11741&source=osv
+pkg:pypi/userhunt@0.1.0?severity=critical&id=MAL-2026-22499&source=osv
+pkg:pypi/userhunt@0.1.1?severity=critical&id=MAL-2026-22499&source=osv
+pkg:pypi/userhunt@0.1.2?severity=critical&id=MAL-2026-22499&source=osv
 pkg:pypi/userver-requires-at-least-python-3-10@0.0.0?severity=critical&id=MAL-2026-606&source=osv
 pkg:pypi/userver-requires-at-least-python-3-10@9999?severity=critical&id=MAL-2026-606&source=osv
 pkg:pypi/usss@94.6?severity=critical&id=MAL-2024-10651&source=osv
