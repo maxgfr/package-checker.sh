@@ -1,3 +1,9 @@
+## [1.19.4](https://github.com/maxgfr/package-checker.sh/compare/v1.19.3...v1.19.4) (2026-12-30)
+
+### Bug Fixes
+
+* **site:** open only what a folder scan needs, and show its progress ([9280145](https://github.com/maxgfr/package-checker.sh/commit/9280145b6da052f393901cb780da691c0f763510))
+
 ## [1.19.3](https://github.com/maxgfr/package-checker.sh/compare/v1.19.2...v1.19.3) (2026-12-30)
 
 ### Bug Fixes
