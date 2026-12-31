@@ -1,4 +1,4 @@
-# generated: 2026-12-30T18:59:57Z
+# generated: 2026-12-31T04:55:48Z
 # adapted from: GitHub Advisory Database (https://github.com/github/advisory-database)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); normalized PURL derivative
 pkg:golang/Traefik@>=3.7.0 <3.7.7?severity=moderate&ghsa=GHSA-qq9q-x9w4-chhj&cve=CVE-2026-65601&source=ghsa
@@ -626,6 +626,7 @@ pkg:golang/github.com/apache/thrift@>=0 <0.10.0?severity=high&ghsa=GHSA-r4m4-pmv
 pkg:golang/github.com/apache/thrift@>=0 <0.23.0?severity=high&ghsa=GHSA-wf45-q9ch-q8gh&cve=CVE-2026-41602&source=ghsa
 pkg:golang/github.com/apache/thrift@>=0 <0.24.0?severity=high&ghsa=GHSA-6h9h-5c4r-fqgf&cve=CVE-2026-48586&source=ghsa
 pkg:golang/github.com/apache/thrift@>=0 <0.24.0?severity=high&ghsa=GHSA-8wv5-x4w7-5gww&cve=CVE-2026-43871&source=ghsa
+pkg:golang/github.com/apache/thrift@>=0 <0.24.0?severity=high&ghsa=GHSA-x8jh-qfcv-fp29&cve=CVE-2026-55969&source=ghsa
 pkg:golang/github.com/apache/thrift@>=0.9.3 <0.13.0?severity=high&ghsa=GHSA-jq7p-26h5-w78r&cve=CVE-2019-0210&source=ghsa
 pkg:golang/github.com/apache/trafficcontrol/v8@>=0 <=8.0.2?severity=low&ghsa=GHSA-9m49-p2j3-c6xm&cve=CVE-2025-61581&source=ghsa
 pkg:golang/github.com/apache/trafficcontrol/v8@>=8.0.0 <8.0.2?severity=high&ghsa=GHSA-vq94-9pfv-ccqr&cve=CVE-2024-45387&source=ghsa
@@ -1012,6 +1013,8 @@ pkg:golang/github.com/babylonlabs-io/finality-provider@1.1.0-rc.1?severity=high&
 pkg:golang/github.com/babylonlabs-io/finality-provider@1.99.0-devnet.6?severity=high&ghsa=GHSA-4jmp-x7mh-rgmr&source=ghsa
 pkg:golang/github.com/babylonlabs-io/finality-provider@>=0 <1.0.4?severity=high&ghsa=GHSA-4jmp-x7mh-rgmr&source=ghsa
 pkg:golang/github.com/bank-vaults/vault-secrets-webhook@>=0 <1.23.1?severity=critical&ghsa=GHSA-r2v3-8gwf-7ghm&cve=CVE-2026-54725&source=ghsa
+pkg:golang/github.com/basecamp/kamal-proxy@>=0 <0.10.2?severity=high&ghsa=GHSA-g8jf-9mcc-x4f2&cve=CVE-2026-162295&source=ghsa
+pkg:golang/github.com/basecamp/kamal-proxy@>=0.9.0 <0.10.1?severity=moderate&ghsa=GHSA-g5gj-723m-2f9x&cve=CVE-2026-162296&source=ghsa
 pkg:golang/github.com/basekick-labs/arc@>=0 <0.0.0-20260520141557-91bdc29d1a02?severity=high&ghsa=GHSA-p2j4-c4g6-rpf5&cve=CVE-2026-47735&source=ghsa
 pkg:golang/github.com/basekick-labs/arc@>=0 <0.0.0-20260520170331-32a4091fb949?severity=high&ghsa=GHSA-j93g-rp6m-j32m&cve=CVE-2026-48050&source=ghsa
 pkg:golang/github.com/basekick-labs/arc@>=0 <0.0.0-20260610131716-5dc8f53b70a3?severity=moderate&ghsa=GHSA-93cm-2v4m-c56c&cve=CVE-2026-55098&source=ghsa
@@ -2150,6 +2153,7 @@ pkg:golang/github.com/dvsekhvalnov/jose2go@>=0 <1.6.0?severity=moderate&ghsa=GHS
 pkg:golang/github.com/dvsekhvalnov/jose2go@>=0 <1.7.0?severity=high&ghsa=GHSA-9mj6-hxhv-w67j&cve=CVE-2025-63811&source=ghsa
 pkg:golang/github.com/eat-pray-ai/yutu@>=0 <0.10.9-dev1?severity=high&ghsa=GHSA-2c7f-fxww-6w6c&cve=CVE-2026-50158&source=ghsa
 pkg:golang/github.com/ecies/go/v2@>=0 <2.0.8?severity=high&ghsa=GHSA-8j98-cjfr-qx3h&cve=CVE-2023-49292&source=ghsa
+pkg:golang/github.com/eclipse-basyx/basyx-go-components@>=0 <1.0.1?severity=critical&ghsa=GHSA-86p5-cmgc-c94w&cve=CVE-2026-15704&source=ghsa
 pkg:golang/github.com/eclipse/paho.mqtt.golang@>=0 <1.5.1?severity=moderate&ghsa=GHSA-32fw-gq77-f2f2&cve=CVE-2025-10543&source=ghsa
 pkg:golang/github.com/ecnepsnai/web@>=1.4.0 <1.5.2?severity=critical&ghsa=GHSA-5gjg-jgh4-gppm&cve=CVE-2021-4236&source=ghsa
 pkg:golang/github.com/edgelesssys/constellation/v2@>=0 <2.16.3?severity=high&ghsa=GHSA-g8fc-vrcg-8vjg&source=ghsa
@@ -7970,6 +7974,7 @@ pkg:golang/golang.org/x/text/secure/precis@>=0 <0.41.0?severity=high&ghsa=GHSA-g
 pkg:golang/golang.org/x/text@>=0 <0.3.3?severity=moderate&ghsa=GHSA-5rcv-m4m3-hfh7&cve=CVE-2020-14040&source=ghsa
 pkg:golang/golang.org/x/text@>=0 <0.3.7?severity=high&ghsa=GHSA-ppp9-7jff-5vj2&cve=CVE-2021-38561&source=ghsa
 pkg:golang/golang.org/x/text@>=0 <0.3.8?severity=high&ghsa=GHSA-69ch-w2m2-3vjp&cve=CVE-2022-32149&source=ghsa
+pkg:golang/golang.org/x/text@>=0 <0.39.0?severity=high&ghsa=GHSA-jpjm-c3r5-q96r&cve=CVE-2026-56852&source=ghsa
 pkg:golang/google.golang.org/grpc@>=0 <1.56.3?severity=high&ghsa=GHSA-m425-mq94-257g&source=ghsa
 pkg:golang/google.golang.org/grpc@>=0 <1.79.3?severity=critical&ghsa=GHSA-p77j-4mvh-x3m3&cve=CVE-2026-33186&source=ghsa
 pkg:golang/google.golang.org/grpc@>=0 <1.82.1?severity=high&ghsa=GHSA-hrxh-6v49-42gf&source=ghsa

@@ -1,4 +1,4 @@
-# generated: 2026-12-30T18:59:57Z
+# generated: 2026-12-31T04:55:48Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:npm/--hiljson@>=0?severity=critical&ghsa=GHSA-qqfx-rpxc-ghp4&id=MAL-2022-2&source=osv
@@ -9170,6 +9170,7 @@ pkg:npm/@irrelon/path@>=0 <4.7.0?severity=critical&ghsa=GHSA-j7cg-h9v9-6vqp&cve=
 pkg:npm/@irys-solutions/odesa-main@1.0.0?severity=critical&ghsa=GHSA-hmhf-84x5-f526&id=MAL-2026-10881&source=osv
 pkg:npm/@is24at/react-tracking@3.2.5?severity=critical&ghsa=GHSA-h35h-24h7-636w&id=MAL-2022-364&source=osv
 pkg:npm/@isaacs/brace-expansion@>=0 <5.0.1?severity=high&ghsa=GHSA-7h2j-956f-4vf2&cve=CVE-2026-25547&source=osv
+pkg:npm/@isaacs/nonrecursive-glob-match@>=1.0.1 <1.1.11?severity=moderate&ghsa=GHSA-69rp-mmxg-f33g&cve=CVE-2026-162208&source=osv
 pkg:npm/@isfe-common/image-minimizer@9.1.30?severity=critical&id=MAL-2024-11272&source=osv
 pkg:npm/@isfe-common/testing-constants@9.2.9?severity=critical&id=MAL-2024-10380&source=osv
 pkg:npm/@isfe-common/testing-utils@9.5.9?severity=critical&id=MAL-2024-10381&source=osv
@@ -16320,6 +16321,8 @@ pkg:npm/@sap-px/pxapi@>=0?severity=critical&ghsa=GHSA-h45p-wmcx-qr4h&id=MAL-2026
 pkg:npm/@sap/approuter@>=0 <20.10.0?severity=critical&ghsa=GHSA-8m85-wqg7-c529&cve=CVE-2026-27690&source=osv
 pkg:npm/@sap/approuter@>=0 <21.2.0?severity=high&ghsa=GHSA-44p5-3m5g-vfhj&cve=CVE-2026-44745&source=osv
 pkg:npm/@sap/approuter@>=0 <23.0.0?severity=high&ghsa=GHSA-vhh6-v828-x62f&cve=CVE-2026-58230&source=osv
+pkg:npm/@sap/approuter@>=0 <23.0.0?severity=moderate&ghsa=GHSA-94ww-hmrp-6w4f&cve=CVE-2026-66777&source=osv
+pkg:npm/@sap/approuter@>=0 <23.0.0?severity=moderate&ghsa=GHSA-pf62-cqrr-jr3r&cve=CVE-2026-58237&source=osv
 pkg:npm/@sap/approuter@>=0 <23.0.0?severity=moderate&ghsa=GHSA-pmcc-wjfp-vchv&cve=CVE-2026-58238&source=osv
 pkg:npm/@sap/approuter@>=2.6.1 <16.7.2?severity=high&ghsa=GHSA-cpfx-964w-4jvp&cve=CVE-2025-24876&source=osv
 pkg:npm/@sap/cds-mtxs@>=0 <1.18.4?severity=critical&ghsa=GHSA-955m-rr6m-2f9v&cve=CVE-2026-76969&source=osv
@@ -20459,6 +20462,7 @@ pkg:npm/@umage.ai/decks-viewer-win32-x64@6.11.0?severity=critical&ghsa=GHSA-3q5j
 pkg:npm/@umbraco-cms/backoffice@>=14.0.0 <14.3.1?severity=moderate&ghsa=GHSA-c5g6-6xf7-qxp3&cve=CVE-2024-47819&source=osv
 pkg:npm/@umbraco-cms/backoffice@>=14.0.0 <14.3.2?severity=moderate&ghsa=GHSA-wv8v-rmw2-25wc&cve=CVE-2025-24012&source=osv
 pkg:npm/@umbraco-cms/backoffice@>=15.0.0 <15.1.2?severity=moderate&ghsa=GHSA-wv8v-rmw2-25wc&cve=CVE-2025-24012&source=osv
+pkg:npm/@umijs/utils@>=0 <4.6.64?severity=low&ghsa=GHSA-g3hq-vgww-mrhj&cve=CVE-2026-16492&source=osv
 pkg:npm/@umpirsky/country-list@>=0?severity=critical&ghsa=GHSA-hj79-42mx-m4gr&id=MAL-2022-689&source=osv
 pkg:npm/@umreg/zxcvbn@10.10.10?severity=critical&id=MAL-2024-10404&source=osv
 pkg:npm/@umschool/analytics@999.0.0?severity=critical&id=MAL-2026-16051&source=osv
@@ -35640,6 +35644,8 @@ pkg:npm/angular@>=0 <=1.8.3?severity=moderate&ghsa=GHSA-2qqx-w9hr-q5gx&cve=CVE-2
 pkg:npm/angular@>=0 <=1.8.3?severity=moderate&ghsa=GHSA-2vrf-hf26-jrp5&cve=CVE-2023-26116&source=osv
 pkg:npm/angular@>=0 <=1.8.3?severity=moderate&ghsa=GHSA-prc3-vjfx-vhm9&cve=CVE-2022-25869&source=osv
 pkg:npm/angular@>=0 <=1.8.3?severity=moderate&ghsa=GHSA-qwqh-hm9m-p5hr&cve=CVE-2023-26118&source=osv
+pkg:npm/angular@>=1.0.5 <=1.0.8?severity=high&ghsa=GHSA-pcmw-cx88-24f9&cve=CVE-2026-155758&source=osv
+pkg:npm/angular@>=1.1.3 <=1.1.8?severity=high&ghsa=GHSA-pcmw-cx88-24f9&cve=CVE-2026-155758&source=osv
 pkg:npm/angular@>=1.2.0-rc.3 <=1.8.3?severity=high&ghsa=GHSA-7x27-g8rg-x87w&cve=CVE-2026-11998&source=osv
 pkg:npm/angular@>=1.3.0 <=1.8.3?severity=high&ghsa=GHSA-4w4v-5hc9-xrr2&cve=CVE-2024-21490&source=osv
 pkg:npm/angular@>=1.3.0-rc.4 <=1.8.3?severity=low&ghsa=GHSA-m9gf-397r-hwpg&cve=CVE-2024-8372&source=osv
@@ -51322,6 +51328,7 @@ pkg:npm/bx-ui-view@1.0.0?severity=critical&id=MAL-2026-16064&source=osv
 pkg:npm/bxewcnthkvofspag@>=0?severity=critical&ghsa=GHSA-f2x6-f9w9-42x9&id=MAL-2022-1740&source=osv
 pkg:npm/bxone-test-flowflowts@1.1.1?severity=critical&id=MAL-2024-1850&source=osv
 pkg:npm/bxroccoli-funnqel@>=0?severity=critical&ghsa=GHSA-4474-423m-pgg5&id=MAL-2022-1741&source=osv
+pkg:npm/by-browser-detector@>=0?severity=critical&ghsa=GHSA-wg7f-5gw3-98hr&id=MAL-2026-22506&source=osv
 pkg:npm/by-category@>=0?severity=critical&ghsa=GHSA-wg5h-ff5g-qhvc&id=MAL-2025-5223&source=osv
 pkg:npm/by-dynamic-domain@>=0?severity=critical&ghsa=GHSA-rx9x-gmcg-3xvq&id=MAL-2024-1359&source=osv
 pkg:npm/by-fetch@>=0?severity=critical&ghsa=GHSA-jm4f-rq39-rxh5&id=MAL-2024-1357&source=osv
@@ -51330,12 +51337,14 @@ pkg:npm/by-gtm@12.5.1?severity=critical&id=MAL-2024-1851&source=osv
 pkg:npm/by-gtm@12.6.0?severity=critical&id=MAL-2024-1851&source=osv
 pkg:npm/by-gtm@12.6.1?severity=critical&id=MAL-2024-1851&source=osv
 pkg:npm/by-helpers@>=0?severity=critical&ghsa=GHSA-qcp5-mfx5-34xm&id=MAL-2023-8374&source=osv
+pkg:npm/by-idb@>=0?severity=critical&ghsa=GHSA-x6p3-v86j-wrfc&id=MAL-2026-22507&source=osv
 pkg:npm/by-logger@>=0?severity=critical&ghsa=GHSA-hmc7-xj2r-7r76&id=MAL-2024-1360&source=osv
 pkg:npm/by-network@12.1.1?severity=critical&id=MAL-2024-1852&source=osv
 pkg:npm/by-network@12.2.1?severity=critical&id=MAL-2024-1852&source=osv
 pkg:npm/by-network@12.5.1?severity=critical&id=MAL-2024-1852&source=osv
 pkg:npm/by-network@12.6.0?severity=critical&id=MAL-2024-1852&source=osv
 pkg:npm/by-network@12.6.1?severity=critical&id=MAL-2024-1852&source=osv
+pkg:npm/by-sensors@>=0?severity=critical&ghsa=GHSA-j5rx-m2wr-w8gc&id=MAL-2026-22508&source=osv
 pkg:npm/by-skynet@12.6.1?severity=critical&id=MAL-2024-1853&source=osv
 pkg:npm/by-skynet@122.6.1?severity=critical&id=MAL-2024-1853&source=osv
 pkg:npm/by-skynet@122.6.2?severity=critical&id=MAL-2024-1853&source=osv
@@ -75400,6 +75409,7 @@ pkg:npm/dsh-blue-team-mode@3.0.0-beta.18?severity=critical&ghsa=GHSA-7r7x-px4j-w
 pkg:npm/dsh-blue-team-mode@3.0.0-beta.19?severity=critical&ghsa=GHSA-7r7x-px4j-w4jg&id=MAL-2026-20315&source=osv
 pkg:npm/dsh-blue-team-mode@3.0.0-beta.20?severity=critical&ghsa=GHSA-7r7x-px4j-w4jg&id=MAL-2026-20315&source=osv
 pkg:npm/dsh-blue-team-mode@3.0.0-beta.21?severity=critical&ghsa=GHSA-7r7x-px4j-w4jg&id=MAL-2026-20315&source=osv
+pkg:npm/dsh-codex-style-computer-use@2.2.6?severity=critical&ghsa=GHSA-97h3-pwwp-vjwc&id=MAL-2026-22519&source=osv
 pkg:npm/dsh-completion-traffic-light@1.0.5?severity=critical&ghsa=GHSA-8pwc-hr97-cxc4&id=MAL-2026-21733&source=osv
 pkg:npm/dsh-locator@0.21.1?severity=critical&ghsa=GHSA-r6vw-9fq7-mwh5&id=MAL-2026-20626&source=osv
 pkg:npm/dsh-meeting-plugin@0.9.0?severity=critical&ghsa=GHSA-c9x9-3w2v-42hv&id=MAL-2026-22231&source=osv
@@ -89885,22 +89895,7 @@ pkg:npm/fcogvspgigatanzcydfyvgtjhvxibyau@>=0?severity=critical&ghsa=GHSA-gfcf-jf
 pkg:npm/fcrxzymdnlaviqeu@>=0?severity=critical&id=MAL-2025-20327&source=osv
 pkg:npm/fcskuqoiemhdkwra@>=0?severity=critical&ghsa=GHSA-42cg-hq5v-3qjp&id=MAL-2022-2983&source=osv
 pkg:npm/fcsquare@>=0?severity=critical&id=MAL-2025-20328&source=osv
-pkg:npm/fcw-dashboard-components@1.0.0?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@1.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@10.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@11.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@12.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@13.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@14.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@16.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@2.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@3.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@4.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@5.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@6.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@7.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@8.9.9?severity=critical&id=MAL-2025-3398&source=osv
-pkg:npm/fcw-dashboard-components@9.9.9?severity=critical&id=MAL-2025-3398&source=osv
+pkg:npm/fcw-dashboard-components@>=0?severity=critical&ghsa=GHSA-xfm8-p7h9-4455&id=MAL-2025-3398&source=osv
 pkg:npm/fd4335@>=0?severity=critical&id=MAL-2025-20329&source=osv
 pkg:npm/fdaeqmrptxkjuiwc@>=0?severity=critical&id=MAL-2025-20330&source=osv
 pkg:npm/fdc3-web-monorepo@>=0?severity=critical&ghsa=GHSA-qw2x-87h9-5867&id=MAL-2025-2172&source=osv
@@ -99340,11 +99335,17 @@ pkg:npm/glob-parent@>=4.0.0 <5.1.2?severity=high&ghsa=GHSA-ww39-953v-wcq6&cve=CV
 pkg:npm/glob-parent@>=6.0.0 <6.0.1?severity=high&ghsa=GHSA-cj88-88mr-972w&cve=CVE-2021-35065&source=osv
 pkg:npm/glob10@10.0.2?severity=critical&ghsa=GHSA-c9gr-xff2-mv32&id=MAL-2024-2423&source=osv
 pkg:npm/glob@>=10.2.0 <10.5.0?severity=high&ghsa=GHSA-5j98-mcp5-4vw2&cve=CVE-2025-64756&source=osv
+pkg:npm/glob@>=10.4.0 <15.0.5?severity=moderate&ghsa=GHSA-ph72-6qx5-m2gq&cve=CVE-2026-162270&source=osv
 pkg:npm/glob@>=11.0.0 <11.1.0?severity=high&ghsa=GHSA-5j98-mcp5-4vw2&cve=CVE-2025-64756&source=osv
 pkg:npm/glob@>=13.0.5 <14.0.6?severity=moderate&ghsa=GHSA-qxr8-q827-836c&cve=CVE-2026-137196&source=osv
 pkg:npm/glob@>=14.0.0 <14.0.2?severity=moderate&ghsa=GHSA-3g3m-2fjr-6pw4&cve=CVE-2026-118773&source=osv
 pkg:npm/glob@>=14.0.0 <14.0.6?severity=moderate&ghsa=GHSA-c6wh-w8c3-cv3g&cve=CVE-2026-144291&source=osv
+pkg:npm/glob@>=14.0.0 <14.0.9?severity=moderate&ghsa=GHSA-c2rc-mfgr-7g6v&cve=CVE-2026-162274&source=osv
+pkg:npm/glob@>=14.0.6 <14.0.8?severity=moderate&ghsa=GHSA-hp5p-9wvv-f553&cve=CVE-2026-162277&source=osv
+pkg:npm/glob@>=15.0.0 <15.0.1?severity=moderate&ghsa=GHSA-hp5p-9wvv-f553&cve=CVE-2026-162277&source=osv
+pkg:npm/glob@>=15.0.0 <15.0.3?severity=moderate&ghsa=GHSA-c2rc-mfgr-7g6v&cve=CVE-2026-162274&source=osv
 pkg:npm/glob@>=9.0.0 <13.0.7?severity=moderate&ghsa=GHSA-3g3m-2fjr-6pw4&cve=CVE-2026-118773&source=osv
+pkg:npm/glob@>=9.2.0 <15.0.14?severity=low&ghsa=GHSA-w4g8-mp59-hhc3&cve=CVE-2026-162268&source=osv
 pkg:npm/global-algol-adonis-zenobia@>=0?severity=critical&id=MAL-2025-142921&source=osv
 pkg:npm/global-andromeda-publish-nashira@>=0?severity=critical&id=MAL-2025-142922&source=osv
 pkg:npm/global-apex-repository-atlas@>=0?severity=critical&id=MAL-2025-142923&source=osv
@@ -122145,11 +122146,13 @@ pkg:npm/js-yaml@>=0 <3.15.0?severity=moderate&ghsa=GHSA-h67p-54hq-rp68&cve=CVE-2
 pkg:npm/js-yaml@>=3.0.0 <3.15.0?severity=high&ghsa=GHSA-52cp-r559-cp3m&cve=CVE-2026-59869&source=osv
 pkg:npm/js-yaml@>=3.0.0 <3.15.1?severity=high&ghsa=GHSA-5p4m-2wfm-xmqj&source=osv
 pkg:npm/js-yaml@>=3.0.0 <3.15.2?severity=high&ghsa=GHSA-2883-xcg3-v3hh&cve=CVE-2026-84375&source=osv
+pkg:npm/js-yaml@>=3.0.0 <3.15.3?severity=high&ghsa=GHSA-2xrw-5p2q-h55j&cve=CVE-2026-162278&source=osv
 pkg:npm/js-yaml@>=4.0.0 <4.1.1?severity=moderate&ghsa=GHSA-mh29-5h37-fv8m&cve=CVE-2025-64718&source=osv
 pkg:npm/js-yaml@>=4.0.0 <4.2.0?severity=moderate&ghsa=GHSA-h67p-54hq-rp68&cve=CVE-2026-53550&source=osv
 pkg:npm/js-yaml@>=4.0.0 <4.3.0?severity=high&ghsa=GHSA-52cp-r559-cp3m&cve=CVE-2026-59869&source=osv
 pkg:npm/js-yaml@>=4.0.0 <4.3.1?severity=high&ghsa=GHSA-5p4m-2wfm-xmqj&source=osv
 pkg:npm/js-yaml@>=4.0.0 <4.3.2?severity=high&ghsa=GHSA-2883-xcg3-v3hh&cve=CVE-2026-84375&source=osv
+pkg:npm/js-yaml@>=4.0.0 <4.3.3?severity=high&ghsa=GHSA-2xrw-5p2q-h55j&cve=CVE-2026-162278&source=osv
 pkg:npm/js-yaml@>=5.0.0 <5.2.0?severity=moderate&ghsa=GHSA-g796-fgmg-93mv&cve=CVE-2026-59868&source=osv
 pkg:npm/js-yaml@>=5.0.0 <5.2.1?severity=moderate&ghsa=GHSA-724g-mxrg-4qvm&cve=CVE-2026-59870&source=osv
 pkg:npm/js-yaml@>=5.0.0 <5.2.2?severity=high&ghsa=GHSA-pm4m-ph32-ghv5&cve=CVE-2026-73643&source=osv
@@ -145077,10 +145080,14 @@ pkg:npm/minimatch@>=0 <3.1.4?severity=high&ghsa=GHSA-23c5-xmqv-rm74&cve=CVE-2026
 pkg:npm/minimatch@>=10.0.0 <10.2.1?severity=high&ghsa=GHSA-3ppc-4f35-3m26&cve=CVE-2026-26996&source=osv
 pkg:npm/minimatch@>=10.0.0 <10.2.3?severity=high&ghsa=GHSA-23c5-xmqv-rm74&cve=CVE-2026-27904&source=osv
 pkg:npm/minimatch@>=10.0.0 <10.2.3?severity=high&ghsa=GHSA-7r86-cg39-jmmj&cve=CVE-2026-27903&source=osv
+pkg:npm/minimatch@>=11.0.0 <11.0.23?severity=moderate&ghsa=GHSA-69rp-mmxg-f33g&cve=CVE-2026-162208&source=osv
 pkg:npm/minimatch@>=11.0.0 <11.0.25?severity=moderate&ghsa=GHSA-p9q2-3w37-w9wr&cve=CVE-2026-162207&source=osv
 pkg:npm/minimatch@>=11.0.0 <11.0.7?severity=high&ghsa=GHSA-cf2h-pxjq-68xw&cve=CVE-2026-140008&source=osv
+pkg:npm/minimatch@>=11.0.3 <11.0.12?severity=low&ghsa=GHSA-49wm-jrhm-7jr8&cve=CVE-2026-162211&source=osv
 pkg:npm/minimatch@>=11.0.3 <11.0.8?severity=moderate&ghsa=GHSA-hqmv-qgp3-jx75&cve=CVE-2026-140007&source=osv
 pkg:npm/minimatch@>=11.0.6 <11.0.10?severity=low&ghsa=GHSA-3924-r96c-gp9w&cve=CVE-2026-141514&source=osv
+pkg:npm/minimatch@>=11.0.6 <11.0.11?severity=low&ghsa=GHSA-2mvf-44v5-7m6v&cve=CVE-2026-162249&source=osv
+pkg:npm/minimatch@>=11.0.8 <11.0.14?severity=moderate&ghsa=GHSA-x3pc-7mcg-p4r2&cve=CVE-2026-162209&source=osv
 pkg:npm/minimatch@>=4.0.0 <4.2.4?severity=high&ghsa=GHSA-3ppc-4f35-3m26&cve=CVE-2026-26996&source=osv
 pkg:npm/minimatch@>=4.0.0 <4.2.5?severity=high&ghsa=GHSA-23c5-xmqv-rm74&cve=CVE-2026-27904&source=osv
 pkg:npm/minimatch@>=4.0.0 <4.2.5?severity=high&ghsa=GHSA-7r86-cg39-jmmj&cve=CVE-2026-27903&source=osv
@@ -168566,6 +168573,7 @@ pkg:npm/pa-mojs@1.3.8?severity=critical&id=MAL-2024-2822&source=osv
 pkg:npm/pa-scout@>=0?severity=critical&id=MAL-2025-28640&source=osv
 pkg:npm/paala@1.2.2?severity=critical&id=MAL-2024-2823&source=osv
 pkg:npm/paalni@>=0?severity=critical&ghsa=GHSA-j472-4g59-5vvm&id=MAL-2023-8709&source=osv
+pkg:npm/paasprint-sdk@>=0?severity=critical&ghsa=GHSA-8244-9r4x-jr93&id=MAL-2026-22509&source=osv
 pkg:npm/pac-resolver@>=0 <5.0.0?severity=high&ghsa=GHSA-9j49-mfvp-vmhm&cve=CVE-2021-23406&source=osv
 pkg:npm/pac-theme-base@>=0?severity=critical&id=MAL-2025-28641&source=osv
 pkg:npm/pacbot-spa@>=0?severity=critical&ghsa=GHSA-x4pg-6f43-485c&id=MAL-2024-11795&source=osv
@@ -198279,6 +198287,7 @@ pkg:npm/sfml@>=0 <=0.0.3?severity=high&ghsa=GHSA-5q5w-mf87-57x4&cve=CVE-2016-106
 pkg:npm/sforce@>=0?severity=critical&ghsa=GHSA-gjpw-38cm-hpjh&id=MAL-2025-3934&source=osv
 pkg:npm/sfos-ui@>=0?severity=critical&ghsa=GHSA-jfg6-h4g6-fxgw&id=MAL-2022-6065&source=osv
 pkg:npm/sfrewe23@>=0?severity=critical&id=MAL-2025-33037&source=osv
+pkg:npm/sftc-advance-components@>=0?severity=critical&ghsa=GHSA-f8g9-ggxx-fwr7&id=MAL-2026-22510&source=osv
 pkg:npm/sfwkgonjlmtkzhqr@>=0?severity=critical&ghsa=GHSA-wg42-25gg-5vfw&id=MAL-2022-6066&source=osv
 pkg:npm/sfx-data@2.1.0?severity=critical&id=MAL-2026-2801&source=osv
 pkg:npm/sfx-data@2.1.1?severity=critical&id=MAL-2026-2801&source=osv
@@ -207981,6 +207990,8 @@ pkg:npm/superior_stork_0xrequest@>=0?severity=critical&id=MAL-2025-109315&source
 pkg:npm/superior_vulture-tool@>=0?severity=critical&id=MAL-2025-109316&source=osv
 pkg:npm/superjson@>=0 <1.8.1?severity=critical&ghsa=GHSA-5888-ffcr-r425&cve=CVE-2022-23631&source=osv
 pkg:npm/superlib_ex3@>=0?severity=critical&id=MAL-2026-19149&source=osv
+pkg:npm/supermap-plugin@1.1.4?severity=critical&ghsa=GHSA-6x4v-445f-mwh8&id=MAL-2026-22518&source=osv
+pkg:npm/supermap-plugin@1.1.5?severity=critical&ghsa=GHSA-6x4v-445f-mwh8&id=MAL-2026-22518&source=osv
 pkg:npm/supermarket-pages@>=0?severity=critical&id=MAL-2025-34214&source=osv
 pkg:npm/supermixer@>=0 <1.0.5?severity=high&ghsa=GHSA-7prf-vw4p-qr59&cve=CVE-2020-24939&source=osv
 pkg:npm/supermoy1@>=0?severity=critical&id=MAL-2025-49442&source=osv
@@ -211700,6 +211711,7 @@ pkg:npm/tddzs1tg06@>=0?severity=critical&id=MAL-2025-34608&source=osv
 pkg:npm/tddzs1tg206@>=0?severity=critical&id=MAL-2025-34609&source=osv
 pkg:npm/tdesign-flutter@>=10.0.0?severity=critical&id=MAL-2025-6766&source=osv
 pkg:npm/tdfsfr-devapptea@>=0?severity=critical&id=MAL-2025-109519&source=osv
+pkg:npm/tdhg-demp@>=0?severity=critical&ghsa=GHSA-x7fg-987r-9p5j&id=MAL-2026-22511&source=osv
 pkg:npm/tdjrgu-devapptea@>=0?severity=critical&id=MAL-2025-109520&source=osv
 pkg:npm/tdm-react@2.9.0?severity=critical&id=MAL-2025-192877&source=osv
 pkg:npm/tdm-react@9990.0.0?severity=critical&id=MAL-2025-192877&source=osv
@@ -219577,6 +219589,7 @@ pkg:npm/threw2@>=0?severity=critical&id=MAL-2025-36843&source=osv
 pkg:npm/thrift-services@>=0?severity=critical&ghsa=GHSA-x8pv-c5p7-vfhh&id=MAL-2022-6563&source=osv
 pkg:npm/thrift@>=0 <0.23.0?severity=high&ghsa=GHSA-526f-jxpj-jmg2&cve=CVE-2026-43870&source=osv
 pkg:npm/thrift@>=0 <0.23.0?severity=high&ghsa=GHSA-r67j-r569-jrwp&cve=CVE-2026-41636&source=osv
+pkg:npm/thrift@>=0 <0.24.0?severity=high&ghsa=GHSA-8cj2-994r-9fpq&cve=CVE-2026-55968&source=osv
 pkg:npm/thrive-amber-mkm632-project@>=0?severity=critical&id=MAL-2025-36844&source=osv
 pkg:npm/thrivent-bank-wp@>=1.2.3?severity=critical&id=MAL-2025-6962&source=osv
 pkg:npm/throne-a2176-gbuoq-xanadu-project@>=0?severity=critical&id=MAL-2025-36845&source=osv
@@ -226020,6 +226033,7 @@ pkg:npm/ufx-lib-wrk-state@>=0?severity=critical&ghsa=GHSA-v452-xqh7-6jrh&id=MAL-
 pkg:npm/ufx-ui-root@>=0?severity=critical&ghsa=GHSA-f6pr-h8cx-2r7m&id=MAL-2022-6740&source=osv
 pkg:npm/ug-deep-alt@>=0?severity=critical&id=MAL-2025-37515&source=osv
 pkg:npm/ug-deep@>=0?severity=critical&id=MAL-2025-37514&source=osv
+pkg:npm/ug-env-switch-ball@>=0?severity=critical&ghsa=GHSA-6qrc-vh2m-36wh&id=MAL-2026-22512&source=osv
 pkg:npm/ug-lifjjs-webpack-plugin@>=0?severity=critical&ghsa=GHSA-62xf-xfpm-pfx3&id=MAL-2022-6741&source=osv
 pkg:npm/ug-no-deps@>=0?severity=critical&id=MAL-2025-37516&source=osv
 pkg:npm/ugaicpc@>=0?severity=critical&id=MAL-2025-37517&source=osv
@@ -230341,23 +230355,7 @@ pkg:npm/user-double-signal-node-upsilon@>=0?severity=critical&id=MAL-2025-190124
 pkg:npm/user-event-13@>=0?severity=critical&id=MAL-2025-42106&source=osv
 pkg:npm/user-interaction-service@>=0?severity=critical&ghsa=GHSA-72wc-8xqx-9h37&id=MAL-2025-6204&source=osv
 pkg:npm/user-interface-kit@>=0?severity=critical&ghsa=GHSA-whp9-hr9f-6jqh&id=MAL-2022-6864&source=osv
-pkg:npm/user-journey-tracker@1.0.0?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@1.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@10.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@11.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@12.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@13.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@14.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@15.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@16.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@2.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@3.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@4.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@5.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@6.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@7.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@8.9.9?severity=critical&id=MAL-2025-3424&source=osv
-pkg:npm/user-journey-tracker@9.9.9?severity=critical&id=MAL-2025-3424&source=osv
+pkg:npm/user-journey-tracker@>=0?severity=critical&ghsa=GHSA-m9rm-6hf4-4rr2&id=MAL-2025-3424&source=osv
 pkg:npm/user-lambda-decompress-benchmark-omega@>=0?severity=critical&id=MAL-2025-190125&source=osv
 pkg:npm/user-mgmt@>=0?severity=critical&id=MAL-2025-37966&source=osv
 pkg:npm/user-paypal@>=0?severity=critical&ghsa=GHSA-626p-f9mq-28p7&id=MAL-2025-2429&source=osv
@@ -243012,23 +243010,39 @@ pkg:npm/ws-ui-tool@>=0?severity=critical&id=MAL-2025-39497&source=osv
 pkg:npm/ws@>=0 <1.0.1?severity=low&ghsa=GHSA-2mhh-w6q8-5hxw&cve=CVE-2016-10518&source=osv
 pkg:npm/ws@>=0 <1.1.1?severity=high&ghsa=GHSA-6663-c963-2gqg&cve=CVE-2016-10542&source=osv
 pkg:npm/ws@>=0 <5.2.8?severity=high&ghsa=GHSA-37g9-w4hg-h9qr&cve=CVE-2026-140009&source=osv
+pkg:npm/ws@>=0 <5.2.9?severity=high&ghsa=GHSA-rx28-c24h-x234&cve=CVE-2026-162253&source=osv
 pkg:npm/ws@>=0.6.0 <1.1.5?severity=high&ghsa=GHSA-5v72-xg48-5rpm&source=osv
 pkg:npm/ws@>=1.1.0 <5.2.5?severity=high&ghsa=GHSA-96hv-2xvq-fx4p&cve=CVE-2026-48779&source=osv
 pkg:npm/ws@>=2.0.0 <3.3.1?severity=high&ghsa=GHSA-5v72-xg48-5rpm&source=osv
+pkg:npm/ws@>=2.0.0 <5.2.10?severity=high&ghsa=GHSA-25qv-j4h4-x525&cve=CVE-2026-162251&source=osv
+pkg:npm/ws@>=2.0.0 <5.2.10?severity=high&ghsa=GHSA-8862-65x6-997w&cve=CVE-2026-162250&source=osv
 pkg:npm/ws@>=2.1.0 <5.2.4?severity=high&ghsa=GHSA-3h5v-q93c-6h6q&cve=CVE-2024-37890&source=osv
 pkg:npm/ws@>=5.0.0 <5.2.3?severity=moderate&ghsa=GHSA-6fc8-4gx4-v693&cve=CVE-2021-32640&source=osv
+pkg:npm/ws@>=5.0.0 <5.2.9?severity=high&ghsa=GHSA-w7p6-25gg-jppr&cve=CVE-2026-162252&source=osv
 pkg:npm/ws@>=6.0.0 <6.2.2?severity=moderate&ghsa=GHSA-6fc8-4gx4-v693&cve=CVE-2021-32640&source=osv
 pkg:npm/ws@>=6.0.0 <6.2.3?severity=high&ghsa=GHSA-3h5v-q93c-6h6q&cve=CVE-2024-37890&source=osv
 pkg:npm/ws@>=6.0.0 <6.2.4?severity=high&ghsa=GHSA-96hv-2xvq-fx4p&cve=CVE-2026-48779&source=osv
 pkg:npm/ws@>=6.0.0 <6.2.7?severity=high&ghsa=GHSA-37g9-w4hg-h9qr&cve=CVE-2026-140009&source=osv
+pkg:npm/ws@>=6.0.0 <6.2.8?severity=high&ghsa=GHSA-rx28-c24h-x234&cve=CVE-2026-162253&source=osv
+pkg:npm/ws@>=6.0.0 <6.2.8?severity=high&ghsa=GHSA-w7p6-25gg-jppr&cve=CVE-2026-162252&source=osv
+pkg:npm/ws@>=6.0.0 <6.2.9?severity=high&ghsa=GHSA-25qv-j4h4-x525&cve=CVE-2026-162251&source=osv
+pkg:npm/ws@>=6.0.0 <6.2.9?severity=high&ghsa=GHSA-8862-65x6-997w&cve=CVE-2026-162250&source=osv
 pkg:npm/ws@>=7.0.0 <7.4.6?severity=moderate&ghsa=GHSA-6fc8-4gx4-v693&cve=CVE-2021-32640&source=osv
 pkg:npm/ws@>=7.0.0 <7.5.10?severity=high&ghsa=GHSA-3h5v-q93c-6h6q&cve=CVE-2024-37890&source=osv
 pkg:npm/ws@>=7.0.0 <7.5.11?severity=high&ghsa=GHSA-96hv-2xvq-fx4p&cve=CVE-2026-48779&source=osv
 pkg:npm/ws@>=7.0.0 <7.5.14?severity=high&ghsa=GHSA-37g9-w4hg-h9qr&cve=CVE-2026-140009&source=osv
+pkg:npm/ws@>=7.0.0 <7.5.15?severity=high&ghsa=GHSA-rx28-c24h-x234&cve=CVE-2026-162253&source=osv
+pkg:npm/ws@>=7.0.0 <7.5.15?severity=high&ghsa=GHSA-w7p6-25gg-jppr&cve=CVE-2026-162252&source=osv
+pkg:npm/ws@>=7.0.0 <7.5.16?severity=high&ghsa=GHSA-25qv-j4h4-x525&cve=CVE-2026-162251&source=osv
+pkg:npm/ws@>=7.0.0 <7.5.16?severity=high&ghsa=GHSA-8862-65x6-997w&cve=CVE-2026-162250&source=osv
 pkg:npm/ws@>=8.0.0 <8.17.1?severity=high&ghsa=GHSA-3h5v-q93c-6h6q&cve=CVE-2024-37890&source=osv
 pkg:npm/ws@>=8.0.0 <8.20.1?severity=moderate&ghsa=GHSA-58qx-3vcg-4xpx&cve=CVE-2026-45736&source=osv
 pkg:npm/ws@>=8.0.0 <8.21.0?severity=high&ghsa=GHSA-96hv-2xvq-fx4p&cve=CVE-2026-48779&source=osv
 pkg:npm/ws@>=8.0.0 <8.23.0?severity=high&ghsa=GHSA-37g9-w4hg-h9qr&cve=CVE-2026-140009&source=osv
+pkg:npm/ws@>=8.0.0 <8.23.2?severity=high&ghsa=GHSA-rx28-c24h-x234&cve=CVE-2026-162253&source=osv
+pkg:npm/ws@>=8.0.0 <8.23.2?severity=high&ghsa=GHSA-w7p6-25gg-jppr&cve=CVE-2026-162252&source=osv
+pkg:npm/ws@>=8.0.0 <8.23.4?severity=high&ghsa=GHSA-25qv-j4h4-x525&cve=CVE-2026-162251&source=osv
+pkg:npm/ws@>=8.0.0 <8.23.4?severity=high&ghsa=GHSA-8862-65x6-997w&cve=CVE-2026-162250&source=osv
 pkg:npm/wsbd.js@>=0?severity=critical&id=MAL-2025-39498&source=osv
 pkg:npm/wsfutil@>=0?severity=critical&id=MAL-2025-39499&source=osv
 pkg:npm/wsh4-nmp@>=0?severity=critical&ghsa=GHSA-3wv5-4p57-2v5q&id=MAL-2026-6792&source=osv
