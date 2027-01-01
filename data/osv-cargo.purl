@@ -1,4 +1,4 @@
-# generated: 2027-01-01T05:16:10Z
+# generated: 2027-01-01T19:25:01Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -133,6 +133,7 @@ pkg:cargo/ammonia@>=4.2.0 <4.2.3?severity=unknown&ghsa=GHSA-f2pc-rwv3-69mv&id=RU
 pkg:cargo/ammonia@>=4.2.0 <4.2.4?severity=unknown&ghsa=GHSA-x43w-36pp-96g3&id=RUSTSEC-2026-0373&source=osv
 pkg:cargo/ammonia@>=4.2.0 <4.2.5?severity=unknown&ghsa=GHSA-934p-vp7m-gx3c&id=RUSTSEC-2026-0533&source=osv
 pkg:cargo/ammonia@>=4.2.0 <4.2.7?severity=unknown&ghsa=GHSA-ghm4-992v-x4fj&id=RUSTSEC-2026-0716&source=osv
+pkg:cargo/ammonia@>=4.2.0 <4.2.9?severity=low&cve=CVE-2026-163707&id=RUSTSEC-2026-0756&source=osv
 pkg:cargo/amzn-codewhisperer-streaming-client@99.0.1?severity=critical&ghsa=GHSA-92vh-m3v8-jv6h&id=MAL-2026-3103&source=osv
 pkg:cargo/amzn-consolas-client@99.0.1?severity=critical&ghsa=GHSA-7jx2-pf66-g5qj&id=MAL-2026-3101&source=osv
 pkg:cargo/anchor-lang@>=1.0.0 <1.0.2?severity=high&ghsa=GHSA-c6rc-8jpp-2fgc&cve=CVE-2026-45137&id=RUSTSEC-2026-0144&source=osv
@@ -252,6 +253,9 @@ pkg:cargo/arrow@>=0.0.0-0 <6.4.0?severity=unknown&ghsa=GHSA-qgrp-8f3v-q85p&id=RU
 pkg:cargo/arrow@>=0.0.0-0 <6.4.0?severity=unknown&ghsa=GHSA-r7cj-wmwv-hfw5&id=RUSTSEC-2021-0116&source=osv
 pkg:cargo/arti@>=1.2.2 <1.2.3?severity=high&ghsa=GHSA-9328-gcfq-p269&cve=CVE-2024-35312&source=osv
 pkg:cargo/arti@>=1.2.2 <1.2.3?severity=moderate&ghsa=GHSA-c96h-cxx6-rmg9&cve=CVE-2024-35312&source=osv
+pkg:cargo/asar@>=0.0.0-0 <0.3.1?severity=high&ghsa=GHSA-8x24-vv43-ggqm&id=RUSTSEC-2026-0753&source=osv
+pkg:cargo/asar@>=0.0.0-0 <0.3.1?severity=moderate&ghsa=GHSA-vc22-xwx5-fq55&id=RUSTSEC-2026-0755&source=osv
+pkg:cargo/asar@>=0.2.0 <0.3.1?severity=moderate&ghsa=GHSA-xwm9-9h77-4frg&id=RUSTSEC-2026-0754&source=osv
 pkg:cargo/ascii@>=0.6.1-0 <0.9.3?severity=unknown&ghsa=GHSA-mrrw-grhq-86gf&id=RUSTSEC-2023-0015&source=osv
 pkg:cargo/ascii@>=0.7.0 <0.9.3?severity=moderate&ghsa=GHSA-mrrw-grhq-86gf&source=osv
 pkg:cargo/ascon_aead@>=0 <0.4.3?severity=moderate&ghsa=GHSA-r38m-44fw-h886&cve=CVE-2025-27498&source=osv
@@ -2799,6 +2803,10 @@ pkg:cargo/rocket@>=0.4.0 <0.4.5?severity=high&ghsa=GHSA-8q2v-67v7-6vc6&cve=CVE-2
 pkg:cargo/rocksdb@>=0 <0.19.0?severity=moderate&ghsa=GHSA-xpp3-xrff-w6rh&source=osv
 pkg:cargo/rocksdb@>=0.0.0-0 <0.19.0?severity=unknown&ghsa=GHSA-xpp3-xrff-w6rh&id=RUSTSEC-2022-0046&source=osv
 pkg:cargo/rojo@>=0.0.0-0 <7.7.0?severity=high&cve=CVE-2026-97875&id=RUSTSEC-2026-0279&source=osv
+pkg:cargo/rootcause@>=0.0.0-0 <0.12.2?severity=unknown&id=RUSTSEC-2026-0757&source=osv
+pkg:cargo/rootcause@>=0.0.0-0 <0.12.2?severity=unknown&id=RUSTSEC-2026-0758&source=osv
+pkg:cargo/rootcause@>=0.13.0 <0.13.1?severity=unknown&id=RUSTSEC-2026-0757&source=osv
+pkg:cargo/rootcause@>=0.13.0 <0.13.1?severity=unknown&id=RUSTSEC-2026-0758&source=osv
 pkg:cargo/rosenpass@>=0 <0.2.1?severity=moderate&ghsa=GHSA-6ggr-cwv4-g7qg&cve=CVE-2023-53157&source=osv
 pkg:cargo/rosenpass@>=0.0.0-0 <0.2.1?severity=unknown&ghsa=GHSA-6ggr-cwv4-g7qg&cve=CVE-2023-53157&id=RUSTSEC-2023-0077&source=osv
 pkg:cargo/routinator@>=0 <0.10.2?severity=high&ghsa=GHSA-m3x9-623g-35c4&cve=CVE-2021-43172&source=osv
