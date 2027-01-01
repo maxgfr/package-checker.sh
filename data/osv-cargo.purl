@@ -1,4 +1,4 @@
-# generated: 2026-12-31T19:28:52Z
+# generated: 2027-01-01T05:16:10Z
 # adapted from: OSV.dev and its contributing advisory databases (https://osv.dev/)
 # upstream licenses: https://google.github.io/osv.dev/data/; normalized PURL derivative
 pkg:cargo/Deno@>=1.32.0 <1.32.1?severity=critical&ghsa=GHSA-c25x-cm9x-qqgx&cve=CVE-2023-28445&source=osv
@@ -4194,7 +4194,7 @@ pkg:cargo/webauthn-authenticator-rs@>=0.6.0-dev <0.6.1-dev?severity=low&ghsa=GHS
 pkg:cargo/webauthn-rs-core@>=0 <0.5.5?severity=low&ghsa=GHSA-22w3-693w-x895&source=osv
 pkg:cargo/webauthn-rs-core@>=0.6.0-dev <0.6.1-dev?severity=low&ghsa=GHSA-22w3-693w-x895&source=osv
 pkg:cargo/webbrowser@>=0 <0.8.3?severity=critical&ghsa=GHSA-m589-mv4q-p7rj&cve=CVE-2022-45299&source=osv
-pkg:cargo/webbrowser@>=0.0.0-0 <1.2.2?severity=unknown&ghsa=GHSA-2ph8-5cr8-hr33&id=RUSTSEC-2026-0257&source=osv
+pkg:cargo/webbrowser@>=0.0.0-0 <1.2.2?severity=unknown&ghsa=GHSA-2ph8-5cr8-hr33&cve=CVE-2026-163734&id=RUSTSEC-2026-0257&source=osv
 pkg:cargo/webhook_commands@>=0.0.0-0?severity=unknown&id=RUSTSEC-2026-0464&source=osv
 pkg:cargo/webp@>=0 <0.2.6?severity=high&ghsa=GHSA-j7hp-h8jx-5ppr&cve=CVE-2023-4863&source=osv
 pkg:cargo/webp@>=0 <0.3.1?severity=moderate&ghsa=GHSA-9q78-27f3-2jmh&source=osv
@@ -4266,7 +4266,9 @@ pkg:cargo/z3@>=0.14.0 <0.25.1?severity=unknown&id=RUSTSEC-2026-0725&source=osv
 pkg:cargo/zaino-state@>=0 <0.4.1?severity=moderate&ghsa=GHSA-3whf-vgf2-9w6g&source=osv
 pkg:cargo/zbus@>=0.0.0-0 <5.19.1?severity=moderate&ghsa=GHSA-pw6x-mf6v-82h4&id=RUSTSEC-2026-0724&source=osv
 pkg:cargo/zbus@>=0.0.0-0 <5.19.2?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0740&source=osv
+pkg:cargo/zbus@>=2.0.0 <5.19.3?severity=moderate&ghsa=GHSA-jpqc-cvpm-8cx4&id=RUSTSEC-2026-0752&source=osv
 pkg:cargo/zbus@>=6.0.0-0 <6.10.0?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0740&source=osv
+pkg:cargo/zbus@>=6.0.0-0 <6.12.0?severity=moderate&ghsa=GHSA-jpqc-cvpm-8cx4&id=RUSTSEC-2026-0752&source=osv
 pkg:cargo/zbus@>=6.0.0-0 <6.9.0?severity=moderate&ghsa=GHSA-pw6x-mf6v-82h4&id=RUSTSEC-2026-0724&source=osv
 pkg:cargo/zbus_polkit@>=0.0.0-0 <5.1.0?severity=unknown&cve=CVE-2026-78422&id=RUSTSEC-2026-0278&source=osv
 pkg:cargo/zcash_primitives@>=0 <0.28.0?severity=critical&ghsa=GHSA-ww9q-8r59-xv46&cve=CVE-2026-54496&source=osv
@@ -4352,6 +4354,7 @@ pkg:cargo/zerovec@>=0 <0.9.7?severity=moderate&ghsa=GHSA-xrv3-jmcp-374j&source=o
 pkg:cargo/zerovec@>=0.0.0-0 <0.9.7?severity=unknown&ghsa=GHSA-xrv3-jmcp-374j&id=RUSTSEC-2024-0347&source=osv
 pkg:cargo/zerovec@>=0.10.0 <0.10.4?severity=moderate&ghsa=GHSA-xrv3-jmcp-374j&source=osv
 pkg:cargo/zerovec@>=0.10.0 <0.10.4?severity=unknown&ghsa=GHSA-xrv3-jmcp-374j&id=RUSTSEC-2024-0347&source=osv
+pkg:cargo/zgvariant@>=0.0.0-0 <2.1.0?severity=moderate&ghsa=GHSA-v9rf-3vmw-55xv&id=RUSTSEC-2026-0751&source=osv
 pkg:cargo/zincati@>=0.0.24 <0.0.30?severity=low&ghsa=GHSA-w6fv-6gcc-x825&cve=CVE-2025-27512&source=osv
 pkg:cargo/zip@>=0 <9.0.5?severity=critical&ghsa=GHSA-m665-v7pm-7grj&cve=CVE-2026-115905&source=osv
 pkg:cargo/zip@>=0.0.0-0 <9.0.0?severity=critical&ghsa=GHSA-4684-h2q9-2vcp&id=RUSTSEC-2026-0369&source=osv
